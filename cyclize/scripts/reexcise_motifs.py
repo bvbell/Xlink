@@ -77,24 +77,35 @@ def ca_rmsd(a, b, nums):
     return float(np.sqrt(np.mean([np.sum((x - y) ** 2) for x, y in pairs])))
 
 
-def read_scores(sc):
+def read_scores(score_dir):
+    '''Merge every `relax*.sc` in a target directory.
+
+    One scorefile per array task since 2026-10-30 (relax_inputs.sbatch runs one decoy per task),
+    plus `relax.sc` from the original serial submission if its decoys are still on disk.
+    '''
     rows = []
-    if not os.path.exists(sc):
-        return rows
-    lines = [l for l in open(sc) if l.startswith('SCORE:')]
-    if len(lines) < 2:
-        return rows
-    hdr = lines[0].split()[1:]
-    for l in lines[1:]:
-        v = l.split()[1:]
-        if len(v) != len(hdr):
-            continue
-        d = dict(zip(hdr, v))
-        try:
-            d['total_score'] = float(d['total_score'])
-        except (KeyError, ValueError):
-            continue
-        rows.append(d)
+    for sc in sorted(glob.glob(os.path.join(score_dir, 'relax*.sc'))):
+        # Re-read the header whenever one appears. Rosetta APPENDS to an existing scorefile and
+        # writes its header once, so a file carried across a protocol change holds rows of two
+        # different widths -- taking line 0 as the only header then misreads every later row.
+        # Width-mismatched rows are dropped, which also catches a truncated final line from a
+        # killed job.
+        hdr = None
+        for l in open(sc):
+            if not l.startswith('SCORE:'):
+                continue
+            f = l.split()
+            if f[-1] == 'description':
+                hdr = f[1:]
+                continue
+            if hdr is None or len(f[1:]) != len(hdr):
+                continue
+            d = dict(zip(hdr, f[1:]))
+            try:
+                d['total_score'] = float(d['total_score'])
+            except (KeyError, ValueError):
+                continue
+            rows.append(d)
     return rows
 
 
@@ -102,16 +113,24 @@ def pick(target, cfg, motif_nums):
     decoys = sorted(glob.glob(os.path.join(RELAX, target, '*_000*.pdb')))
     if not decoys:
         return None, []
-    scores = {d['description']: d['total_score'] for d in read_scores(
-        os.path.join(RELAX, target, 'relax.sc')) if 'description' in d}
+    scores = {d['description']: d['total_score']
+              for d in read_scores(os.path.join(RELAX, target)) if 'description' in d}
     native = residues_of(cfg['input'], 'A')
     rows = []
     for p in decoys:
         tag = os.path.splitext(os.path.basename(p))[0]
+        if tag not in scores:
+            # No scorefile row means Rosetta never finished this decoy -- the PDB on disk is a
+            # partial write from a killed job. Scoring it would be meaningless and a NaN score
+            # silently wins a min(), so drop it rather than rank it.
+            print('  skipping %s -- no scorefile row (incomplete decoy)' % tag)
+            continue
         res = residues_of(p, 'A')
         rows.append({'path': p, 'tag': tag,
-                     'score': scores.get(tag, float('nan')),
+                     'score': scores[tag],
                      'motif_rmsd': ca_rmsd(native, res, motif_nums)})
+    if not rows:
+        return None, []
     # lowest score among decoys whose motif stayed within 0.75 A; fall back to best motif fidelity
     ok = [r for r in rows if r['motif_rmsd'] == r['motif_rmsd'] and r['motif_rmsd'] <= 0.75]
     best = min(ok, key=lambda r: r['score']) if ok else min(rows, key=lambda r: r['motif_rmsd'])
@@ -136,10 +155,11 @@ def main():
     ap.add_argument('--write', action='store_true')
     args = ap.parse_args()
 
-    # Chained afterany on the relax, not afterok: the relax is paced to finish ~10 decoys in about
-    # the time it is allotted, so a timeout on the last one is likely and is harmless -- 9 decoys
-    # are as good as 10 for picking a relaxed pose. But if NOTHING was produced we must fail loudly
-    # so the geometry test (afterok on this job) does not run against missing inputs.
+    # Chained afterany on the relax, not afterok: the relax is a 20-task array of one decoy each
+    # (since 2026-10-30), and a pose only needs ONE good decoy to be re-excised from -- losing a
+    # few tasks to a node failure or a timeout is harmless. But if a target produced NOTHING we
+    # must fail loudly so the geometry test (afterok on this job) does not run against stale or
+    # missing scaffolds.
     wrote = 0
     for target, cfg in TARGETS.items():
         ranges = scaffold_ranges(cfg['scaffold_dir'])
