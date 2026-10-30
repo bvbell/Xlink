@@ -15,7 +15,7 @@ interface, then rebuild those residues on something smaller than the parent anti
 
 `STATUS.md` is the hand-maintained overview of what is running, what is done, and what is still open.
 **Read it first** — as of 2026-10-30 the `cyclize` rebuild chain is in flight (relax -> re-excise
--> geometry test, jobs 50318433 / 50319161 / 50321818), and four findings invalidate earlier
+-> geometry test, jobs 50326999 / 50319161 / 50321818), and four findings invalidate earlier
 numbers:
 
 - **uOR residues 102-107 are D-amino acids** — six consecutive residues at the CDR3 tip of
@@ -25,10 +25,14 @@ numbers:
   peptide bond >30° from planar, and 618 cis bonds sit where no proline follows (vs 25 legitimate
   cis-Pro). With omega free the chains fold through themselves, which is the source of the
   self-intersection and the ~3300 REU of strain. This affects **both** GPCR targets, so uOR carries
-  two independent defects and apj one. `validate.py` checks the design against the receptor but
-  never against itself or its own geometry.
+  two independent defects and apj one. `validate.py` checked the design against the receptor but
+  never against itself or its own geometry — **fixed 2026-10-30 in `c369694`**, which added five
+  geometry gates that reject 314 of 314 archived complexes with zero false passes.
 - The committed `cyclize/*/interface/interface.csv` scores were measuring clash rather than binding,
-  and `dG_separated` is blind to intra-peptide energy by construction.
+  and `dG_separated` is blind to intra-peptide energy by construction. `interface.py` was rewritten
+  on 2026-10-30 to fix this — restrained relax before scoring, a `--native` reference so the number
+  has a meaning, extended rotamers, and a post-relax motif-fidelity column — but **nothing has been
+  rescored yet**, because that waits on valid builds.
 - The CLDN6 chimera turned out to have a one-residue interface.
 
 **Both `cyclize` targets are therefore in a rebuild state, and the `flexddg` CLDN scans are the only
@@ -45,7 +49,7 @@ Structures at the top level are the inputs those use:
 | `cldn6.pdb` | CLDN6 monomer, residues 1-187 |
 | `cldn6_9v32fab_complex.pdb` | CLDN6 superimposed into 9v32 in place of CLDN18.2, Fab unmoved (built by `scripts/01_superpose.py` + `02_build_chimera.py`). 56 heavy-atom pairs under 2.0 A — superseded as an input by the relaxed model below |
 | `cldn6_9v32fab_relaxed_complex.pdb` | the above after constrained FastRelax, picked from 20 decoys by `scripts/05_pick_relaxed_chimera.py`. 0 pairs under 2.0 A. **This is what `flexddg/cldn6_9v32fab/` actually scans** |
-| `uor_complex.pdb` | nanobody + human mu-opioid receptor (OPRM1 68-353), from `Rosetta_9_real_trunc_model_1_flip_fit_J126map-coot-0_flip.pdb` |
+| `uor_complex.pdb` | nanobody + human mu-opioid receptor (OPRM1 66-351), from `Rosetta_9_real_trunc_model_1_flip_fit_J126map-coot-0_flip.pdb` |
 | `apj_complex.pdb` | d006 nanobody + APJ/rubredoxin chimera (PDB 5VBL construct), from `d006_lmpnn_fkd2_run7_af3 (1).cif` |
 
 The receptor in each nanobody complex was identified by exact UniProt matching, **not** from the file

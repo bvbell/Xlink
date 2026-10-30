@@ -88,8 +88,9 @@ selected the motif in the first place.
 ## What is NOT invalidated
 
 - **The flex ddG alanine scans.** They operate on the parent complexes, not the macrocycles.
-  TROP2, CLDN18.2, CLDN6 and `apj_nb` all stand. `uor_nb` is compromised by defect 3 and must be
-  re-run on the relaxed model (see the standing decision below).
+  TROP2, CLDN18.2, CLDN6 and `apj_nb` all stand. `uor_nb` is compromised by defect 3 and
+  **will not be re-run** — see the standing decisions below. Its hotspots are permanently
+  unverified rather than pending.
 - **The method.** The `i + j = 209` register analysis, route logic, seed-legality rules, motif
   pinning, the validation harness, and the scoring work on `rama_prepro` and interface terms are
   all sound and are reused by the rebuild.
@@ -116,5 +117,12 @@ repair is therefore not a prerequisite — relaxing performs the L conversion Ro
 doing silently, and taking the motif and the alignment target from the same relaxed pose removes
 the mismatch. The accepted cost is that the uOR motif conformation is Rosetta's rather than the
 experimental one (sidechain tips move up to 6.70 A). **The one uOR item this does not settle** is
-that `../flexddg/uor_nb/`, the scan that selected the motif, ran on the D-residue model and must
-be re-run on the relaxed one before its hotspots are trusted.
+that `../flexddg/uor_nb/`, the scan that selected the motif, ran on the D-residue model, so its
+hotspots are not independent evidence.
+
+**Standing decision (2026-10-30): that scan will not be re-run.** uOR is parked behind the apj
+pipeline, so re-establishing its motivation (~440 CPU-hours over 23 positions) is work for
+something unscheduled. The consequence is permanent rather than pending: the uOR motif definition
+rests on inverted stereocentres, Y102's hotspot status is unverified, and uOR hotspot numbers are
+**not comparable** to apj's 10 / 26.2 REU. Revisit only if uOR becomes a lead target — see
+`../STATUS.md`, "Decision: do not re-run the `uor_nb` alanine scan".

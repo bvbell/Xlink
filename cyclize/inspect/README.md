@@ -1,5 +1,25 @@
 # Manual inspection set (built 2026-10-30)
 
+> ## ⚠️ The PDB directories and `manifest.csv` are out of sync; the statistics below are stale.
+>
+> Audited 2026-10-30. `manifest.csv` has **24 rows** but the four directories hold **76 PDBs**
+> (apj 18+21, uOR 17+20) — leftovers from an earlier, larger `inspect_set.py` run that were never
+> cleared, because the script copies in without pruning. `manifest.csv` and `view.pml` describe
+> the *current* 24; the extra files on disk belong to the previous set.
+>
+> **Every statistic quoted in the prose below was computed against the older, larger set and does
+> not match `manifest.csv`.** Checked: the worst `intra_min` in the manifest is **0.51 Å**, not
+> the 0.38 Å stated below; the minimum `omega_max_dev` among apj *good* rows is **35.79°**, not
+> 25°; "all bad structures sit at ~90°" is wrong (bad rows run 25.15–90); and the manifest marks
+> **12** disulfide closures, not 2. Trust `manifest.csv`, not this file, and regenerate both
+> together after clearing the directories.
+>
+> **The one number below that does hold up is the headline.** `apj/good/apj__medium__amide__DPRO-GLY__c00.pdb`
+> is still on disk (it is one of the leftovers, which is why it has no manifest row), and its
+> closure was re-measured directly: **O···N 0.38 Å** against an ideal 2.25, with C–N at a normal
+> 1.33 Å. That is the structure behind "the amide closure itself is wrong" in `../../STATUS.md`,
+> and that finding stands.
+
 Regenerate with `python3 scripts/inspect_set.py --n 6`. Selection criteria and metric definitions
 are documented in that script's docstring; the numbers are in `manifest.csv`.
 

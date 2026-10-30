@@ -24,7 +24,30 @@ through untouched and the output columns are exactly the ones a strict parser wa
 
 ## Conversion summary
 
-Both conversions were clean and required no repair:
+> ## ⚠️ THIS REPORT MISSED A DEFECT. Read this before trusting anything below.
+>
+> **Found 2026-10-30: residues 102-107 of INPUT 2's chain A (`uor_complex.pdb`) are D-amino
+> acids** — six consecutive residues at the CDR3 tip, which is exactly the region the whole uOR
+> design effort transplants. Verified by the improper dihedral N-CA-C-CB: 102-107 run −50 to −92°
+> against +57.6 ± 1.3° for every other residue in the chain. Bond lengths are normal, so it is a
+> mirror-imaged backbone — a local Coot artifact; the source filename contains "flip" twice.
+>
+> **Every "clean" verdict in this report stands as written and is still beside the point, because
+> none of the checks performed could have caught this.** The checks covered occupancies, altlocs,
+> missing atoms, bond lengths, chain breaks, numbering and nonstandard residue *names* — and D
+> residues carry standard L three-letter names, so "nonstandard residues: none" is true and
+> uninformative. **Stereochemistry was never checked.** In particular, disregard the conclusion at
+> the end of this document that "these two files are unusually clean inputs" as applied to INPUT 2.
+>
+> The consequences ran a long way before anyone noticed: the `flexddg/uor_nb/` alanine scan, all
+> three uOR scaffolds, and every uOR design were built on these coordinates. See `../STATUS.md`
+> and `../cyclize/README.md`, "Actual root cause: uOR residues 102-107 are D-amino acids".
+>
+> **Outstanding: add a chirality check to the prep pipeline.** Computing the N-CA-C-CB improper
+> per residue is a few lines and would have caught this at prep time. Until that exists, this
+> class of defect will pass again on the next target.
+
+Both conversions were clean against the checks that were run, and required no repair:
 
 * Single model in both sources; nothing dropped.
 * No altlocs anywhere (every altloc field blank), so nothing dropped for altloc.
@@ -462,4 +485,9 @@ APJ F93/Y323, MOR M86/Y261 = M151/Y326).
 5. **No hydrogens and no OXT in INPUT 2.** Rosetta will add both; harmless.
 6. Nothing else. No gaps in numbering, no chain breaks, no altlocs, no insertion codes,
    no nonstandard residues, no zero occupancies, no inter-chain clashes in either
-   structure. These two files are unusually clean inputs.
+   structure. ~~These two files are unusually clean inputs.~~
+7. **Retracted 2026-10-30 for INPUT 2: residues 102-107 of chain A are D-amino acids.** Item 6
+   remains literally true and is exactly why it was misleading — none of those checks look at
+   stereochemistry, and D residues carry standard L names. See the banner at the top of this
+   report. INPUT 1 (`apj_complex.pdb`) was checked the same day and has **0** inverted residues,
+   so the "unusually clean" verdict still holds for it.

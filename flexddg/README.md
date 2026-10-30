@@ -86,7 +86,7 @@ record how each input structure was built and what is wrong with it. Read those 
   approaches CLDN18.2*. A real CLDN6 complex would re-dock. This is therefore strong evidence for
   **why** the Fab is CLDN18.2-specific, and a sound lower bound on cross-reactivity, but it is **not
   a prediction of a CLDN6 binding mode** and the 5.3 REU total must not be read as "CLDN6 affinity".
-- **`uor_nb/`** is a Coot-built model of a nanobody on the human mu-opioid receptor (OPRM1 68-353; chain B
+- **`uor_nb/`** is a Coot-built model of a nanobody on the human mu-opioid receptor (OPRM1 66-351; chain B
   numbering is OPRM1 minus 65). No gaps, breaks, altlocs or missing atoms.
 
   > **This scan's results are not currently trustworthy (found 2026-10-30).** Nanobody residues
@@ -99,9 +99,16 @@ record how each input structure was built and what is wrong with it. Read those 
   >
   > **Y102 is one of the six.** Since this scan is what identified the uOR hotspots and those
   > hotspots are what selected the cyclize motif, the ddG values here were measured on D residues
-  > scored against L Ramachandran and rotamer terms. **Re-run this scan on the relaxed model**
-  > (`../uor_complex_relaxed.pdb`, see `../STATUS.md` "The 2026-10-30 rebuild") before relying on any uOR hotspot, and treat the "8 hotspots > 1 REU, 13.6 REU total"
-  > line in `../STATUS.md` as provisional. See `../cyclize/README.md`, "Actual root cause".
+  > scored against L Ramachandran and rotamer terms. ~~**Re-run this scan on the relaxed
+  > model.**~~
+  >
+  > **Decided 2026-10-30: this scan will NOT be re-run.** uOR is parked behind the apj pipeline,
+  > so re-establishing its motivation (23 positions at ~19 CPU-hours each, ~440 CPU-hours) is
+  > work for something unscheduled. So the "8 hotspots > 1 REU, 13.6 REU total" line is not
+  > *provisional* — it is **permanently unverified**, and it must never be compared to
+  > `apj_nb/`'s 10 / 26.2 REU, which came from a clean model. Revisit only if uOR becomes a lead
+  > target. See `../STATUS.md`, "Decision: do not re-run the `uor_nb` alanine scan", and
+  > `../cyclize/README.md`, "Actual root cause".
 - **`apj_nb/`** is an AlphaFold3 model of the d006 nanobody on APJ. Chain B is the PDB **5VBL** construct,
   so it carries that construct's five mutations (V117A, T177N, **W261K** at the W6.48 toggle switch,
   C325L, C326M) and has *C. pasteurianum* rubredoxin replacing ICL3 at chain-B residues 213-266. The
@@ -151,8 +158,12 @@ Optional sections and their defaults (see `flexddg/config.py`; unknown keys are 
 - `analysis`: bootstrap 1000, seed 0, hotspot 1.0 kcal/mol, min_nstruct (default: nstruct)
 - `rosetta_module`: "biology rosetta/3.14"
 
-Chain breaks are reported in `chain_breaks.txt` but kept as Rosetta reads them (bonded neighbors). The
-two nanobody-GPCR targets have gaps far from the interface and were run that way.
+Chain breaks are reported in `chain_breaks.txt` but kept as Rosetta reads them (bonded neighbors).
+~~The two nanobody-GPCR targets have gaps far from the interface and were run that way.~~
+**Wrong — corrected 2026-10-30.** `uor_nb/chain_breaks.txt` and `apj_nb/chain_breaks.txt` are both
+**empty**: neither nanobody-GPCR target has a break, which is what line 90 of this file and
+`../prep/nanobody_gpcr_prep.md` already said. The gaps-far-from-the-interface description belongs
+to the CLDN/TROP2 targets.
 
 ## Layout
 

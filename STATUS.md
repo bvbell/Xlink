@@ -3,11 +3,20 @@
 Last updated 2026-10-30. Hand-maintained; `cyclize status <target>` and `flexddg status <target>` are
 the live sources of truth for job state.
 
-**In flight as of 2026-10-30:** the rebuild chain — relax inputs (array **50318433**) ->
-re-excise motifs (**50319161**) -> geometry test (array **50321818**), each chained `afterok` on
-the previous. Read them out with `sacct -j <id>` and see "The 2026-10-30 rebuild" below. The two
-jobs outstanding on 10-29 both finished and are read out below: job 50216944 (uOR clash relief)
-and the `cldn6_9v32fab` scan (array 50209855 + analysis 50209859).
+**In flight as of 2026-10-30:** the rebuild chain — relax inputs (array **50326999**, 20 tasks) ->
+re-excise motifs (**50319161**) -> geometry test (array **50321818**). Read them out with
+`sacct -j <id>` and see "The 2026-10-30 rebuild" below. The two jobs outstanding on 10-29 both
+finished and are read out below: job 50216944 (uOR clash relief) and the `cldn6_9v32fab` scan
+(array 50209855 + analysis 50209859).
+
+> **The relax was resubmitted.** The first attempt (50318433) ran `nstruct 10` serially in two
+> tasks against a 3 h wall. Measured rate was ~18 min/decoy on uor and **~32 min on apj**, so apj
+> needed ~5 h 20 m and would have been killed at ~6 decoys. It is now **one decoy per array task**
+> (20 tasks), which finishes in one decoy's wall time instead of ten. The 3 decoys the first
+> attempt had already written are kept and merged — `reexcise_motifs.py` now globs `relax*.sc`
+> rather than reading a single scorefile, and skips any PDB with no scorefile row, since that is a
+> partial write from a killed job and a NaN score silently wins a `min()`. `50319161` was
+> re-pointed at the new array with `scontrol update`, so the chain is intact.
 
 > ### Read this first: uOR residues 102-107 are D-amino acids
 >
@@ -120,6 +129,20 @@ and the `cldn6_9v32fab` scan (array 50209855 + analysis 50209859).
 > **314 of 314** archived complexes with zero false passes. The protocol fix is `omega_trans`
 > (default on). Both are in place *before* the rebuild, which is the point.
 >
+> ### Three counts in this file do not reconcile. Flagged, not silently fixed (audit 2026-10-30)
+>
+> None of them changes any conclusion — every path leads to "0 of 311 valid" — but do not quote
+> the individual figures as exact until someone recomputes them. The archived PDBs are still
+> under `cyclize/<target>/` until `$SCRATCH` purges them, so this is recoverable work, not lost.
+>
+> | claim | conflicting claim | note |
+> | --- | --- | --- |
+> | "80 clashing below 2.5 Å, 56 polar 2.5–3.0, 10 nonpolar 2.5–3.0" | sums to **146**, against a stated denominator of **143** apj structures | the binned table further down sums correctly to 143 but gives **79** below 2.5 Å and **64** in 2.5–3.0 |
+> | "**281 / 314** have a bond >30° from planar" | the gate regression reports **omega 270** | same quantity, same 314 complexes, same threshold |
+> | closure-O defect "affects **136 / 239** amide complexes" | the *slacker* 2.05–2.45 Å gate rejects **143** | a looser gate rejecting more than the stated affected population needs explaining |
+>
+> The "~56% self-intersect" figure rests on the 80, so it inherits the first row's uncertainty.
+>
 > **One correction to the self-intersection claim above, in the designs' favour.** The `intra_min`
 > criterion of ≥3.4 Å did not distinguish atom types, and a 2.8–3.0 Å N···O contact is a hydrogen
 > bond, not a clash. Of 143 apj structures the closest intra-peptide contact is: **80 genuinely
@@ -160,8 +183,10 @@ volume. The originals stay under `cyclize/<target>/` until `$SCRATCH` purges the
 
 ### The plan
 
-1. **Relax both input complexes** (`cyclize/scripts/relax_inputs.sbatch`, array **50318433**).
-   CA-restrained FastRelax, sd 0.5 Å, 3 repeats, nstruct 10 per target.
+1. **Relax both input complexes** (`cyclize/scripts/relax_inputs.sbatch`, array **50326999**).
+   CA-restrained FastRelax, sd 0.5 Å, 3 repeats, 10 decoys per target — **one decoy per array
+   task**, so the step costs one decoy's wall time rather than ten. See the banner for why the
+   serial first attempt (50318433) was cancelled.
 2. **Re-excise the motifs from the relaxed poses** (`cyclize/scripts/reexcise_motifs.py`, job
    **50319161**, chained `afterok`). Residue ranges are read from the existing scaffolds rather
    than hard-coded, so the new scaffolds cover exactly the same positions and the `i + j = 209`
@@ -221,15 +246,107 @@ designs are internally comparable and chemically sound, but the uOR motif confor
 prediction rather than a density-derived observation. **apj is unaffected** — it is clean on
 chirality and its relaxed model is a regularised version of the same conformation.
 
-**What this does *not* resolve, and what still needs doing:** the `flexddg/uor_nb/` alanine scan
-that *selected* the uOR motif ran on the D-residue model. Choosing to design against relaxed
-structures does not make that scan's hotspots correct — they were measured on inverted
-stereocentres. Re-running `uor_nb` on the relaxed model is still required before any uOR result is
-interpreted as hotspot-driven, and it may change which residues the motif should contain. This is
-independent of the design-basis decision and is tracked separately below.
+**What this does *not* resolve:** the `flexddg/uor_nb/` alanine scan that *selected* the uOR motif
+ran on the D-residue model. Choosing to design against relaxed structures does not make that
+scan's hotspots correct — they were measured on inverted stereocentres.
+
+### Decision: do not re-run the `uor_nb` alanine scan (2026-10-30)
+
+**Standing decision — `uor_nb` is not being re-run, and uOR is not blocked on it.** The rescan was
+previously listed as required before any uOR result could be read as hotspot-driven. It is being
+dropped because the dependency runs the other way: uOR is parked behind the apj pipeline anyway
+(see "uOR — recommend deprioritising"), so the scan would be re-establishing the motivation for
+work that is not scheduled. It is not a cheap scan either: `flexddg/uor_nb/mutations.txt` has
+**23 positions** at ~19 CPU-hours each, so **~440 CPU-hours**. If uOR is ever resumed as a lead target, revisit this
+first — it is a decision about sequencing, not a finding that the old scan is sound.
+
+**What this costs, stated plainly so it is not rediscovered later: the uOR motif definition rests
+on a scan of inverted stereocentres, and that is now a permanent caveat rather than a to-do.**
+Specifically, uOR's 8 hotspots / 13.6 REU are not independent evidence, Y102's hotspot status is
+unverified, and the choice of which residues the motif contains may be wrong. Any uOR result must
+be reported as "designed against a motif selected on a defective model", and uOR must never be
+compared to apj on hotspot counts or total REU — apj's 10 / 26.2 came from a clean model and the
+two numbers are not commensurable.
 
 Settling the hand against the original J126 density remains worthwhile for the structural record,
 but it is **no longer on the critical path** for design.
+
+## The `interface.py` rewrite (2026-10-30)
+
+**Done. Three fixes, all default-on, and together they change every number the script has ever
+produced — the committed pre-10-30 `interface.csv` files are superseded and must not be compared
+across the change.** Nothing has been rescored yet: that waits on the geometry test producing
+valid builds, because rescoring bad builds more carefully is still scoring bad builds.
+
+| fix | what it does | why |
+| --- | --- | --- |
+| restrained relax | CA-restrained `FastRelax` (sd 0.5 Å, 1 repeat) before `InterfaceAnalyzer`, exactly the validated 50216944 protocol | the old script repacked sidechains and never relieved backbone, so a superposition clash no rotamer could escape read as a huge positive dG. That is the whole of uOR's +368 to +1208 |
+| `--native` | scores the excised motif itself in the receptor through the same protocol, one per scaffold, and reports **`dG_vs_native` = design − native** | `dG_separated` has no reference state, so an absolute REU figure means nothing. This is the column to read |
+| `-ex1 -ex2` | extended rotamers on every repack | the emitted XML carries no TaskOperations, so the repack ran on the default library |
+
+**And the measurement that was missing: `motif_rmsd_relaxed`.** The relax buys its clash relief by
+*moving the peptide* — up to 1.26 Å CA RMSD in the 50216944 test set, against original motif RMSDs
+of 0.09–0.65 Å. A pose that scores −33 by abandoning the transplanted motif is not a win, and
+until now nothing measured that. The CSV now carries `motif_rmsd` (pre-relax), `motif_rmsd_relaxed`
+(post-relax) and `pep_shift` (how far the whole peptide travelled), and the summary print ranks
+only structures holding the motif within 1.0 Å.
+
+`motif_rmsd_relaxed` is measured **in place, with no re-fitting**, which is deliberate and differs
+from `validate`'s measurement. Re-fitting answers "is the shape still similar"; the question here
+is whether the pharmacophore is still *where the native put it*. Re-fitting a drifted motif back
+onto the native and calling it faithful is exactly the error the column exists to prevent.
+
+Two caveats survive: `dG_cross` is void whenever the relax runs (VirtualRoot changes the fold
+tree; it reads 0.000 and is no longer written to the CSV), and the native reference is a **linear**
+peptide so it alone never gets `PeptideCyclizeMover` — correct, since the native is not a
+macrocycle, but it is the one respect in which it is not treated identically.
+
+`--no-relax` reproduces the old as-is numbers for regression; `--no-native` and `--no-ex`
+likewise. All three also have affirmative spellings (`--relax`, `--native`, `--ex`) which are
+no-ops, so a submission script can state its protocol rather than imply it by omission.
+
+**Verified end to end on 2026-10-30, on one archived apj design plus the three native references.**
+The archived design is invalid and the numbers are not a result; what was being tested is the
+machinery, and it works:
+
+| structure | motif_rmsd | → relaxed | pep_shift | dG_sep | dG_vs_native |
+| --- | --- | --- | --- | --- | --- |
+| `long__amide__ASN-GLY__c00` | 0.361 | **0.594** | 0.607 | −54.1 | **−1.03** |
+| `native__long` | 0 | 0.224 | 0.224 | −53.1 | 0 |
+| `native__medium` | 0 | 0.282 | 0.282 | −46.4 | 0 |
+| `native__short` | 0 | 0.263 | 0.263 | −42.8 | 0 |
+
+Three things to take from it. **The natives are a built-in consistency check and they pass** —
+for a native, `motif_rmsd_relaxed` and `pep_shift` measure the same thing and come out identical
+to three decimals, which they must, since the native *is* the motif. **The relax moves the
+design visibly** (0.361 → 0.594 motif RMSD), which is exactly the drift that used to be
+invisible. And **the native reference resets the scale**: the excised apj motif alone scores
+−42.8 to −53.1 REU, so a design at −54.1 is roughly *native-equivalent*, not the "−25 REU binder"
+the old as-is pipeline implied. Expect `dG_vs_native` near zero to be the honest baseline a
+macrocycle has to beat, and note the native's own `total_score` is **−947**, against the ~+3300
+of strain the archived designs carried.
+
+Cost measured at the same time: **~3 min/structure** (12.5 min for four), against ~3.6 s before.
+
+**A fourth fix, found by the first test run of the above and worth knowing about generally:
+`read_scorefile` was silently returning stale data.** Rosetta **appends** to an existing scorefile
+and writes its header only once — `-overwrite` does not cover scorefiles. The relax arm emits one
+more column than the as-is arm did, so against a leftover `linear.sc` the header had 62 data
+columns and every new row had 63. `zip(header, fields)` truncates to the shorter, so `description`
+picked up the second-to-last value, every new row landed under a garbage key, and **the rows that
+answered the lookup were the stale as-is rows from the previous run**. The designs came back
+carrying their old numbers and the three native rows vanished with only a "no score row" warning
+to show for it. Fixed twice over: the scorefile is deleted before each run, and the parser now
+re-reads the header whenever one appears and drops any row whose width disagrees with it, so the
+failure is loud if the first guard is ever bypassed.
+
+The other two scorefile parsers were checked the same day. `reexcise_motifs.py` already dropped
+width-mismatched rows but took line 0 as the only header; it now re-reads headers the same way,
+which it needs since the relax fan-out gives it one scorefile per array task to merge.
+`rescore.py`'s `parse_breakdown` identifies its header by content (`'resi1' in f`) and would
+crash rather than mislead on an appended file, so it is safe as written. **The general lesson:
+`-overwrite` does not apply to scorefiles, so any parser that reads one across a protocol change
+is exposed.**
 
 ## Recommendations (2026-10-30)
 
@@ -272,9 +389,10 @@ structurally sound (AlphaFold3 model, 0 inverted residues, clean scaffolds), and
 is roughly twice uOR's (10 hotspots / 26.2 REU against 8 / 13.6). Fix the closure pipeline here,
 where a clean result is interpretable, and only then apply the validated pipeline to uOR.
 
-Order: gate test above -> fix `validate.py` (omega gate, intra-peptide clash gate, stop skipping
-motif residues in the receptor-clash test) -> re-run validation over existing output to size the
-damage -> rebuild -> rescore with a native reference.
+Order: gate test above -> ~~fix `validate.py` (omega gate, intra-peptide clash gate, stop skipping
+motif residues in the receptor-clash test)~~ **done `c369694`** -> re-run validation over existing
+output to size the damage (**done — the gates reject 314/314**) -> rebuild -> rescore with a
+native reference (`interface.py --native`, **the script is done, the run is not**).
 
 Standing caveats that do not block this: the apj input carries the 5VBL construct's five mutations
 including **W261K at the W6.48 toggle**, has no ligand modelled, and the CDR1 contribution
@@ -298,11 +416,14 @@ Recommended: **park uOR until the apj pipeline is proven.** The case against spe
   question is itself unverified;
 - **everything that selected uOR as a target is downstream of the error.** The `uor_nb` alanine
   scan ran on the D-residue model, so the 8 hotspots and the 13.6 REU that justified the work are
-  not independent evidence. That has to be re-established before, not after, the designs.
+  not independent evidence — and, per the standing decision above, **that is not being fixed.**
+  The scan is not being re-run, so this stays a permanent caveat on every uOR result.
 
-If uOR is resumed, the order is: repair 102-107 -> re-run the `uor_nb` scan -> **re-decide whether
-the target is worth it on the corrected hotspots** -> re-excise scaffolds -> rebuild. Note the
-decision point in the middle; it is a real one.
+If uOR is resumed, the order is: **re-decide whether the target is worth it** -> re-excise
+scaffolds from the relaxed model -> rebuild. The decision point is first, and it is a real one:
+it now has to be made on hotspots that are known to be measured wrong, so the honest options are
+to re-run `uor_nb` after all (reversing the standing decision) or to proceed accepting that the
+motif definition is unverified. Do not let a uOR rebuild drift past that fork unnoticed.
 
 ### CLDN6 — recommend no-go on scaffolding
 
@@ -464,7 +585,10 @@ scaffold split" rests on 2-4 structures.
      -24.3. Since i+1 is conformationally inert (item 1), these four are the *same backbone* scored
      with four side chains -- which is exactly the regime where an interface score, rather than a
      pass count, is the right discriminator. Read them as a side-chain ranking on one scaffold.
-   - **uOR numbers are unusable**, at +370 to +413 REU. **The clash explanation is back, and the
+   - **uOR numbers are unusable**, at **+368 to +1208 REU** (measured over all 68 rows of
+     `uor/interface/interface.csv`; earlier versions of this line said "+370 to +413" and the
+     rewrite table above said "+370 to +913" -- both understated the top of the range).
+     **The clash explanation is back, and the
      retraction in `083402e` was measured against the wrong object** (corrected 2026-10-29). Both
      things are true at once:
      - the **native** `uor_complex.pdb` is clean -- 0 interchain pairs under 2.0 A, closest approach
@@ -537,15 +661,20 @@ scaffold split" rests on 2-4 structures.
      for the ~330, but the floor it was supposedly stacked on top of was an artifact of the same
      as-is protocol, so its size is unknown. Re-measure before quoting +34 / +41 / +45 again.
 
-     Caveat on the control: it is a real per-scaffold measurement but **no committed script
-     reproduces it**, so it cannot be re-run after an input change. Rebuilding it as a `--native`
-     flag on `interface.py` would make it usable as the regression check it was meant to be -- now
-     doubly needed, since the control has to be redone under relax regardless.
+     Caveat on the control: it was a real per-scaffold measurement but **no committed script
+     reproduced it**, so it could not be re-run after an input change. ~~Rebuilding it as a
+     `--native` flag on `interface.py` would make it usable as the regression check it was meant
+     to be.~~ **Done 2026-10-30 — `interface.py --native` is implemented and on by default; see
+     "The `interface.py` rewrite" below.** The control is now reproducible and runs under the same
+     relax as everything else, so the +34 / +41 / +45 floor can finally be re-measured rather than
+     quoted.
 3. **~~Replace the uOR input model~~ — deprioritised 2026-10-30; fix `interface.py` instead.**
    50216944 answered the sizing question and the answer was "most of it is the pipeline": the
    ~330 REU residual clears entirely under a restrained relax, so the model buys back only the
-   residual 10-25 REU gap, not the 400. **The cheap fix comes first** — add a restrained-relax step
-   to `interface.py` and rescore all four targets. Replacing the model stays on the list (the
+   residual 10-25 REU gap, not the 400. **The cheap fix comes first** — ~~add a restrained-relax
+   step to `interface.py`~~ **done 2026-10-30, default on** — and rescore all four targets, which
+   is still outstanding and is blocked on there being valid builds to score. Replacing the model
+   stays on the list (the
    `rama_prepro` strain was then believed real and independent) but is no longer blocking any
    number. **That `rama_prepro` premise did not survive either** — see item 8: the 33-37 is the
    D residues scored against L tables, which the relax resolves (31.96 -> 9.50).
@@ -584,7 +713,7 @@ scaffold split" rests on 2-4 structures.
 | `trop2_9pi9/`     | done | original TROP2 run, outputs keep their original names          |
 | `cldn18_9v32/`    | done | committed in `655f87b`                                         |
 | `apj_nb/`         | done | 10 hotspots > 1 REU, 26.2 REU total                            |
-| `uor_nb/`         | **redo** | 8 hotspots > 1 REU, 13.6 REU total — **provisional: run on a model whose residues 102-107 are D-amino acids, Y102 among them** |
+| `uor_nb/`         | **permanently caveated** | 8 hotspots > 1 REU, 13.6 REU total — **run on a model whose residues 102-107 are D-amino acids, Y102 among them. Decided 2026-10-30 NOT to re-run it** (uOR is parked behind apj), so these numbers stay unverified rather than becoming correct. Not comparable to `apj_nb`'s 10 / 26.2 |
 | `cldn6_9v32fab/`  | done | 17 positions x 35 traj; finished 2026-10-30, **1 hotspot > 1 REU, 5.3 REU total** |
 
 **`cldn6_9v32fab/` was unblocked on 2026-10-29.** The 20-decoy constrained relax (array 49878193) had
@@ -710,16 +839,21 @@ register **i + j = 209**; all six scaffolds are on-register and therefore even-l
   wrong). No packer setting and no relax can fix mirror-imaged target coordinates. Full evidence in
   `cyclize/README.md` under "Actual root cause: uOR residues 102-107 are D-amino acids".
 
-- **`validate`'s 2.2 A clash filter cannot see motif clashes, by construction.**
-  `min_receptor_distance` is called with `skip_nums={motif residues}` (`cyclize/validate.py:96`), so
-  the filter only ever measures residues the design *added*. The skip is deliberate and its stated
-  rationale is sound -- without it, native contacts like Y102 are flagged as clashes and all 50
-  structures fail -- but it assumes the motif keeps its native sidechain geometry, which is exactly
+- **~~`validate`'s 2.2 A clash filter cannot see motif clashes, by construction.~~ FIXED
+  2026-10-30 in `c369694`** — kept because it explains how 68 of 68 uOR complexes passed. The
+  receptor-clash test no longer exempts the motif; motif residues get a slacker `motif_clash`
+  threshold (2.2 A) instead of being skipped. What follows is the original diagnosis.
+
+  `min_receptor_distance` was called with `skip_nums={motif residues}`
+  (`cyclize/cyclize/validate.py:189`, now also called over the motif at 232/236), so the filter
+  only ever measured residues the design *added*. The skip was deliberate and its stated
+  rationale was sound -- without it, native contacts like Y102 are flagged as clashes and all 50
+  structures fail -- but it assumed the motif keeps its native sidechain geometry, which is exactly
   what breaks above. **That is why all 68 uOR complexes passed validation carrying a 1.08 A motif
-  clash.** Compounding it, `superimpose_on_motif` fits on **CA only** (`validate.py:39`), so nothing
-  constrains the sidechains of a transplant whose whole purpose is reproducing sidechain contacts.
-  This filter is not catching what it looks like it is catching, and it will not catch the same
-  problem in any future target either.
+  clash.** Compounding it, `superimpose_on_motif` fits on **CA only**
+  (`cyclize/cyclize/validate.py:170`), so nothing constrains the sidechains of a transplant whose
+  whole purpose is reproducing sidechain contacts. **That half is still true** — the CA-only fit
+  was not changed, and it is why `interface.py` now reports `motif_rmsd_relaxed` separately.
 
   ```bash
   cd /scratch/users/bvbell/xlink/cyclize   # count complexes with a sub-2.0 A interchain pair
@@ -844,11 +978,13 @@ register **i + j = 209**; all six scaffolds are on-register and therefore even-l
   `8:O - 10:O` 1.98 A). Severely strained rather than topologically threaded like the amide
   winners, but not acceptable either.
 
-  **Root cause: `validate.py` never checks the peptide against itself.** It gates on motif RMSD,
-  seed phi, and design-versus-*receptor* distance (`min_receptor_distance`). Self-intersecting
-  closures pass validation, enter the representatives, and win the ranking. Together with the
-  motif-skipping clash filter noted above, that is **two** blind spots in the same function, and
-  neither failure was visible to any existing filter.
+  **Root cause: ~~`validate.py` never checks the peptide against itself.~~ FIXED 2026-10-30 in
+  `c369694`** — the `intra` gate now does exactly that (3.0 A, 2.6 A for N/O pairs). As it stood,
+  it gated on motif RMSD, seed phi, and design-versus-*receptor* distance
+  (`min_receptor_distance`) only, so self-intersecting closures passed validation, entered the
+  representatives, and won the ranking. Together with the motif-skipping clash filter noted
+  above — also fixed — that was **two** blind spots in the same function, and neither failure was
+  visible to any existing filter.
 
 - **One interface row is certainly junk: `apj_i1 long__amide__DALA-GLY__c01`.** It reports
   `dG_separated` **-100.4** with `ddg` **+69.8** -- inconsistent signs -- at `total_score` +4489 and
@@ -891,7 +1027,7 @@ register **i + j = 209**; all six scaffolds are on-register and therefore even-l
   variants are fully new.
 
   They are **not** copies -- the files have distinct inodes, `links=1`, and fresh 13:23-13:26 mtimes,
-  so Rosetta re-ran and wrote them. The cause is the seeding rule in `cyclize/slurm.py:143`
+  so Rosetta re-ran and wrote them. The cause is the seeding rule in `cyclize/cyclize/slurm.py:143`
   (`run_task`): the seed is the variant's **position in the task file**
   (`seed = first + i + 1` -> `-constant_seed -jran $((1000 + seed))` in `runner.py`), deliberately so
   that each variant keeps a distinct RNG stream however the file is chunked. The consequence not
@@ -926,8 +1062,16 @@ register **i + j = 209**; all six scaffolds are on-register and therefore even-l
        <(tr ' ' '\n' < uor/tasks/20261029-131905.txt | head -8) && echo "same 8 positions -> same seeds"
   ```
 - **`ssmut` gives a strained disulfide** (1.70 A measured vs 2.05 ideal) because the motif is pinned.
-  Only uOR/short qualifies for that route at all. `ssapp`, which builds its Cys on free backbone,
-  reaches 2.04-2.43 A instead -- so the strain really is the pinning, not the chemistry.
+  Only uOR/short qualifies for that route at all. ~~`ssapp`, which builds its Cys on free backbone,
+  reaches 2.04-2.43 A instead -- so the strain really is the pinning, not the chemistry.~~
+
+  **Superseded 2026-10-30: `ssapp` is not the clean comparator this made it out to be.** Measured
+  across the archived set its S-S runs a **median 2.28 A** against the 2.05 ideal and as high as
+  **5.82 A**, which is not a bond at all, with |chi3| outside the 60-120 deg gauche window in
+  **43 of 74**. The "2.04-2.43 A" range came from a handful of structures. So pinning is not
+  established as the cause, because the unpinned route is independently broken -- which is why
+  the geometry test runs **both** closure chemistries rather than treating disulfide as the
+  working control.
 - **Seed handedness costs real yield.** D-Pro cannot be a GenKIC pivot and keep its chirality, and
   moving the pivot off it stops closure entirely, so wrong-handed solutions are filtered after the fact
   rather than prevented. Measured across both targets, amide passes 42-54% of closed structures.
@@ -940,16 +1084,16 @@ register **i + j = 209**; all six scaffolds are on-register and therefore even-l
 **Read in this order: the banner at the top of this file, then `cyclize/ARCHIVE.md`, then "The
 2026-10-30 rebuild" above.** The short version: every cyclize design built before 2026-10-30 is
 chemically invalid and archived, both GPCR targets are being rebuilt, and no pre-10-30 cyclize
-number should be quoted. The flex ddG scans are unaffected except `uor_nb`.
+number should be quoted. The flex ddG scans are unaffected except `uor_nb`, which is caveated
+permanently rather than re-run.
 
-Everything is committed and pushed through `c369694`. `inputs/` and `output/` are gitignored but
-`inputs/` is regenerable with `cyclize setup <target>` (deterministic).
+`inputs/` and `output/` are gitignored but `inputs/` is regenerable with `cyclize setup <target>`
+(deterministic).
 
 ```bash
 cd cyclize && python3 tests/test_cyclize.py        # ~2 s, no Rosetta; includes the geometry gates
-sacct -j 50318433,50319161,50321818 \
+sacct -j 50326999,50319161,50321818 \
       --format=JobID,JobName%14,State,Elapsed      # the rebuild chain
-cd ../flexddg && ./bin/flexddg status uor_nb        # the one scan that needs re-running
 ```
 
 ### State as of 2026-10-30
@@ -959,10 +1103,10 @@ cd ../flexddg && ./bin/flexddg status uor_nb        # the one scan that needs re
 | pre-10-30 design set | **invalid**, archived to OAK, see `cyclize/ARCHIVE.md` |
 | `validate.py` geometry gates | **done** — 5 gates, reject 314/314 archived, 21 tests |
 | `omega_trans` GenKIC fix | **done**, default on, test-covered |
-| rebuild chain | relax `50318433` -> re-excise `50319161` -> geometry test `50321818` |
+| rebuild chain | relax `50326999` -> re-excise `50319161` -> geometry test `50321818` |
 | relaxed inputs | not written until `50319161` runs |
-| `flexddg/uor_nb` | **needs re-running** on the relaxed model |
-| `interface.py` scoring fixes | not started |
+| `flexddg/uor_nb` | **will not be re-run** (decision 2026-10-30); its hotspots stay unverified |
+| `interface.py` scoring fixes | **done** — relax, `--native`, `-ex1 -ex2`, `motif_rmsd_relaxed`. Nothing rescored yet |
 | production rebuild | blocked on the geometry test reading out |
 
 ### Standing decisions (do not re-litigate without reason)
@@ -973,9 +1117,16 @@ cd ../flexddg && ./bin/flexddg status uor_nb        # the one scan that needs re
 2. **No cis peptide bonds at all** — not merely no non-proline cis. Both input nanobodies are 100%
    trans, so nothing native is forbidden. Enforced by `validate.py` and by `omega_trans`.
 3. **Never rank on `dG_separated` alone.** It cancels intra-peptide energy, so it rewards
-   self-intersection — that is how the worst structures came to top the old ranking.
+   self-intersection — that is how the worst structures came to top the old ranking. Gate on
+   `validate`'s geometry, then `motif_rmsd_relaxed`, and read `dG_vs_native` rather than raw dG.
 4. **`cldn6_9v32fab` is a recommended no-go** for scaffolding: one-residue pharmacophore on an
    11%-conserved epitope.
+5. **Do not re-run the `uor_nb` alanine scan.** uOR is parked behind apj, so re-establishing its
+   motivation is work for something unscheduled. Accepted cost: the uOR motif definition rests on
+   a scan of inverted stereocentres, permanently, and uOR hotspot numbers are not comparable to
+   apj's. Revisit only if uOR becomes a lead target.
+6. **Score the interface with the relax on.** Relaxed and as-is numbers are not comparable, so
+   the whole set is rescored at once or not at all.
 
 ### How to read out the geometry test
 
@@ -1001,27 +1152,28 @@ closure yield per attempt did** — pinning omega removes degrees of freedom and
 raise `closure_attempts` before lengthening the loop.
 
 **Picking up where 2026-10-30 left off**, in priority order. The 10-29 jobs are read out; the
-rebuild chain (50318433 -> 50319161 -> 50321818) is in flight and is item 1.
+rebuild chain (50326999 -> 50319161 -> 50321818) is in flight and is item 1.
 
-1. **Read out the rebuild chain** — relax (50318433) -> re-excise (50319161) -> geometry test
+1. **Read out the rebuild chain** — relax (50326999) -> re-excise (50319161) -> geometry test
    (50321818). The decisive number is how many structures in each arm and route are valid
    (route-aware: amide closure `O...N` 2.15-2.35 A, or disulfide S-S 1.95-2.15 A with |chi3|
    60-120 deg; both plus zero non-proline cis and every bond within 30 deg of planar). Expect
    `base` ~0,
    `omega` to be the fix; `loop7` only matters if `omega` cannot close. Do **not** start a
    production run before this reads out. See "The 2026-10-30 rebuild".
-2. **Re-run the `flexddg/uor_nb/` alanine scan on the relaxed uOR model.** This is the uOR item
-   that survives the design-basis decision: the scan that *selected* the uOR motif ran on the
-   D-residue model, so its 8 hotspots and 13.6 REU are measured on inverted stereocentres and
-   Y102's hotspot status is not trustworthy. Designing against relaxed structures does not fix
-   that, and the corrected scan may change which residues the motif should contain. Do this before
-   any uOR result is interpreted as hotspot-driven.
+2. **Rescore apj with the fixed `interface.py`, once item 1 yields valid builds.** The script is
+   done (see "The `interface.py` rewrite"); what is outstanding is running it. Two things to know
+   before you do: relaxed and as-is numbers are not comparable, so **rescore everything at once**;
+   and it is now far slower than the 3.6 s/structure it used to be — the restrained relax plus
+   `-ex1 -ex2` on a full receptor complex runs minutes per structure, so this belongs in an
+   sbatch, not an interactive session.
 
-   *(The former item 1, "repair uOR 102-107 to L chirality", is superseded by the 2026-10-30
-   decision to design against the relaxed structures — the relax performs the L conversion and
-   makes the motif source and alignment target consistent, which is what the design needs.
-   Settling the hand against the J126 density is still worthwhile for the structural record but is
-   off the critical path.)*
+   *(Two items formerly in this slot are closed. "Repair uOR 102-107 to L chirality" is superseded
+   by the decision to design against the relaxed structures — the relax performs the L conversion
+   and makes the motif source and alignment target consistent. "Re-run the `flexddg/uor_nb/`
+   alanine scan" is dropped by the 2026-10-30 decision not to re-run it; uOR's motif definition
+   stays permanently caveated. Settling the hand against the J126 density is still worthwhile for
+   the structural record but is off the critical path.)*
 3. **~~Fix the blind spots in `cyclize/validate.py`~~ — DONE 2026-10-30 (`c369694`).** Five gates
    added: no cis peptide bonds **at all**, omega within 30 deg of planar, route-aware closure
    (amide `O...N` 2.05-2.45 A; disulfide S-S 1.90-2.20 A with |chi3| 60-120 deg), intra-peptide
@@ -1040,20 +1192,21 @@ rebuild chain (50318433 -> 50319161 -> 50321818) is in flight and is item 1.
    register constraint that forces even-length motifs and 0- or 2-residue closures. If the geometry
    is infeasible, no amount of sampling fixes it and the register itself has to be revisited. This
    is a design question, not a scripting one, and it gates the apj rebuild.
-5. **Only then rescore apj.** The scoring fixes below are real but pointless against bad builds:
-   a. test `-ex1 -ex2` (the emitted XML uses the default rotamer library with no TaskOperations),
-      then a motif-sidechain-restrained relax if needed, keeping the route-aware
-      `PeptideCyclizeMover` guard;
-   b. a `--native` flag that scores the native peptide through the identical pipeline and reports
-      **design - native**. `dG_separated` is explicitly not a ddG -- and, as the self-intersection
-      finding shows, it is blind to intra-peptide energy entirely, so it must never be the only
-      ranking criterion again.
+5. **~~The `interface.py` scoring fixes~~ — DONE 2026-10-30.** Restrained relax, `--native`
+   (reporting `dG_vs_native` = design − native), `-ex1 -ex2`, and the post-relax motif
+   measurement that was missing. Full description under "The `interface.py` rewrite"; *running*
+   it is item 2, and it is pointless against bad builds, which is why it sits behind item 1.
+
+   Still outstanding from this item: **a motif-sidechain-restrained relax arm.** The relax
+   currently restrains CA only, which is what lets the peptide travel up to 1.26 Å. That is
+   visible now (`pep_shift`, `motif_rmsd_relaxed`) rather than silent, but if the rescore shows
+   designs buying their dG by walking the motif, restraining the motif sidechains is the fix.
 6. **`cldn6_9v32fab` needs a go/no-go decision, and the evidence now points at no-go.** Resolved
    2026-10-30: the interface is a one-residue pharmacophore because the epitope is only 11% conserved
    (see the scan section above), and the dead heavy chain is an artifact of the chimera holding the
    Fab in its CLDN18.2 pose. Nothing further to check -- the question is whether to spend scaffolding
    effort on one tyrosine, and the honest answer is that APJ and uOR are far better starting points.
-7. **Make `run_task` seed explicitly instead of by task-file position** (`cyclize/slurm.py:143`).
+7. **Make `run_task` seed explicitly instead of by task-file position** (`cyclize/cyclize/slurm.py:143`).
    The 8 bit-identical uOR variants are explained -- a seed collision between two submissions whose
    task files share their first eight entries, see Open questions -- so this is no longer a mystery,
    just a latent trap: any future resubmission that happens to preserve ordering silently reruns the
@@ -1063,9 +1216,12 @@ rebuild chain (50318433 -> 50319161 -> 50321818) is in flight and is item 1.
    relaxed structures.** The relaxed model *is* the working input now. For the record, the two
    earlier reasons for replacing it have both dissolved: 50216944 showed the transplant clash, not
    the model, accounted for ~330 of the ~400 REU; and the `rama_prepro` strain of 33-37 was the
-   D residues scored against L tables, which the relax resolves (31.96 -> 9.50 on chain A). What
-   remains is not a modelling task but a measurement one — re-run the `uor_nb` scan (item 2) —
-   plus the optional density work noted there.
+   D residues scored against L tables, which the relax resolves (31.96 -> 9.50 on chain A).
+   ~~What remains is not a modelling task but a measurement one — re-run the `uor_nb` scan.~~
+   **Also closed, by the decision not to re-run that scan** (standing decision 5). So nothing
+   remains under this item at all: the uOR motif definition is simply accepted as unverified.
+   The optional density work noted below is the only thing still open here, and it is off the
+   critical path.
 9. `design_i2`, and the APJ CDR1/CDR3 surface question, both still open and both unstarted.
 
 Do **not** re-run the i+1 sweep or add nstruct to it: item 1 under "What to do next" shows the
@@ -1086,18 +1242,25 @@ models, which `prep/nanobody_gpcr_prep.md` and `scripts/prep_structures.py` refe
 provenance for `uor_complex.pdb` and `apj_complex.pdb`. The 17 MB of relax decoys under
 `flexddg/cldn6_9v32fab/relax/decoys/` stays gitignored and is regenerable from `relax.sbatch`.
 
-**Pushed through `7955955` (verified against the remote with `git ls-remote`).** The claim that
-nothing had ever been pushed was wrong. What is *not* on the remote is **all of 2026-10-30**: the
-invalidation findings, `cyclize/ARCHIVE.md`, the `omega_trans` fix, the rebuild scripts and the
-inspection set — 22 uncommitted paths. The remote is the durable copy and `$SCRATCH` purges at
-90 days, so committing today's work is the outstanding housekeeping step.
+**Pushed through `5849197` (verified against the remote with `git ls-remote`).** All of
+2026-10-30 up to that commit is on the remote: the invalidation findings, `cyclize/ARCHIVE.md`, the
+`omega_trans` fix, the rebuild scripts, the inspection set, `flexddg/cldn6_9v32fab/`'s
+`analysis_output/` + `plots/`, and the raw Coot / AF3 input models. The earlier note here — "22
+uncommitted paths, committing today's work is the outstanding housekeeping step" — is done.
 
-Uncommitted as of 2026-10-30: this file, `flexddg/README.md`, and the new
-`flexddg/cldn6_9v32fab/analysis_output/` + `plots/` from the finished scan. The latter two match
-what is tracked for `cldn18_9v32/` and should be committed the same way. Job 50216944's outputs in
-`cyclize/scripts/relax_iface/` are untracked and not covered by `.gitignore`; they are cheap to
-regenerate (~3 min for all 9) but the `score.sc` files are the only record of the as-is/relax
-comparison, so commit those if the protocol changes under them.
+**Uncommitted as of this edit:** the `interface.py` rewrite, the relax/reexcise Slurm fix, and
+the documentation pass that records both (`STATUS.md`, `README.md`, `cyclize/README.md`,
+`cyclize/ARCHIVE.md`, `cyclize/inspect/README.md`, `flexddg/README.md`,
+`prep/nanobody_gpcr_prep.md`, `cyclize/scripts/{interface.py,reexcise_motifs.py,
+relax_inputs.sbatch,distill.sbatch}`). Commit and push these — `$SCRATCH` purges at 90 days and
+the remote is the durable copy.
+
+Job 50216944's outputs in `cyclize/scripts/relax_iface/` are **tracked** — 54 files — even though
+`.gitignore:54` lists the directory, because `.gitignore` does not apply to paths already in the
+index. (An earlier version of this note claimed the opposite on both counts; it was wrong twice.)
+That is the right outcome: the `score.sc` files are the only record of the as-is/relax comparison.
+The protocol **has** now been folded into `interface.py` (default on), so `relax_iface/` is the
+historical record of the experiment rather than a live tool.
 
 `motif_scaffold/` checked 2026-10-29: the 512 rows of `scores_prod.csv` correspond 1:1 to 512 PDBs in
 `motif_scaffold/runs_prod/` (plus 1024 trajectory frames under `runs_prod/traj/`), so that scored set

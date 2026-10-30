@@ -295,8 +295,9 @@ score in REU with no reference-state correction, so it is only ever a relative r
 enough to put apj into sensible territory -- the 52 representatives run **-25.2 to positive**, with
 `short__amide__DPRO-GLY` best at -25.2 REU over 1429 A^2 of buried surface. It is a **sidechain**
 repack only; backbone clash from the superposition is not relieved, which is intended, since
-`validate` has already rejected anything closer than 2.2 A. Cost is ~3.6 s/structure, so the 51
-representatives take about three minutes.
+`validate` has already rejected anything closer than 2.2 A. Cost was ~3.6 s/structure, so the 52
+representatives took about three minutes. (An earlier version of this sentence said 51; the count
+is 52, as three lines above and the cluster table both have it.)
 
 > **That "which is intended" was wrong, and it is the bug this whole section failed to catch**
 > (established 2026-10-30, job 50216944). `validate`'s 2.2 A filter is measured on the **motif**, not
@@ -305,6 +306,13 @@ representatives take about three minutes.
 > moves uOR from +367/+913 to -14/-33 and apj by a further 15-25 REU. **Every number in this section
 > and in the committed `interface.csv` files is an as-is number and is therefore suspect.** See
 > "Resolved 2026-10-30" below before using any of them.
+>
+> **`interface.py` was rewritten the same day and no longer works this way.** The restrained relax
+> is in and default-on, along with `--native` (giving `dG_vs_native` = design − native), `-ex1
+> -ex2`, and `motif_rmsd_relaxed`, which measures in place whether the relax walked the motif off
+> the epitope. The cost went from ~3.6 s/structure to **minutes** per structure, so it is an
+> sbatch job now. Nothing has been rescored yet — that waits on the rebuild producing valid
+> builds. Full description in `../STATUS.md`, "The `interface.py` rewrite".
 
 **uOR interface numbers are not usable.** Its 68 representatives come out at **+370 to +413 REU**
 against apj's -25. In the *input pose* this is not a single bad contact: measured in the current
@@ -383,10 +391,13 @@ Three things bound that conclusion:
 - **The relief comes from moving the design, and motif fidelity was not re-measured.** The receptor
   barely moves (CA RMSD 0.13-0.17 A) but the peptide does: 0.43-0.72 A on uOR, up to **1.26 A (max
   2.88 A)** on apj `short__amide__DPRO-GLY`. Against original motif RMSDs of 0.09-0.65 A that is a
-  shift comparable to the whole motif-fidelity budget. **Post-relax motif RMSD against the parent
-  nanobody is the missing measurement**; until it exists, a relaxed pose scoring -33 cannot be
-  claimed to still present the pharmacophore it was built for. If it turns out large, the protocol
-  needs motif-atom restraints rather than CA-only.
+  shift comparable to the whole motif-fidelity budget. ~~**Post-relax motif RMSD against the parent
+  nanobody is the missing measurement**~~ — **it exists as of 2026-10-30**: `interface.py` writes
+  `motif_rmsd_relaxed` (in place, no re-fitting) and `pep_shift` on every row, and the summary
+  print ranks only structures holding the motif within 1.0 A. Until the rescore actually runs,
+  though, the *numbers* above are still unaccompanied by it, so a relaxed pose scoring -33 cannot
+  yet be claimed to still present the pharmacophore it was built for. If the shift turns out large
+  across the set, the protocol needs motif-atom restraints rather than CA-only.
 - `dG_cross` reads 0.000 in every relax arm (the `VirtualRoot` changes the fold tree). Use
   `dG_separated` and `ddg`, which are consistent across both arms.
 
@@ -399,10 +410,12 @@ and has to be re-measured under the relax protocol before +34 / +41 / +45 is quo
 10-14.~~ **Superseded 2026-10-30:** that gap is D residues scored against L Ramachandran tables,
 not strain — a CA-restrained relax of chain A takes `rama_prepro` from 31.96 to 9.50.
 
-Caveat on the native control itself: it is a real per-scaffold measurement but **no committed script
-reproduces it**, so it cannot currently be re-run after an input change. Rebuilding it as a
-`--native` flag on `interface.py` is the obvious fix and would make the control usable as intended --
-now doubly needed, since the control has to be redone under relax regardless.
+Caveat on the native control itself: it was a real per-scaffold measurement but **no committed
+script reproduced it**, so it could not be re-run after an input change. ~~Rebuilding it as a
+`--native` flag on `interface.py` is the obvious fix.~~ **Done 2026-10-30 — `--native` is
+implemented and on by default**, scoring the excised motif in the receptor through the same
+protocol (relax included) and reporting `dG_vs_native` = design − native. The floor can now be
+re-measured rather than quoted.
 
 ### The uOR clash is a chirality error in the input model (2026-10-30)
 
@@ -434,35 +447,41 @@ presence of the thing they are meant to bind.**
 
 Two details in `cyclize/validate.py` let this through unnoticed:
 
-- `superimpose_on_motif` fits on **CA only** (`atom='CA'`, `validate.py:39`). For a transplant whose
+- `superimpose_on_motif` fits on **CA only** (`atom='CA'`, `cyclize/validate.py:170`). For a transplant whose
   entire purpose is reproducing specific sidechain contacts, nothing constrains the sidechains.
-- `min_receptor_distance` is called with `skip_nums={motif residues}` (`validate.py:96`), so the
+- `min_receptor_distance` was called with `skip_nums={motif residues}` (`cyclize/validate.py:189`), so the
   2.2 A clash filter is measured **only on residues the design added**. The skip is deliberate and
   its stated rationale is sound -- without it, native contacts like Y102 get flagged as clashes and
   all 50 structures fail. But the rationale assumes the motif keeps its native sidechain geometry,
-  which is precisely what breaks here. **A motif Tyr at 1.08 A is invisible to validation by
+  which is precisely what breaks here. **A motif Tyr at 1.08 A was invisible to validation by
   construction**, which is why 68 of 68 passed.
+
+**Both halves were addressed on 2026-10-30 in `c369694`, but only one was fixed.** The clash
+filter no longer exempts the motif -- motif residues get a slacker `motif_clash` threshold (2.2 A)
+instead of being skipped, see the `validate` section below. The **CA-only fit was not changed**,
+so nothing still constrains transplanted sidechains during superposition; that is why
+`interface.py` reports `motif_rmsd_relaxed` as a separate column rather than trusting the fit.
 
 So the fix order is cheapest-first, and a restrained relax is *not* the first thing to try:
 
-1. **Check why `pack_input=true` is not already fixing a Tyr chi flip.** The emitted XML uses the
-   default rotamer library -- no `-ex1 -ex2`, no TaskOperations. A repack able to reach the native
-   rotamer should resolve most of this for free, with no relax and no peptide movement. Test on one
-   structure; if extra rotamers fix it, this is a packer-resolution bug and everything downstream
-   gets simpler.
-2. **If that is not enough, restrain motif *sidechain* atoms to native during the relax**, not just
-   CA. That is the targeted version of 50216944 and it addresses that job's open caveat directly:
-   it relieves the clash without letting the peptide walk off the pharmacophore.
-3. **For a real ddG, score the native peptide through the identical pipeline and report
-   design - native.** `dG_separated` is explicitly not a ddG. A native reference is what cancels the
-   uOR model's intrinsic strain and makes its numbers comparable to apj -- worth considerably more
-   than any change to the alignment target, and it is the `--native` flag already on the backlog.
+1. **~~Check why `pack_input=true` is not already fixing a Tyr chi flip.~~ DONE 2026-10-30.** The
+   emitted XML used the default rotamer library -- no `-ex1 -ex2`, no TaskOperations. `-ex1 -ex2`
+   is now on by default (`--no-ex` to disable). It was **not** sufficient on its own, so this was
+   not merely a packer-resolution bug; the relax is in as well.
+2. **Restrain motif *sidechain* atoms to native during the relax**, not just CA. **Still open.**
+   The relax that shipped restrains CA only, which is what lets the peptide travel up to 1.26 A.
+   That is now *visible* (`motif_rmsd_relaxed`, `pep_shift`) rather than silent, but if the
+   rescore shows designs buying their dG by walking the motif, this is the fix.
+3. **~~For a real ddG, score the native peptide through the identical pipeline and report
+   design - native.~~ DONE 2026-10-30** — `--native`, on by default, giving the `dG_vs_native`
+   column. `dG_separated` is explicitly not a ddG. A native reference is what cancels the uOR
+   model's intrinsic strain and makes its numbers comparable to apj.
 
-Items 1-2 patch this at **scoring** time, which is the right place to start because it is cheap and
-changes nothing upstream. The **durable** fix is further back: relax the final designs with the
-receptor present, so the motif sidechains are optimised against the surface they have to bind rather
-than against solvent. That is a change to the build, not to `interface.py`, and it should wait until
-item 1 has established how much of the problem is merely packer resolution.
+Items 1-3 patch this at **scoring** time, which is the right place to start because it is cheap and
+changes nothing upstream; 1 and 3 have landed and 2 is held pending evidence that it is needed. The
+**durable** fix is further back: relax the final designs with the receptor present, so the motif
+sidechains are optimised against the surface they have to bind rather than against solvent. That is
+a change to the build, not to `interface.py`.
 
 ### Actual root cause: uOR residues 102-107 are D-amino acids
 
@@ -536,10 +555,18 @@ this page -- that the designs' sidechains were simply never optimised against th
 **What this means for the work.** uOR designs cannot be rescored into validity; they were pinned to
 mirror-imaged targets and need rebuilding. The repair is cheaper than the "replace the uOR input
 model" item it supersedes -- it is a six-residue local geometry fix, not a new structure -- but it
-sits upstream of everything: repair the model, re-run the `../flexddg/uor_nb/` alanine scan (the
-hotspots that **selected this motif** were measured on D residues, so Y102's hotspot status is not
-yet trustworthy), re-excise the scaffolds from the repaired pose, then rebuild. **apj is untouched
-by all of this** and the scoring fixes above still apply to it.
+sits upstream of everything: repair the model, ~~re-run the `../flexddg/uor_nb/` alanine scan~~,
+re-excise the scaffolds from the repaired pose, then rebuild. **apj is untouched by all of this**
+and the scoring fixes above still apply to it.
+
+> **Two 2026-10-30 decisions change this paragraph.** The "repair the model" step is superseded by
+> designing against the **relaxed** structures — the relax performs the L conversion Rosetta was
+> already doing silently and puts the motif source and the alignment target in one pose. And the
+> `uor_nb` rescan is **not being done**: uOR is parked behind apj, so re-establishing its
+> motivation is work for something unscheduled. The consequence is permanent rather than pending —
+> the hotspots that **selected this motif** were measured on D residues, Y102's hotspot status is
+> unverified, and that is now a standing caveat on every uOR result rather than a to-do. See
+> `../STATUS.md`, "Decision: do not re-run the `uor_nb` alanine scan".
 
 One caution on the repair itself: reflecting CB across the N-CA-C plane is the minimal correction,
 but the sidechains then need rebuilding and the loop needs refinement against the original J126
@@ -614,10 +641,12 @@ receptor is ever replaced, **the scaffolds must be regenerated from that same re
 every design inherits a systematic offset.
 
 So: **every committed `interface.csv` number is an as-is number and therefore suspect**, uOR's
-catastrophically and apj's by 15-25 REU. The fix is to port this sbatch's protocol into
-`interface.py` (keeping the route-aware `PeptideCyclizeMover` guard) and rescore all four targets.
-Run the native control after any change to an input complex -- it costs seconds and it is the only
-thing that distinguishes a bad design from a bad receptor.
+catastrophically and apj's by 15-25 REU. ~~The fix is to port this sbatch's protocol into
+`interface.py`.~~ **Ported 2026-10-30**, route-aware `PeptideCyclizeMover` guard intact and the
+mover ordered before the relax so an amide design is a ring before anything minimizes it. What
+remains is to **rescore all four targets**, which waits on the rebuild. Run the native control
+(`--native`, now default) after any change to an input complex — it is the only thing that
+distinguishes a bad design from a bad receptor.
 
 ## Use
 
@@ -625,7 +654,7 @@ thing that distinguishes a bad design from a bad receptor.
 bin/cyclize register apj          # hairpin register report, writes nothing
 bin/cyclize setup    apj          # enumerate variants -> inputs/, variants.txt, setup.log
 bin/cyclize smoke    apj long__amide__DPRO-GLY --nstruct 3   # one variant in $SCRATCH/cyclize_smoke/
-bin/cyclize submit   apj          # one array task per variant + a validation job after
+bin/cyclize submit   apj          # array tasks of slurm.per_task variants + a validation job after
 bin/cyclize status   apj          # per-variant closure state and active jobs
 bin/cyclize validate apj          # analysis_output/{results,summary}.csv
 ```
@@ -638,12 +667,20 @@ python3 scripts/plot_degeneracy.py                # scripts/degeneracy.png
 python3 scripts/representatives.py                # <target>/representatives/, one PDB per cluster
 ml biology rosetta/3.14
 python3 scripts/rescore.py apj uor                # <target>/rescore/rescore.csv
-python3 scripts/interface.py apj uor              # <target>/interface/interface.csv
+python3 scripts/interface.py apj uor              # <target>/interface/interface.csv -- SLOW, see below
 python3 scripts/compare_prebug.py                 # pre/post rm_lower-fix geometry, reports only
 ```
 
+`interface.py` is no longer a three-minute script. Since the 2026-10-30 rewrite it runs a
+CA-restrained `FastRelax` and repacks with `-ex1 -ex2` on a full receptor complex, which is
+**minutes per structure** against the old ~3.6 s. Submit it; do not run it interactively over a
+whole target. `--no-relax --no-ex` restores the old speed and the old (wrong) numbers, and is for
+regression only.
+
 All of the above over every target at once, as a job rather than in an `sh_dev` session -- the
-interface scoring is ~3.6 s/structure and the four targets carry several hundred representatives:
+four targets carry several hundred representatives. **The `-t 04:00:00` below is now far too
+short**: at ~3 min/structure the interface step alone is tens of hours serially, so fan it out
+across an array or submit it separately. See the header of `scripts/distill.sbatch`.
 
 ```bash
 sbatch -D $PWD -J cyclize_distill -p normal,possu -t 04:00:00 -c 1 --mem 8G \
@@ -855,7 +892,7 @@ possu tree is still the place to *read* source, offline docs and integration tes
   | treatment | total |
   | --------- | ----- |
   | raw read, no cyclization | 4009.6 |
-  | `PeptideCyclizeMover` only (what `interface.py` does) | **3236.5** |
+  | `PeptideCyclizeMover` only (what `interface.py` did before the 2026-10-30 rewrite added a relax) | **3236.5** |
   | `ModifyVariantType` x2 + `PeptideCyclizeMover` | **3236.5** |
 
   `PeptideCyclizeMover` strips the terminus variants itself, so the `ModifyVariantType` pair that
@@ -926,8 +963,10 @@ possu tree is still the place to *read* source, offline docs and integration tes
   -> 2.45-2.88 A) and flips `dG_separated` from +367/+913 to **-14 to -33**, while the three apj
   controls barely move on geometry. So the ~400 REU was `interface.py` never relieving backbone.
   Two consequences: the relax arm is *not* neutral (apj improves 15-25 REU too, and its top two
-  reorder), and the relief is bought by moving the peptide up to 1.26 A CA RMSD, so **post-relax
-  motif RMSD is the missing measurement**.
+  reorder), and the relief is bought by moving the peptide up to 1.26 A CA RMSD, so ~~**post-relax
+  motif RMSD is the missing measurement**~~ — **added 2026-10-30 as `interface.py`'s
+  `motif_rmsd_relaxed` / `pep_shift` columns**, though the rescore that would populate them across
+  the set has not been run.
 
   The **native**-pair control -- uOR `dG_separated` +34 to +45 and `total_score` +180 to +209 against
   apj's -6 to -19 and ~-240 -- was read as a **floor** under every uOR number. That reading did
