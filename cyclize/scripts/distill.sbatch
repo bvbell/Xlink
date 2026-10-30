@@ -2,8 +2,16 @@
 # Full distillation pass over every target: cluster the passing structures down to distinct
 # conformations, then score each representative on rama_prepro and on the interface.
 #
-# Submitted rather than run interactively because the interface scoring is ~3.6 s/structure and the
-# four targets together carry several hundred representatives.
+# Submitted rather than run interactively because the four targets together carry several hundred
+# representatives.
+#
+# WALL CLOCK, READ BEFORE SUBMITTING (2026-10-30). The interface scoring used to be ~3.6 s per
+# structure; since the interface.py rewrite it runs a CA-restrained FastRelax and repacks with
+# -ex1 -ex2 on a full receptor complex, which measured ~3 MINUTES per structure. Several hundred
+# representatives is therefore tens of hours in one serial task, not the 4 h this was submitted
+# with. Either fan the interface step out across an array (one target, or one chunk, per task) or
+# submit it separately with a realistic -t. Do not just raise the limit on this script and walk
+# away -- `normal` allows 7 d but a single-task job that long is poor scheduler etiquette.
 #
 #   sbatch -D /scratch/users/bvbell/xlink/cyclize scripts/distill.sbatch
 #
