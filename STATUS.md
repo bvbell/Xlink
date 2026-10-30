@@ -1248,12 +1248,11 @@ provenance for `uor_complex.pdb` and `apj_complex.pdb`. The 17 MB of relax decoy
 `analysis_output/` + `plots/`, and the raw Coot / AF3 input models. The earlier note here — "22
 uncommitted paths, committing today's work is the outstanding housekeeping step" — is done.
 
-**Uncommitted as of this edit:** the `interface.py` rewrite, the relax/reexcise Slurm fix, and
-the documentation pass that records both (`STATUS.md`, `README.md`, `cyclize/README.md`,
-`cyclize/ARCHIVE.md`, `cyclize/inspect/README.md`, `flexddg/README.md`,
-`prep/nanobody_gpcr_prep.md`, `cyclize/scripts/{interface.py,reexcise_motifs.py,
-relax_inputs.sbatch,distill.sbatch}`). Commit and push these — `$SCRATCH` purges at 90 days and
-the remote is the durable copy.
+**Committed through `d2ab2eb`, NOT yet pushed.** Three commits sit ahead of `origin/main`:
+`2e198e0` (relax fan-out + reexcise scorefile merge), `8fabada` (the `interface.py` rewrite),
+`d2ab2eb` (the `uor_nb` decision and the docs audit). Working tree clean. **Push them** —
+`$SCRATCH` purges at 90 days and the remote is the only durable copy, so until `git push` runs
+this work exists in exactly one place.
 
 Job 50216944's outputs in `cyclize/scripts/relax_iface/` are **tracked** — 54 files — even though
 `.gitignore:54` lists the directory, because `.gitignore` does not apply to paths already in the
