@@ -383,6 +383,53 @@ def test_geometry_test_gate_parity():
         check('%s reaches the CSV' % col, src.count(col) >= 2, True)
 
 
+def test_interface_declares_the_ring():
+    '''The scoring relax must know the peptide is a ring, by whichever chemistry closes it.
+
+    interface.py declared it for amides (PeptideCyclizeMover) and for disulfides declared NOTHING,
+    while passing no -in:detect_disulf either -- so the S-S survived FastRelax only if Rosetta
+    happened to autodetect it. Relax a ring the pose thinks is open and the termini drift apart, so
+    the dG belongs to a different molecule. The build never relied on autodetection (ForceDisulfides
+    plus -in:detect_disulf false); scoring must not either.
+
+    Also pins the motif-restrained arm, which exists to tell "the clash is relievable" apart from
+    "the relax slid the motif out of the way".
+    '''
+    print('interface declares the ring')
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        'iface', os.path.join(ROOT, 'scripts', 'interface.py'))
+    iface = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(iface)
+
+    amide = iface.xml(True, 'B', relax=True)
+    ss = iface.xml(False, 'B', relax=True, disulfide='1:10')
+    check('amide ring is declared', 'PeptideCyclizeMover' in amide, True)
+    check('disulfide ring is declared', 'ForceDisulfides name="cyc" disulfides="1:10"' in ss, True)
+    check('no PeptideCyclizeMover on the disulfide route', 'PeptideCyclizeMover' in ss, False)
+    # It has to be declared BEFORE the relax, or declaring it is pointless.
+    check('ring declared before FastRelax runs',
+          ss.index('<Add mover="cyc"/>') < ss.index('<Add mover="relax"/>'), True)
+
+    # Motif-restrained arm: two generators, tight on the motif, loose on everything else.
+    loose = iface.xml(True, 'B', relax=True)
+    tight = iface.xml(True, 'B', relax=True, motif_resnums='1-8', motif_sd=0.1)
+    check('default arm restrains everything uniformly',
+          loose.count('CoordinateConstraintGenerator'), 1)
+    check('motif arm splits the restraint in two',
+          tight.count('CoordinateConstraintGenerator'), 2)
+    check('motif selector is applied', 'residue_selector="motif"' in tight, True)
+    check('the rest is the complement, not everything',
+          'residue_selector="notmotif"' in tight, True)
+    check('both generators are removed before InterfaceAnalyzer',
+          'constraint_generators="coordtight,coordgen"' in tight, True)
+    # ssapp prepends a Cys, so its motif starts at pose position 2.
+    ssm = iface.xml(False, 'B', relax=True, motif_resnums='2-9', motif_sd=0.1, disulfide='1:10')
+    check('ssapp motif range is offset by the prepended Cys',
+          '<Index name="motif" resnums="2-9"/>' in ssm, True)
+
+
 def test_analysis_passes_route():
     '''Production analysis must tell `check` which chemistry it is looking at.
 
@@ -416,6 +463,7 @@ if __name__ == '__main__':
                test_plan_indices, test_geometry_gates, test_ssmut_needs_no_sampling,
                test_motif_identified_by_position, test_geometry_test_input,
                test_geometry_test_gate_parity, test_analysis_passes_route,
+               test_interface_declares_the_ring,
                test_cys_names, test_runs_helper]:
         fn()
     print('\n%d failure(s)' % len(FAILS))

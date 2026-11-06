@@ -337,11 +337,12 @@ Note also that residue 1 has no preceding residue and residue N no following one
 does not exist for either appended Cys -- the two residues `ssapp` actually adds cannot be judged by
 this term at all.
 
-#### The same rule was broken twice in the scoring code (found and fixed 2026-11-06)
+#### The same rule was broken three times in the scoring code (found and fixed 2026-11-06)
 
-The principle above -- **a disulfide-closed ring has no last-to-first peptide bond** -- was stated
-here and then violated in two places, both of which measured that non-existent bond's dihedral and
-folded it into `omega_max_dev` and the cis count:
+The principle above -- **a disulfide-closed ring has no last-to-first peptide bond, and the ring it
+does have must be declared before anything minimises it** -- was stated here and then violated in
+three places. The first two measured that non-existent bond's dihedral and folded it into
+`omega_max_dev` and the cis count:
 
 * `scripts/run_geometry_test.py` walked the ring cyclically for every route. Over all 1950 ss
   structures this moved the `omega_max_dev` median from **15.1 to 43.0 deg** and cut `cis == 0`
@@ -354,11 +355,25 @@ folded it into `omega_max_dev` and the cis count:
   gating a meaningless O...N in its place. It also omitted `expect_d`, so every deliberate D
   residue (the D-Cys of a `DCYD` pair, the D turn seed of `DPRO-GLY`) counted as a chirality error.
 
-Both now pass `route` through, and `run_geometry_test.py` imports every threshold from
-`validate` rather than restating it. Regression tests: `test_geometry_test_gate_parity` and
-`test_analysis_passes_route`. **The general lesson is the same one the `-s` wrong-pose bug taught
-(see "The anchor junction"): a test or an analysis that restates the gate instead of calling it
-will drift from it, and the drift is silent.**
+The third is the mirror image -- not a phantom bond measured, but **the real bond never declared**:
+
+* `scripts/interface.py` emitted `PeptideCyclizeMover` for the amide route and, for the disulfide
+  routes, **nothing at all** -- while passing no `-in:detect_disulf` either, so the S-S survived
+  `FastRelax` only if Rosetta happened to autodetect it from the input coordinates. Its own
+  docstring states the hazard for amides ("relaxing an amide design that Rosetta still thinks is
+  linear lets the termini drift apart and scores a different molecule"); the disulfide case is the
+  same hazard and had no guard. Note the build never relied on autodetection -- it emits
+  `ForceDisulfides` (`build.py:282`) and runs with `-in:detect_disulf false`. **Fixed:** `xml()`
+  now takes a `disulfide="a:b"` argument and emits `ForceDisulfides` ahead of the relax, which is
+  to the disulfide routes exactly what `PeptideCyclizeMover` is to the amide one. This had not yet
+  bitten anything, because no relaxed scoring run has ever been performed (see "Interface score").
+
+All three now pass `route` (or declare the ring) through, and `run_geometry_test.py` imports every
+threshold from `validate` rather than restating it. Regression tests:
+`test_geometry_test_gate_parity`, `test_analysis_passes_route` and
+`test_interface_declares_the_ring`. **The general lesson is the same one the `-s` wrong-pose bug
+taught (see "The anchor junction"): a test or an analysis that restates the gate instead of calling
+it will drift from it, and the drift is silent.**
 
 What the disulfide routes actually fail on, once scored correctly, is **motif drift** -- ssapp
 holds the transplanted motif *worse* than amide (486/600 against 380/600 in the `omega` arm), which
@@ -441,6 +456,39 @@ is 52, as three lines above and the cluster table both have it.)
 > the epitope. The cost went from ~3.6 s/structure to **minutes** per structure, so it is an
 > sbatch job now. Nothing has been rescored yet — that waits on the rebuild producing valid
 > builds. Full description in `../STATUS.md`, "The `interface.py` rewrite".
+
+> ### The relax has still never run, and two things were missing from it (2026-11-06)
+>
+> **Checked on disk, not inferred:** `apj/interface/cyclic.xml` and `linear.xml`, both dated
+> 2026-10-30 11:43, contain **zero** relax movers — no `FastRelax`, no `coordgen`, no
+> `VirtualRoot` — and `apj/interface/interface.csv` carries 16 columns, none of them
+> `motif_rmsd_relaxed`, `pep_shift` or `dG_vs_native`, with **no native rows at all**. No CSV
+> anywhere in the repo contains those columns. So the only interface numbers that exist are
+> **as-is, no-relax** numbers on archived (invalid) structures, and `../STATUS.md`'s "Verified end
+> to end on 2026-10-30" table describes output that is not on disk. *(That same STATUS.md passage
+> also says `uor/interface/` has no `interface.csv`; it does — 9667 bytes, dated 10-29.)*
+>
+> **Consequence: there is no relaxed baseline to compare anything to.** The first relaxed run will
+> be the baseline, not a comparison against one.
+>
+> Two gaps were fixed before that run, both found by reading the emitted XML:
+>
+> 1. **The disulfide ring was never declared.** See "The disulfide routes take the opposite rule"
+>    above. `xml()` now takes `disulfide="a:b"` and emits `ForceDisulfides` ahead of the relax.
+> 2. **The relax gave the transplanted motif no special status.** The single
+>    `CoordinateConstraintGenerator` carried **no `residue_selector`**, so every CA in the pose got
+>    the same `sd=0.5` leash — motif, added turn residues and all ~350 receptor residues alike. That
+>    is right for relieving a rigid-placement clash and wrong for asking whether the clash is
+>    relievable *without* abandoning the motif, because the cheapest escape is to slide the
+>    pharmacophore and `motif_rmsd_relaxed` then only reports it after the fact. `xml()` now takes
+>    `motif_resnums` + `motif_sd` and splits the restraint (tight on the motif, `RELAX_SD` on the
+>    complement). **Note the asymmetry this removes: the build freezes motif backbone at `bb="0"`,
+>    while the scoring relax had been letting it move as freely as anything else — rigid where the
+>    motif is constructed, loose where it is judged.**
+>
+> Both arms are meant to be run and compared: uniform-`0.5` (arm A, what the protocol did) against
+> motif-tight (arm B). Arm A alone cannot separate "the clash is relievable" from "the relax moved
+> the motif out of the way". Pinned by `test_interface_declares_the_ring`.
 
 **uOR interface numbers are not usable.** Its 68 representatives come out at **+370 to +413 REU**
 against apj's -25. In the *input pose* this is not a single bad contact: measured in the current

@@ -159,25 +159,75 @@ def peptide_shift(before_path, after_path):
                          for x, y in pairs) / len(pairs))
 
 
-def xml(cyclize_it, receptor_chain, relax=True):
+RELAX_SD = 0.5              # CA coordinate restraint on everything the relax is free to adjust
+
+
+def xml(cyclize_it, receptor_chain, relax=True, motif_resnums=None, motif_sd=None,
+        disulfide=None):
     '''The scoring protocol for one route class.
 
     Mover order matters. PeptideCyclizeMover must run FIRST so the pose knows it is a ring before
     anything minimizes it -- relaxing an amide design that Rosetta still thinks is linear lets the
     termini drift apart and scores a different molecule. The constraints come off before
     InterfaceAnalyzer so the reported energies are plain ref2015.
+
+    `motif_resnums` + `motif_sd` add the MOTIF-RESTRAINED arm. By default every CA in the pose --
+    motif, added turn residues and all ~350 receptor residues alike -- gets the same RELAX_SD leash,
+    which is right for relieving a rigid-placement clash but wrong for asking whether the clash is
+    relievable WITHOUT abandoning the transplanted motif: the cheapest escape is often to slide the
+    pharmacophore, and `motif_rmsd_relaxed` then only tells you so after the fact. Passing a tighter
+    `motif_sd` splits the restraint in two, so the relax has to move the things that are supposed to
+    move. Note the asymmetry this fixes: the BUILD freezes motif backbone at bb="0", while the
+    scoring relax has been letting it move as freely as anything else -- rigid where it is
+    constructed, loose where it is judged.
+
+    `motif_resnums` is POSE numbering, and the pose is written peptide-first, so for an 8-residue
+    motif it is "1-8" on the amide route and "2-9" on ssapp, which prepends a Cys. One XML is
+    emitted per route group, which is why that stays consistent within a call.
+
+    `disulfide` is "a:b" in the same pose numbering and emits ForceDisulfides, which is to the
+    disulfide routes what PeptideCyclizeMover is to the amide one. Pass it for ssapp/ssmut; passing
+    `cyclize_it` there instead would force an N-to-C amide across the S-S gap (see ../README.md,
+    "The disulfide routes take the opposite rule").
     '''
-    mover = ('    <PeptideCyclizeMover name="cyc" residue_selector="pep"/>\n' if cyclize_it else '')
-    step = '    <Add mover="cyc"/>\n' if cyclize_it else ''
+    # Declare the ring BEFORE anything minimises it -- amide and disulfide alike.
+    #
+    # The amide half of this was always here; the disulfide half was missing entirely, and nothing
+    # passed -in:detect_disulf either, so the S-S survived the relax only if Rosetta happened to
+    # autodetect it. That is the same defect the docstring above describes for amides: relax a ring
+    # the pose thinks is open and the termini drift apart, so the dG belongs to a different
+    # molecule. The build does not rely on autodetection -- it emits ForceDisulfides (build.py:282)
+    # and runs with -in:detect_disulf false -- so scoring should not rely on it either.
+    if cyclize_it:
+        mover = '    <PeptideCyclizeMover name="cyc" residue_selector="pep"/>\n'
+        step = '    <Add mover="cyc"/>\n'
+    elif disulfide:
+        mover = '    <ForceDisulfides name="cyc" disulfides="%s"/>\n' % disulfide
+        step = '    <Add mover="cyc"/>\n'
+    else:
+        mover = step = ''
+    selectors = '<Chain name="pep" chains="%s"/>' % PEP_CHAIN
     relax_movers = relax_steps = ''
     if relax:
+        split = motif_resnums and motif_sd is not None
+        if split:
+            selectors += ('<Index name="motif" resnums="%s"/>'
+                          '<Not name="notmotif" selector="motif"/>' % motif_resnums)
+            gens = ('      <CoordinateConstraintGenerator name="coordtight" sd="%g" ca_only="true"'
+                    ' residue_selector="motif"/>\n'
+                    '      <CoordinateConstraintGenerator name="coordgen" sd="%g" ca_only="true"'
+                    ' residue_selector="notmotif"/>\n' % (motif_sd, RELAX_SD))
+            remove = 'coordtight,coordgen'
+        else:
+            gens = ('      <CoordinateConstraintGenerator name="coordgen" sd="%g"'
+                    ' ca_only="true"/>\n' % RELAX_SD)
+            remove = 'coordgen'
         relax_movers = (
             '    <VirtualRoot name="vroot" removable="true"/>\n'
-            '    <AddConstraints name="addcst">\n'
-            '      <CoordinateConstraintGenerator name="coordgen" sd="0.5" ca_only="true"/>\n'
+            '    <AddConstraints name="addcst">\n' + gens +
             '    </AddConstraints>\n'
             '    <FastRelax name="relax" scorefxn="sfxn_cst" repeats="1"/>\n'
-            '    <RemoveConstraints name="rmcst" constraint_generators="coordgen"/>\n')
+            '    <RemoveConstraints name="rmcst" constraint_generators="%s"/>\n' % remove)
         relax_steps = ('    <Add mover="vroot"/>\n'
                        '    <Add mover="addcst"/>\n'
                        '    <Add mover="relax"/>\n'
@@ -189,8 +239,8 @@ def xml(cyclize_it, receptor_chain, relax=True):
             '      <Reweight scoretype="coordinate_constraint" weight="1.0"/>\n'
             '    </ScoreFunction>\n'
             '  </SCOREFXNS>\n'
-            '  <RESIDUE_SELECTORS><Chain name="pep" chains="%s"/></RESIDUE_SELECTORS>\n'
-            '  <MOVERS>\n' % PEP_CHAIN + mover + relax_movers +
+            '  <RESIDUE_SELECTORS>%s</RESIDUE_SELECTORS>\n' % selectors +
+            '  <MOVERS>\n' + mover + relax_movers +
             '    <InterfaceAnalyzerMover name="ia" scorefxn="sfxn" interface="%s_%s"\n'
             '                            pack_separated="true" pack_input="true"\n'
             '                            packstat="false" interface_sc="true"\n'

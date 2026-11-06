@@ -119,11 +119,51 @@ the live sources of truth for job state.
 > (amide) and 7.39 deg (ssapp) against the headline 15.07. Compare arms on that column.
 > *(uOR's worst bond is at PHE105-**PHE106** — the same residue as defect B.)*
 >
-> #### Still not done
+> #### The relax has never run either — and this file was wrong about that
 >
-> ddG has still never been run on anything. `uor/interface/` still has no `interface.csv`. There are
-> now 13 apj/amide/`omega` + 10 apj/ssapp/`omega` artifact-excluded candidates worth scoring, which
-> is the first time that sentence has been true.
+> **Two claims in the sections below are false, checked against disk.** (1) "Verified end to end on
+> 2026-10-30" describes `interface.py` relax output — `motif_rmsd_relaxed`, `pep_shift`,
+> `dG_vs_native`, three native rows. **No CSV in the repo contains those columns and none contains a
+> native row.** `apj/interface/{cyclic,linear}.xml`, both dated 10-30 11:43, contain **zero** relax
+> movers, and `apj/interface/interface.csv` has 16 columns of as-is output on archived structures.
+> (2) "`uor/interface/` has no `interface.csv` at all" — **it does**, 9667 bytes, dated 10-29.
+>
+> So **no relaxed interface scoring has ever been performed.** The first run will be the baseline,
+> not a comparison against one. Two gaps were fixed before it, both found by reading the emitted XML:
+>
+> | gap | what it was | fix |
+> | --- | --- | --- |
+> | **the disulfide ring was never declared** | `PeptideCyclizeMover` for amide, **nothing** for ssapp/ssmut, and no `-in:detect_disulf` either, so the S-S survived `FastRelax` only if Rosetta autodetected it. The build never relied on that (`ForceDisulfides`, `build.py:282`, plus `-in:detect_disulf false`). | `xml(disulfide="a:b")` emits `ForceDisulfides` ahead of the relax |
+> | **the relax treated the motif like everything else** | one `CoordinateConstraintGenerator` with **no `residue_selector`**: every CA at `sd=0.5`, motif and all ~350 receptor residues alike. The cheapest way to clear a clash is then to slide the pharmacophore, with `motif_rmsd_relaxed` reporting it only afterwards. | `xml(motif_resnums=, motif_sd=)` splits it — tight on motif, `RELAX_SD` on the complement |
+>
+> The second removes a real asymmetry: **the build freezes motif backbone at `bb="0"`, while the
+> scoring relax had been letting it move as freely as anything else** — rigid where the motif is
+> constructed, loose where it is judged. Nothing had recorded that.
+>
+> Neither gap has yet corrupted a result, because no relaxed run exists. Pinned by
+> `test_interface_declares_the_ring`.
+>
+> #### What to run next, and on what
+>
+> **Standing decision (user, 2026-11-06): rigidly superimposed structures are not a basis for
+> judging designs — everything must be relaxed and rescored.** That also invalidates using the
+> receptor-relative gates to choose what to relax, so the selection below uses only gates measured
+> *within* the peptide (cis, omega, closure/S-S, self-contact, chirality), which stand regardless of
+> placement:
+>
+> | | apj | uOR | total |
+> | --- | --- | --- | --- |
+> | sound irrespective of placement | **357** | 74 | **431** |
+>
+> By arm: apj/ssapp/`omega` 127, apj/ssapp/`loop7` 120, apj/amide/`loop7` 61, apj/amide/`omega` 49;
+> uOR contributes 68 (ssapp/`loop7`) + 6 (amide/`loop7`), all `base` arms contribute 0.
+> **uOR's 74 are structures where PHE106 came out rebuilt L**, so defect B is not universal
+> per-structure the way the 1499/1950 aggregate suggests — but see the standing decision on uOR
+> before reading anything into them.
+>
+> ~21.5 CPU-hours per arm at ~3 min/structure, so both arms are a short array. The reading order is
+> `interface.py`'s own: **geometry first, then `motif_rmsd_relaxed`, and only then dG** — and the
+> geometry gates must be re-run on the *relaxed* pose, which nothing currently does.
 
 **Nothing is running as of 2026-11-06.** (Previously recorded 2026-11-01; still true, nothing has
 run since 2026-10-30 18:23.) The geometry test re-run, array **50395153**, finished
@@ -264,10 +304,14 @@ job 50216944 (uOR clash relief) and the `cldn6_9v32fab` scan (array 50209855 + a
 >
 > ### What has NOT been scored
 >
-> **ddG has not been run on anything from 50395153.** `cyclize/apj/interface/interface.csv` is 52
+> **ddG has not been run on anything from 50395153.** ~~`cyclize/apj/interface/interface.csv` is 52
 > rows dated 10-30 11:43 — the archived design plus three natives from the `interface.py`
-> verification run. `cyclize/uor/interface/` has no `interface.csv` at all. `dG_vs_native` has
-> never been computed for a valid structure.
+> verification run. `cyclize/uor/interface/` has no `interface.csv` at all.~~ **Both halves of that
+> are wrong — corrected 2026-11-06, see the banner at the top.** The 52 rows are as-is, no-relax
+> output on archived structures, with **no native rows** and none of the rewrite's columns; the
+> emitted XML contains zero relax movers. And `uor/interface/interface.csv` **does** exist. The
+> conclusion stands and is stronger than written: `dG_vs_native` has never been computed for
+> anything, and **no relaxed interface run has ever been performed at all.**
 >
 > ### Inspection set
 >
