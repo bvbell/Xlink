@@ -23,8 +23,8 @@ CYC = os.path.dirname(HERE)
 ROOT = os.path.dirname(CYC)
 sys.path.insert(0, CYC)
 
-from cyclize import struct, validate  # noqa: E402
-from run_geometry_test import RELAXED  # noqa: E402
+from cyclize import build, struct, validate, variants  # noqa: E402
+from run_geometry_test import ARMS, RELAXED, load_scan  # noqa: E402
 
 
 def atom_lines(path):
@@ -56,6 +56,15 @@ def main():
     keep = {r.num for r in struct.chain_residues(struct.read(scaffold_pdb), 'A')}
     motif = [r for r in struct.chain_residues(comp, 'A') if r.num in keep]
 
+    # Rebuild the plans so the pinned set is known per variant, the same way the test built them.
+    kw = {'target_loop': ARMS[a.arm]['target_loop']} if 'target_loop' in ARMS[a.arm] else {}
+    plans = {}
+    for v in variants.enumerate_variants(a.scaffold, motif, load_scan(cfg['scan']), **kw):
+        try:
+            plans[v['id']] = build.plan(v, motif)
+        except ValueError:
+            continue
+
     for pick in a.pick:
         vid, name = pick.split('/')
         route = vid.split('__')[1]
@@ -66,9 +75,22 @@ def main():
             print('  MISSING %s' % src)
             continue
         des = struct.chain_residues(struct.read(src), 'A')
-        # ssapp prepends a Cys, so the motif starts at design position 2.
-        offset = 1 if route == 'ssapp' else 0
-        transform, rms, npair = validate.superimpose_on_motif(des, motif, offset=offset)
+        # Fit on the PINNED motif residues, exactly as validate.check does. Fitting on all of them
+        # lets the deliberately-sampled residues pull the alignment, and every receptor distance
+        # measured through the transform inherits that: switching to the pinned fit moved
+        # amide__GLY-GLY/short_0027 from 2.35 to 1.76 A and cost it its "sole passer" status. The
+        # exported coordinates must be the ones the verdict was computed on, or this directory
+        # misleads.
+        plan = plans.get(vid)
+        if plan is None:
+            print('  MISSING plan for %s' % vid)
+            continue
+        lo, _hi = plan['motif_range']
+        offset = lo - 1
+        released = {x - offset for x in plan.get('release_n', []) + plan.get('release_c', [])}
+        pinned = [i for i in range(1, plan['n'] + 1) if i not in released]
+        transform, rms, npair = validate.superimpose_on_motif(
+            des, motif, offset=offset, fit=pinned)
 
         tag = '%s__%s' % (vid, name[:-4])
         moved = []

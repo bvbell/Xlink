@@ -11,7 +11,7 @@ ROOT = os.path.dirname(HERE)
 REPO = os.path.dirname(ROOT)
 sys.path.insert(0, ROOT)
 
-from cyclize import build, config, hairpin, runner, struct, variants   # noqa: E402
+from cyclize import build, config, hairpin, runner, struct, validate, variants   # noqa: E402
 
 FAILS = []
 
@@ -383,6 +383,41 @@ def test_geometry_test_gate_parity():
         check('%s reaches the CSV' % col, src.count(col) >= 2, True)
 
 
+def test_sampled_residues_are_not_drift():
+    '''A motif residue GenKIC sampled must not be penalised as motif drift (user, 2026-11-06).
+
+    `pick_release` hands the cold terminal motif residues to the GenKIC loop on purpose -- 3 of 8 in
+    the `omega` arm, 5 of 8 in `loop7` -- so a whole-motif RMSD gate penalised the protocol for
+    doing what it is designed to do, and penalised `loop7` harder for releasing more. Measured over
+    2300 structures the PINNED subset is RMSD 0.00 in every target, route and arm, while the
+    whole-motif figure ran 1.34-2.39. The pinned set carries the whole pharmacophore, since
+    `pick_release` never releases a hotspot.
+    '''
+    print('sampled residues are not drift')
+    res = motif('apj_scaffolds_relaxed/short.pdb')
+    # Fitting on a subset must return that subset's RMSD and count, not the whole motif's.
+    _, rms_all, n_all = validate.superimpose_on_motif(res, res)
+    _, rms_pin, n_pin = validate.superimpose_on_motif(res, res, fit=[4, 5, 6, 7, 8])
+    check('whole-motif fit pairs every residue', n_all, len(res))
+    check('subset fit pairs only the subset', n_pin, 5)
+    approx('native against itself is 0 either way', rms_all + rms_pin, 0.0, tol=1e-6)
+    # Fewer than 3 points cannot define a fit, and must raise rather than return nonsense.
+    try:
+        validate.superimpose_on_motif(res, res, fit=[7, 8])
+        FAILS.append('a 2-residue fit was accepted')
+        print('  FAIL a 2-residue fit was accepted')
+    except struct.StructError as e:
+        check('2-residue fit rejected, and says it was the pinned subset',
+              'pinned subset' in str(e), True)
+    # released is motif-relative and 1-based; pinned is its complement over 1..n_motif.
+    def pinned(n_motif, released):
+        return [i for i in range(1, n_motif + 1) if i not in set(released)]
+    check('omega arm pins 5 of 8', pinned(8, [1, 2, 3]), [4, 5, 6, 7, 8])
+    check('loop7 arm pins 3 of 8', pinned(8, [1, 2, 3, 4, 5]), [6, 7, 8])
+    check('ssmut releases nothing, so everything is pinned',
+          pinned(8, []), [1, 2, 3, 4, 5, 6, 7, 8])
+
+
 def test_interface_declares_the_ring():
     '''The scoring relax must know the peptide is a ring, by whichever chemistry closes it.
 
@@ -463,7 +498,7 @@ if __name__ == '__main__':
                test_plan_indices, test_geometry_gates, test_ssmut_needs_no_sampling,
                test_motif_identified_by_position, test_geometry_test_input,
                test_geometry_test_gate_parity, test_analysis_passes_route,
-               test_interface_declares_the_ring,
+               test_interface_declares_the_ring, test_sampled_residues_are_not_drift,
                test_cys_names, test_runs_helper]:
         fn()
     print('\n%d failure(s)' % len(FAILS))

@@ -32,6 +32,11 @@ def analyse(cfg):
         # `check` defaults to expect_d=() and every DCYD variant fails chirality by construction.
         expect_d = [i for i in range(1, man['n_motif'] + man.get('n_added', 0) + 1)
                     if not lo <= i <= hi]
+        # Motif residues GenKIC re-sampled must not count as drift (user, 2026-11-06). The manifest
+        # stores release_* in PDB numbering; `check` wants 1-based motif-relative positions.
+        first = man.get('motif_first_pdb')
+        released = ([x - first + 1 for x in man.get('release_n', []) + man.get('release_c', [])]
+                    if first is not None else [])
         got = sorted(glob.glob(os.path.join(runner.variant_dir(cfg, vid), '*.pdb')))
         passes, best = 0, None
         for f in got:
@@ -45,7 +50,7 @@ def analyse(cfg):
                 r = validate.check(f, native, rec, clash=cfg['validate']['clash'],
                                    motif_rmsd=cfg['validate']['motif_rmsd'], seed_num=seed_num,
                                    offset=offset, n_motif=man['n_motif'],
-                                   route=man['route'], expect_d=expect_d)
+                                   route=man['route'], expect_d=expect_d, released=released)
             except (struct.StructError, ValueError) as e:
                 rows.append({'variant': vid, 'structure': os.path.basename(f), 'pass': False,
                              'reasons': 'unreadable: %s' % e})

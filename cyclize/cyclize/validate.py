@@ -167,7 +167,7 @@ def rmsd(a, b):
     return math.sqrt(sum(struct.dist(x, y) ** 2 for x, y in zip(a, b)) / len(a))
 
 
-def superimpose_on_motif(design, native_motif, atom='CA', offset=0):
+def superimpose_on_motif(design, native_motif, atom='CA', offset=0, fit=None):
     '''Fit `design` onto the native motif using the motif residues they share.
 
     `design` and `native_motif` are residue lists. Pairing is positional, but `offset` is the number of
@@ -175,15 +175,29 @@ def superimpose_on_motif(design, native_motif, atom='CA', offset=0):
     starts at design position 2. Getting this wrong silently misaligns every pair and the name check
     then rejects all of them: the first apj run scored 0 of 150 ssapp structures for exactly that
     reason. Returns (transform, motif_rmsd, paired_count).
+
+    `fit` restricts the FIT (and the returned RMSD) to a subset of motif positions, given as 1-based
+    indices into `native_motif`. Pass the PINNED positions: GenKIC deliberately re-samples the cold
+    terminal motif residues `pick_release` hands it, so fitting on all of them smears the alignment
+    with movement that is intended, and the receptor distances measured through the transform inherit
+    that smear. The pinned residues carry the entire pharmacophore -- `pick_release` never releases a
+    hotspot -- and their coordinates are untouched by the build (MoveMap bb="0" plus coordinate
+    constraints), so fitting on them recovers the input frame essentially exactly.
     '''
-    pairs = [(d, n) for d, n in zip(design[offset:], native_motif)
+    pairs = [(i, d, n) for i, (d, n) in enumerate(zip(design[offset:], native_motif), start=1)
              if atom in d.atoms and atom in n.atoms and d.name == n.name]
-    if len(pairs) < 3:
-        raise struct.StructError('only %d motif residues matched by name and position; the design and '
-                                 'the scaffold are not the same motif' % len(pairs))
-    R, pc, qc = kabsch([d.atoms[atom] for d, _ in pairs], [n.atoms[atom] for _, n in pairs])
-    moved = apply_transform([d.atoms[atom] for d, _ in pairs], R, pc, qc)
-    return (R, pc, qc), rmsd(moved, [n.atoms[atom] for _, n in pairs]), len(pairs)
+    if fit is not None:
+        want = set(fit)
+        chosen = [p for p in pairs if p[0] in want]
+    else:
+        chosen = pairs
+    if len(chosen) < 3:
+        raise struct.StructError('only %d motif residues matched by name and position%s; the design '
+                                 'and the scaffold are not the same motif'
+                                 % (len(chosen), ' within the pinned subset' if fit is not None else ''))
+    R, pc, qc = kabsch([d.atoms[atom] for _, d, _ in chosen], [n.atoms[atom] for _, _, n in chosen])
+    moved = apply_transform([d.atoms[atom] for _, d, _ in chosen], R, pc, qc)
+    return (R, pc, qc), rmsd(moved, [n.atoms[atom] for _, _, n in chosen]), len(chosen)
 
 
 def min_receptor_distance(design, receptor, transform, skip_nums=()):
@@ -213,7 +227,7 @@ def seed_phi(design, seed_num):
 
 def check(design_path, native_motif, receptor, motif_nums=None, clash=3.0, motif_rmsd=1.0,
           seed_num=None, offset=0, n_motif=None, route='amide', expect_d=(),
-          geometry=True, omega_tol=OMEGA_TOL, motif_clash=2.2):
+          geometry=True, omega_tol=OMEGA_TOL, motif_clash=2.2, released=()):
     '''-> dict verdict for one closed design.
 
     The motif is identified by POSITION in the design, not by residue number: routes that add residues
@@ -226,8 +240,24 @@ def check(design_path, native_motif, receptor, motif_nums=None, clash=3.0, motif
     `geometry=False` restores the pre-2026-10-30 behaviour, for reproducing archived results only.
     '''
     des = struct.chain_residues(struct.read(design_path), 'A')
-    transform, rms, npair = superimpose_on_motif(des, native_motif, offset=offset)
     n_motif = n_motif if n_motif is not None else len(native_motif)
+    # A residue GenKIC sampled must not be penalised as motif drift (user, 2026-11-06). `released`
+    # is 1-based motif-relative, so pinned is the complement. Measured across 2300 structures the
+    # pinned subset comes out at RMSD 0.00 in every target, route and arm -- the build does not move
+    # it at all -- while the whole-motif figure ran 1.34-2.39 purely because `pick_release` hands 3
+    # of 8 motif residues to the loop in the `omega` arm and 5 of 8 in `loop7`. Gating on the whole
+    # motif therefore penalised the protocol for doing what it is designed to do, and penalised
+    # `loop7` harder for releasing more. `motif_rmsd_all` is still reported, for continuity with the
+    # pre-2026-11-06 numbers and because a wild released residue is worth seeing.
+    pinned = [i for i in range(1, n_motif + 1) if i not in set(released)]
+    transform, rms, npair = superimpose_on_motif(
+        des, native_motif, offset=offset, fit=pinned if released else None)
+    rms_all = rms
+    if released:
+        try:
+            _, rms_all, _ = superimpose_on_motif(des, native_motif, offset=offset)
+        except struct.StructError:
+            rms_all = float('nan')
     motif_set = {r.num for r in des[offset:offset + n_motif]}
     dist, dres, rres = min_receptor_distance(des, receptor, transform, skip_nums=motif_set)
     # The motif is no longer exempt from the receptor check, only held to a slacker threshold: the
@@ -237,7 +267,8 @@ def check(design_path, native_motif, receptor, motif_nums=None, clash=3.0, motif
         des, receptor, transform, skip_nums={r.num for r in des} - motif_set)
     reasons = []
     if rms > motif_rmsd:
-        reasons.append('motif drifted %.2f A (limit %.2f)' % (rms, motif_rmsd))
+        reasons.append('motif drifted %.2f A over %d pinned residues (limit %.2f)'
+                       % (rms, npair, motif_rmsd))
     if dist < clash:
         reasons.append('added residue %s within %.2f A of receptor %s (limit %.2f)'
                        % (dres, dist, rres, clash))
@@ -303,7 +334,8 @@ def check(design_path, native_motif, receptor, motif_nums=None, clash=3.0, motif
             reasons.append('unexpected D residue(s): %s'
                            % ', '.join('%s%d' % (r.name, r.num) for r in bad_d))
 
-    out = {'path': design_path, 'motif_rmsd': rms, 'n_paired': npair, 'min_receptor_dist': dist,
+    out = {'path': design_path, 'motif_rmsd': rms, 'motif_rmsd_all': rms_all,
+           'n_pinned': npair, 'n_paired': npair, 'min_receptor_dist': dist,
            'min_motif_receptor_dist': m_dist,
            'closest_design_res': str(dres) if dres else None,
            'closest_receptor_res': str(rres) if rres else None, 'seed_phi': phi,

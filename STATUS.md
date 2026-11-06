@@ -70,11 +70,13 @@ the live sources of truth for job state.
 > closest approach 0.77 -> 2.88 A, and `interface.py` relaxes anyway. The right-hand column is
 > therefore the honest candidate count. Nothing else here is an artifact.
 >
-> **Motif drift is real and it is now the binding constraint** — apj/amide/`omega` 380/600,
-> apj/ssapp/`omega` **486/600**. This answers the question the rescore was run to answer: **ssapp has
-> cleaner intrinsic ring geometry than amide but holds the transplanted motif WORSE.** Once fidelity
-> is counted the ranking reverses and amide/`omega` is the lead arm. Do not promote ssapp on the
-> strength of its ring geometry alone.
+> ~~**Motif drift is real and it is now the binding constraint** — apj/amide/`omega` 380/600,
+> apj/ssapp/`omega` 486/600, so ssapp holds the transplanted motif WORSE.~~ **Both claims retracted
+> the same day — pinned motif RMSD is 0.00 in every arm of both routes.** Those counts came from a
+> gate that measured the residues `pick_release` deliberately samples. See "the answer is 431" below.
+> **There is no motif-drift problem.** With drift gone the binding constraint is the
+> motif-receptor gate, which needs a relax to interpret, and self-contact
+> (apj/amide/`omega` 324/600, apj/ssapp/`omega` 252/600) which does not.
 >
 > **`omega` beats `loop7` again, decisively** (13 vs 2 amide, 10 vs 2 ssapp). It stays dropped.
 >
@@ -158,25 +160,55 @@ the live sources of truth for job state.
 > and does require the relax. A relax changing motif RMSD does not make the pre-relax value
 > placement-dependent.
 >
-> **Corrected selection — gates measured within the peptide, drift included:**
+> **~~Corrected selection: 68, all apj.~~ Wrong too — retracted the same day. The answer is 431.**
+> That revision applied the whole-motif drift gate, and the user's objection was the right one:
+> **GenKIC preserves the motif, so where was drift coming from?** It was coming from the residues
+> `pick_release` deliberately hands to the GenKIC loop. Measured over 2300 structures:
 >
-> | arm | drift gate dropped (wrong) | drift gate kept |
-> | --- | --- | --- |
-> | apj/amide/`omega` | 49 | **30** |
-> | apj/ssapp/`omega` | 127 | **25** |
-> | apj/amide/`loop7` | 61 | 7 |
-> | apj/ssapp/`loop7` | 120 | 6 |
-> | uOR, all arms | 74 | **0** |
-> | **total** | ~~431~~ | **68, all apj** |
+> | target/route/arm | n | **PINNED** med/max | whole-motif med/max |
+> | --- | --- | --- | --- |
+> | apj/amide/`omega` | 300 | **0.00 / 0.00** | 1.34 / 2.31 |
+> | apj/ssapp/`omega` | 300 | **0.00 / 0.00** | 1.41 / 2.65 |
+> | apj/amide/`loop7` | 300 | **0.00 / 0.00** | 2.09 / 4.05 |
+> | apj/ssapp/`loop7` | 300 | **0.00 / 0.00** | 2.39 / 4.71 |
+> | uOR, all arms | 1150 | **0.00 / 0.00** | 1.39 – 2.15 |
 >
-> Two things follow. **uOR is zero on placement-independent grounds alone** — its 74 "clean"
-> structures all drifted past 1.0 A in the build, so they were never candidates and defect B was not
-> even the binding constraint for them. And **ssapp's apparent lead evaporates**: 127 vs 49 becomes
-> 25 vs 30, consistent with ssapp drifting worse than amide.
+> **Exactly 0.00, max 0.00, everywhere** — not 0.02, literally zero, because the build pins those
+> residues with `bb="0"` plus coordinate constraints so their coordinates are untouched. The whole-
+> motif figure scales with how many residues are released: 3 of 8 in `omega`, 5 of 8 in `loop7`.
 >
-> 68 structures x 2 arms at ~3 min each is **~7 CPU-hours**, not 43. The reading order is
-> `interface.py`'s own: **geometry first, then `motif_rmsd_relaxed`, and only then dG** — and the
-> geometry gates must be re-run on the *relaxed* pose, which nothing currently does.
+> **Standing decision (user, 2026-11-06): a residue GenKIC sampled must not be penalised as motif
+> drift.** `check()` now takes `released` and gates on the pinned subset, reporting
+> `motif_rmsd_all` separately. Re-run confirms **motif drift now rejects 0 of 3750**, and the
+> selection returns to:
+>
+> | | apj | uOR | total |
+> | --- | --- | --- | --- |
+> | sound irrespective of placement | **357** | 74 | **431** |
+>
+> ~21.5 CPU-hours per arm. Reading order is `interface.py`'s own: **geometry, then
+> `motif_rmsd_relaxed`, then dG** — and the geometry gates must be re-run on the *relaxed* pose,
+> which nothing currently does.
+>
+> **Two earlier claims die with this.** "Motif drift is the binding constraint" — no, pinned drift is
+> zero. "ssapp holds the motif worse than amide, 486/600 vs 380/600" — no, both are zero on pinned
+> residues; that comparison was whole-motif content plus an indexing error. And **`loop7` was judged
+> on fidelity it was never trying to preserve** — it releases 5 of 8 against `omega`'s 3, so the
+> drift gate penalised it in proportion to how much it sampled. Its case now rests on the intrinsic
+> gates alone (157/600 against `omega`'s 202/600): still behind, but not by the recorded margin.
+>
+> #### The superposition changed too, and it moved which structure passes
+>
+> Fitting on pinned residues (coordinate-identical to the input scaffold) recovers the input frame
+> exactly, where the old whole-motif fit was pulled by the sampled residues. Every receptor distance
+> shifted as a result. **The sole full passer is now
+> `apj short__ssapp__DCYD-CYD/short_0019` at 2.23 A**, and
+> `apj short__amide__GLY-GLY/short_0027` — reported as the sole passer earlier the same day — moved
+> 2.35 -> **1.76 A** and fails. The count is still 1 of 3750.
+>
+> **Treat that instability as the result.** A change in how the fit is defined, with no coordinate
+> altered, reshuffled which structure passes. It is independent support for the standing decision
+> that rigidly superimposed structures are not a basis for judging designs.
 
 **Nothing is running as of 2026-11-06.** (Previously recorded 2026-11-01; still true, nothing has
 run since 2026-10-30 18:23.) The geometry test re-run, array **50395153**, finished

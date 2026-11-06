@@ -1,55 +1,63 @@
 # Inspection set, 2026-11-06
 
-Five apj designs from the `omega` arm of array 50395153, exported by `../export_inspect.py` from
-the rescore in `../rescore_20261106/rescore.csv`. Each is written twice: `<tag>.pdb` is the peptide
-alone (chain P) and `<tag>_complex.pdb` adds the receptor as chain B.
+Six apj designs from the `omega` arm of array 50395153, exported by `../export_inspect.py` from
+`../rescore_20261106_pinned/rescore.csv`. Each is written twice: `<tag>.pdb` is the peptide alone
+(chain P) and `<tag>_complex.pdb` adds the receptor as chain B.
 
-**These are already in the scored frame.** `validate.check` superimposes every design onto the
-complex by its motif CA atoms and measures everything through that transform, so the coordinates
-here are the ones the verdict was computed on, not a fresh alignment. The exporter only materialises
-that same transform into a file, because the build output on disk sits in Rosetta's own frame.
-Verified: the closest P-to-B approach measured back out of the written complexes reproduces the
-CSV to the hundredth of an angstrom.
+**These are in the scored frame.** `validate.check` superimposes each design onto the complex and
+measures everything through that transform; the exporter materialises the same transform, because
+the build output on disk sits in Rosetta's own frame. Verified: the closest P-to-B approach measured
+back out of the written complexes reproduces the CSV to the hundredth of an angstrom.
 
-## What is actually in here
+## What is in here
 
-| file | motif-receptor | motif RMSD | closure | verdict |
+| file | motif–receptor | RMSD pinned | RMSD all | verdict |
 | --- | --- | --- | --- | --- |
-| `short__amide__GLY-GLY__short_0027` | **2.35 A** | 0.77 | O...N 2.09 | **the only full passer in 3750** |
-| `short__amide__ASN-GLY__short_0012` | 2.19 A | 0.65 | O...N 2.25 | fails by 0.01 A |
-| `short__amide__GLY-GLY__short_0019` | 2.03 A | **0.37** | O...N 2.25 | best amide fidelity |
-| `short__ssapp__DCYD-CYD__short_0012` | 0.90 A | **0.33** | S-S 2.15 | best fidelity of all, deep overlap |
-| `short__ssapp__CYD-DCYD__short_0048` | **0.25 A** | 0.89 | S-S 2.11 | worst overlap, included as the failure mode |
+| `short__ssapp__DCYD-CYD__short_0019` | **2.23 A** | 0.001 | 1.08 | **the only full passer in 3750** |
+| `short__amide__GLY-GLY__short_0019` | 1.91 A | 0.001 | **0.37** | best whole-motif agreement |
+| `short__amide__GLY-GLY__short_0027` | 1.76 A | 0.001 | 0.77 | *was* the sole passer — see below |
+| `short__amide__ASN-GLY__short_0012` | 1.21 A | 0.001 | 0.65 | different turn seed |
+| `short__ssapp__DCYD-CYD__short_0012` | 0.67 A | 0.001 | **0.33** | also trips the added-residue gate (C1 at 2.96 A) |
+| `short__ssapp__CYD-DCYD__short_0048` | 0.67 A | 0.001 | 0.89 | included as the failure mode |
 
-All five pass every other gate: zero cis bonds, all omega within 30 deg, closure in window, no
-self-contact, no unexpected D. The **only** gate any of them fails is motif-receptor clash.
+All six pass every placement-independent gate: zero cis bonds, all omega within 30 deg, closure in
+window, no self-contact, no unexpected D, and **pinned motif RMSD 0.001 A**. The only gates any of
+them fail are the receptor-contact ones.
 
-## The thing to be suspicious of
+## Read the two RMSD columns separately
 
-`STATUS.md` has been treating the motif-receptor gate as a known artifact, on the strength of job
-50216944, where a CA-restrained relax moved closest approach from **0.77 -> 2.88 A**. Two reasons
-not to extend that to this set:
+`RMSD pinned` is over the motif residues the build holds fixed (MoveMap `bb="0"` plus coordinate
+constraints). It is 0.001 A here and 0.00 across all 2300 structures measured — **GenKIC does not
+move the pinned motif at all.** `RMSD all` additionally includes the cold terminal residues
+`pick_release` deliberately hands to the GenKIC loop (3 of 8 in `omega`, 5 of 8 in `loop7`), so it
+is large by design and is **not** a fidelity failure. Gating on it was a defect, fixed 2026-11-06;
+`pick_release` never releases a hotspot, so the pinned set carries the whole pharmacophore.
 
-1. **The gate passes the native.** The excised apj motif, measured in its own relaxed complex
-   through the identical code path, sits at **2.56 A** against a 2.20 A limit -- on all three
-   scaffolds, F104 to Y288. So the gate is calibrated, not hostile to a transplanted binding motif,
-   and it is not rejecting these because they contact the receptor the way a binder should.
-2. **These go far deeper than the case that was tested.** `CYD-DCYD__short_0048` is at 0.25 A --
-   V2.CG1 against M312.SD, two heavy atoms essentially superposed. Nothing establishes that a relax
-   rescues a 0.25 A overlap just because it rescued 0.77 A. Only the 0.77 A regime has evidence.
+## Why one of these changed status, and what that implies
 
-So the honest reading is **1 of 3750**, not "1 plus 22 rescuable". The 22 are worth looking at, but
-they are not candidates until a relax is shown to clear them -- which is one `interface.py --native`
-run away and has not been done.
+`amide__GLY-GLY__short_0027` was reported earlier the same day as the sole full passer at 2.35 A.
+It is not. The superposition is now fit on the **pinned** residues rather than all of them —
+correct, because fitting on residues the build re-sampled lets them pull the alignment, and the
+pinned residues are coordinate-identical to the input scaffold so fitting on them recovers the input
+frame exactly. That refit moved this structure to **1.76 A** (failing) and brought
+`ssapp__DCYD-CYD__short_0019` up to 2.23 A (passing).
 
-Note also the tension visible in rows 3-4: **the two structures that hold the motif best (0.33,
-0.37 A) are not the ones that clear the receptor**, and the one that clears the receptor holds the
-motif worst of the three amides (0.77 A). Fidelity and clearance are pulling against each other
-here, which is worth understanding before tuning either gate.
+**Take the instability itself as the finding.** A change in how the fit is defined — not in any
+coordinate — reshuffled which structure "passes". These are rigid-placement numbers, and per the
+standing decision of 2026-11-06 they are not a basis for judging designs. Nothing here is a
+candidate until it has been relaxed and rescored.
+
+## The gate is calibrated, so the deep overlaps are real
+
+The excised apj motif, measured in its own relaxed complex through the identical code path, sits at
+**2.56 A** against the 2.20 A limit, on all three scaffolds (F104 to Y288). So the gate passes a real
+motif in its real pose and is not penalising these merely for contacting the receptor. The
+0.67 A entries are genuine interpenetration, far deeper than the 0.77 A case job 50216944 showed a
+relax could clear (0.77 -> 2.88 A). Whether a relax rescues 0.67 A is untested.
 
 ## Caveat on the passer
 
-`GLY-GLY__short_0027`'s closure is **O...N 2.09 A**, inside production's 2.05-2.45 window but at its
-low edge, and it would have failed the 2.15-2.35 window the geometry test used before 2026-11-06.
-The closure carbonyl oxygen is the defect that cleared every automated check in the archived set and
-was caught only by eye, so look at that bond specifically on this structure.
+`ssapp__DCYD-CYD__short_0019` closes through a disulfide, so check the S-S geometry specifically
+rather than a closure amide. Note also that the disulfide ring was, until 2026-11-06, **never
+declared to the scoring relax** (`ForceDisulfides` was missing from `interface.py`), so any future
+relaxed number for this structure is the first one computed with the ring actually held closed.

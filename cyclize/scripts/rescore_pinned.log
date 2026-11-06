@@ -1,0 +1,13 @@
+
+wrote scripts/rescore_20261106_pinned/rescore.csv (3750 rows)
+
+route/arm             n   PASS  motif drift  motif-recep  added-resid  seed handed  cis bond  omega plana  closure O..  S-S distanc  S-S chi3  self-contac  polar self-  unexpected   unreadable  other
+amide/base          600      0            0          584          270          361          562          349          334            0            0          311          175          299            0            0
+amide/loop7         600      0            0          600          311          318            0           39          142            0            0          352          180           95            0            0
+amide/omega         600      0            0          578          263          339            0           30           98            0            0          324          135          293            0            0
+ssapp/base          600      0            0          594          318            0          595          338            0           93          310          118           33          296            0            0
+ssapp/loop7         600      0            0          599          467            0            0           11            0           53          235          205           73           75            0            0
+ssapp/omega         600      1            0          588          336            0            0           20            0           62          252          125           64          291            0            0
+ssmut/base           50      0            0           50            0            0            0            0            0           50           50            0            0           50            0            0
+ssmut/loop7          50      0            0           50            0            0            0            0            0           50           50            0            0           50            0            0
+ssmut/omega          50      0            0           50            0            0            0            0            0           50           50            0            0           50            0            0

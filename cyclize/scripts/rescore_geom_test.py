@@ -90,10 +90,16 @@ def main():
             # the deliberate seed or a D-Cys; a D inside the motif is defect B.
             expect_d = [i for i in range(1, plan['last'] + 1) if not lo <= i <= hi]
             seed_num = plan['n'] + 1 if v['route'] == 'amide' and plan['added'] else None
+            # release_* are POSE numbers and ssapp prepends a Cys, so convert to motif-relative
+            # before handing them to `check`. Getting this off by one is exactly the bug that made
+            # ssapp look like it drifted 1.24-1.73 A when its pinned RMSD is 0.00.
+            released = [x - (lo - 1)
+                        for x in plan.get('release_n', []) + plan.get('release_c', [])]
             for f in sorted(glob.glob(os.path.join(vdir, '*.pdb'))):
                 try:
                     r = validate.check(f, motif, rec, route=v['route'], offset=lo - 1,
-                                       n_motif=plan['n'], seed_num=seed_num, expect_d=expect_d)
+                                       n_motif=plan['n'], seed_num=seed_num, expect_d=expect_d,
+                                       released=released)
                 except (struct.StructError, ValueError) as e:
                     rows.append({'target': target, 'scaffold': scaffold, 'arm': arm,
                                  'route': v['route'], 'variant': vid,
@@ -105,7 +111,8 @@ def main():
                 rows.append(r)
 
     fields = ['target', 'scaffold', 'arm', 'route', 'variant', 'structure', 'pass',
-              'motif_rmsd', 'seed_phi', 'min_receptor_dist', 'min_motif_receptor_dist',
+              'motif_rmsd', 'motif_rmsd_all', 'n_pinned',
+              'seed_phi', 'min_receptor_dist', 'min_motif_receptor_dist',
               'closure_ON', 'ss_dist', 'ss_chi3', 'omega_max_dev', 'n_cis',
               'intra_min', 'intra_min_polar', 'n_bad_chirality', 'reasons']
     path = os.path.join(a.out, 'rescore.csv')
