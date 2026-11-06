@@ -146,22 +146,35 @@ the live sources of truth for job state.
 > #### What to run next, and on what
 >
 > **Standing decision (user, 2026-11-06): rigidly superimposed structures are not a basis for
-> judging designs — everything must be relaxed and rescored.** That also invalidates using the
-> receptor-relative gates to choose what to relax, so the selection below uses only gates measured
-> *within* the peptide (cis, omega, closure/S-S, self-contact, chirality), which stand regardless of
-> placement:
+> judging designs — everything must be relaxed and rescored.** Only the **receptor-contact** gates
+> are invalidated by that, though. **Motif drift is NOT**, and an earlier version of this banner
+> wrongly dropped it, giving a selection of 431:
 >
-> | | apj | uOR | total |
-> | --- | --- | --- | --- |
-> | sound irrespective of placement | **357** | 74 | **431** |
+> `motif_rmsd` is a **Kabsch fit of the design's motif CAs onto the native motif's CAs**
+> (`validate.py:184-186`) — a shape comparison between two peptides, with no receptor, no relax and
+> no energy in it. It asks whether the *build* preserved the motif's conformation, and it is as
+> placement-independent as the cis and omega gates. It is a different quantity from
+> `motif_rmsd_relaxed`, which asks whether the *scored pose* kept the motif where the native put it
+> and does require the relax. A relax changing motif RMSD does not make the pre-relax value
+> placement-dependent.
 >
-> By arm: apj/ssapp/`omega` 127, apj/ssapp/`loop7` 120, apj/amide/`loop7` 61, apj/amide/`omega` 49;
-> uOR contributes 68 (ssapp/`loop7`) + 6 (amide/`loop7`), all `base` arms contribute 0.
-> **uOR's 74 are structures where PHE106 came out rebuilt L**, so defect B is not universal
-> per-structure the way the 1499/1950 aggregate suggests — but see the standing decision on uOR
-> before reading anything into them.
+> **Corrected selection — gates measured within the peptide, drift included:**
 >
-> ~21.5 CPU-hours per arm at ~3 min/structure, so both arms are a short array. The reading order is
+> | arm | drift gate dropped (wrong) | drift gate kept |
+> | --- | --- | --- |
+> | apj/amide/`omega` | 49 | **30** |
+> | apj/ssapp/`omega` | 127 | **25** |
+> | apj/amide/`loop7` | 61 | 7 |
+> | apj/ssapp/`loop7` | 120 | 6 |
+> | uOR, all arms | 74 | **0** |
+> | **total** | ~~431~~ | **68, all apj** |
+>
+> Two things follow. **uOR is zero on placement-independent grounds alone** — its 74 "clean"
+> structures all drifted past 1.0 A in the build, so they were never candidates and defect B was not
+> even the binding constraint for them. And **ssapp's apparent lead evaporates**: 127 vs 49 becomes
+> 25 vs 30, consistent with ssapp drifting worse than amide.
+>
+> 68 structures x 2 arms at ~3 min each is **~7 CPU-hours**, not 43. The reading order is
 > `interface.py`'s own: **geometry first, then `motif_rmsd_relaxed`, and only then dG** — and the
 > geometry gates must be re-run on the *relaxed* pose, which nothing currently does.
 
