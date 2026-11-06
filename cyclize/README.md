@@ -171,11 +171,112 @@ make Rosetta renumber the pose 1..N, but `ssmut` adds nothing so the input PDB n
 hotspot Y102 as an "added residue" clashing with the receptor and fail all 50 structures. For `ssmut`
 the reported receptor distance is `inf`, correctly: it adds no residues, so there is nothing to check.
 
+### The anchor junction: `PeptideStubMover` builds every appended bond cis (2026-10-30)
+
+Found by the 50344068 geometry test, and it is the reason that test returned **0 valid structures in
+all 24 tasks** even in the `omega` arm that was supposed to be the fix.
+
+**The defect.** `PeptideStubMover` builds an appended peptide bond at **omega = 0** -- cis -- and
+never sets it; there is no mention of omega anywhere in `PeptideStubMover.cc`. This is not sampling
+and not strain: across the 270 geometry-test structures that append anything, the bond measures
+**0.000 +/- 0.04 degrees**, in every arm, both targets, both routes. A constant, not a distribution.
+
+**Why `omega_trans` does not fix it.** `omega_trans` pins bonds *between consecutive GenKIC loop
+members*. The bond joining the motif to the first appended residue is the loop's **anchor junction**
+-- one residue outside the chain GenKIC closes -- so no perturber can reach it. Trying is not a
+no-op, it is fatal: `GeneralizedKICperturber::apply_set_dihedral` searches the atom list
+*"excluding the anchors"* and hard-asserts, *"The dihedral angle specified was not found in the chain
+of atoms to be closed."* `FastRelax` cannot repair it either, because the MoveMap freezes motif
+backbone (`bb=0`).
+
+**It affects amide and disulfide alike.** `ssapp` is the controlled experiment, because it has two
+junctions built by the same mover with the same 0 degree default, one inside the loop and one outside:
+
+| ssapp junction | in the GenKIC loop? | `base` | `omega` | `loop7` |
+| --- | --- | --- | --- | --- |
+| prepended Cys, 1->2 | yes | 44/45 cis | **0/45** | **0/45** |
+| appended Cys, n+1->n+2 | **no, it is the anchor** | 45/45 cis | 45/45 | 45/45 |
+
+`omega_trans` rescues the bond it can reach and never the one it cannot. Only `ssmut` escapes, and
+only because it appends nothing. Amide is the same picture: cis at the motif->turn junction in
+**135/135** structures, independent of turn seed, target, scaffold and arm.
+
+**One bond caused both remaining gate failures.** It was the *only* cis bond in the `omega` and
+`loop7` arms on the short scaffolds -- excluding it takes `cis == 0` from 0/15 to **15/15** -- and the
+i/i+2 compression across a cis bond was also the worst intra-peptide contact in every structure
+(`7:C--9:CA` at 2.63 A).
+
+**The fix** is a `SetTorsion` pinning that one omega to 180, emitted after `PeptideStubMover` and
+before GenKIC (`build.py`). It is deliberately independent of `protocol.omega_trans`: this is a build
+defect, not a sampling choice, so it applies even in the `base` control. Only the junction is set --
+the other appended bonds are inside the loop, and leaving them to `omega_trans` keeps `base` an
+honest control for whether `omega_trans` works.
+
+**The general lesson:** a torsion that no perturber can address and no MoveMap can minimise is fixed
+at whatever the pose builder happened to leave it, and a builder default of 0 degrees is chemically
+absurd but perfectly silent. When a geometry metric comes back as a *constant* rather than a
+distribution, suspect a default, not the sampler.
+
+#### Outcome, measured (array 50395153, read out 2026-11-01)
+
+The fix works, and the measurement separates it cleanly from `omega_trans`. Over all 600
+`omega`/`amide` structures scored with the production gate: **zero cis bonds**, against cis in
+270 of 270 before. Omega planarity fails 5%, closure 15-18%.
+
+**`base` stayed broken at 1-2 of 600 even with the junction fix applied**, which is the control
+that matters: the `SetTorsion` went into every arm, so if it had been sufficient on its own `base`
+would have recovered. It did not. The junction fix *unblocked* `omega_trans`; `omega_trans` is
+what produces valid macrocycles. Per-arm amide yield went 0-1% (`base`) to 54-78% (`omega`).
+
+It also fixed something it was not aimed at. **All six apj/medium tasks had built zero structures**
+in 50344068; they now build 150/150. Jobs 50391482 / 50394065 found GenKIC's `loop_bump_check`
+rejecting on *external* clash 162 times out of 162, while a `nobump` run succeeded in 7 seconds --
+the cis junction was folding the loop into the receptor. No separate fix was needed; the
+`fix_balanced` / `fix_cside` candidates in `scripts/repro_apjmed/` were never applied.
+
+**What this does not fix.** Geometry stopped being the binding constraint and motif fidelity
+became it: 68% of apj and 59% of uOR builds now drift the transplanted motif past 1.0 A, and only
+4 of 600 clear the full production gate. See STATUS.md's top banner.
+
+~~One loose end worth chasing: `omega_max_dev` reads ~15.07 on essentially every structure.~~
+**Settled 2026-11-06, and it is not the junction bond.** It is the **frozen motif-interior
+pre-proline bond**, inherited from the relaxed input and unreachable by the build because the
+MoveMap holds motif backbone at `bb="0"`. Measured directly on the relaxed scaffolds: apj
+**15.08 deg** at PHE106-PRO107 and uOR **12.68 deg** at PHE105-PHE106, identical across short,
+medium and long, matching the observed modes exactly. Benign, as guessed -- but it means that in the
+fixed arms **`omega_max_dev` reports the input rather than the build** and barely discriminates
+between arms. `run_geometry_test.py` now also emits `omega_max_dev_added` over sampled bonds only
+(3.13 deg amide / 7.39 deg ssapp on a sample apj structure, against the headline 15.07); compare
+arms on that.
+
+**Two corrections to the numbers above, from the 2026-11-06 rescore.** The per-arm yields quoted
+here ("54-78%", "closure 15-18%") came from the geometry test's own gate, which had drifted from
+production in five places -- it never applied the self-contact or chirality checks and used
+narrower closure and S-S windows. Re-scored through the full production gate, apj/amide/`omega`
+yields **1 of 300** strictly, or **13 of 300** with the known motif-receptor artifact excluded. And
+"only 4 of 600 clear the full production gate" is superseded: across all 3750 structures, **1
+passes**, and **uOR yields zero in every arm of both routes** because defect B's D-PHE106
+propagates into 1499 of its 1950 structures. See `../STATUS.md`.
+
 ## Clash threshold
+
+Two separate thresholds have now each been caught rejecting the native structure. The pattern is the
+same both times and worth naming: **a geometric gate must be calibrated against the native before it
+is trusted, and a gate that does not distinguish atom types will score hydrogen bonds as collisions.**
 
 `validate.clash` defaults to **2.2 A, not 3.0**. The native APJ interface packs motif residues to
 2.44-2.80 A of the receptor (F104 2.44, E108 2.65, K110 2.70), so a 3.0 A cutoff rejects the native
 structure itself. 2.2 A is below anything observed natively, so it flags only real overlap.
+
+The **intra-peptide** clash gate repeated the mistake in a different place. The geometry test scored
+every heavy-atom pair except directly adjacent residues, with no regard for atom type, and demanded
+3.0 A. Run against the relaxed inputs that metric reads **2.76-2.81 A on every scaffold** -- i.e. it
+rejects the native motif -- and the offending contact is always a hydrogen bond: `101:O--108:N`, the
+apj beta-turn, and `105:O--107:NH1`, the uOR arginine. This is the same type-blindness that was
+flagged once before at 3.4 A; the threshold was lowered to 3.0 and the blindness was kept, so the
+gate still failed the native. `run_geometry_test.py` now skips donor/acceptor (N/O with N/O) pairs,
+which puts the natives at **3.05-3.26 A** and makes 3.0 a gate the native passes and a real clash
+does not. Note the uOR margin is thin (3.05); do not raise the threshold without re-measuring.
 
 ## Scoring a closed design
 
@@ -235,6 +336,33 @@ across that 4.09 A gap and report 27.861 instead of 17.828, with no error raised
 Note also that residue 1 has no preceding residue and residue N no following one, so `rama_prepro`
 does not exist for either appended Cys -- the two residues `ssapp` actually adds cannot be judged by
 this term at all.
+
+#### The same rule was broken twice in the scoring code (found and fixed 2026-11-06)
+
+The principle above -- **a disulfide-closed ring has no last-to-first peptide bond** -- was stated
+here and then violated in two places, both of which measured that non-existent bond's dihedral and
+folded it into `omega_max_dev` and the cis count:
+
+* `scripts/run_geometry_test.py` walked the ring cyclically for every route. Over all 1950 ss
+  structures this moved the `omega_max_dev` median from **15.1 to 43.0 deg** and cut `cis == 0`
+  from **1355/1950 to 339/1950** -- which is the entire basis of the "the disulfide routes are
+  still broken" conclusion recorded in `../STATUS.md`. They are not broken: the real S-S bond runs
+  a median **2.05-2.06 A** against an ideal 2.05.
+* `cyclize/analysis.py` called `validate.check()` without `route`, which defaults to `'amide'`, so
+  **production analysis scored every disulfide structure as an amide** -- phantom bond walked, and
+  `closure_ON` measured between the two Cys instead of the S-S, leaving the real bond ungated and
+  gating a meaningless O...N in its place. It also omitted `expect_d`, so every deliberate D
+  residue (the D-Cys of a `DCYD` pair, the D turn seed of `DPRO-GLY`) counted as a chirality error.
+
+Both now pass `route` through, and `run_geometry_test.py` imports every threshold from
+`validate` rather than restating it. Regression tests: `test_geometry_test_gate_parity` and
+`test_analysis_passes_route`. **The general lesson is the same one the `-s` wrong-pose bug taught
+(see "The anchor junction"): a test or an analysis that restates the gate instead of calling it
+will drift from it, and the drift is silent.**
+
+What the disulfide routes actually fail on, once scored correctly, is **motif drift** -- ssapp
+holds the transplanted motif *worse* than amide (486/600 against 380/600 in the `omega` arm), which
+is the opposite of what its cleaner ring geometry suggests. Full readout in `../STATUS.md`.
 
 ### `scripts/rescore.py`
 
@@ -611,6 +739,21 @@ atoms to explain it. -88.3 is neither clean L nor clean D, so it is distorted in
 the rebuild did not resolve. It is also the one motif residue whose CB does not move in the built
 designs (0.24 A), which is the control described above.
 
+> **Follow-through, 2026-11-01: PHE106 is still D in the inputs the rebuild actually used, and it
+> reaches 98% of uOR designs.** `validate.d_residues` reports it in
+> `uOR_scaffolds_relaxed/short.pdb`, `uOR_scaffolds_relaxed/medium.pdb` and
+> `uor_complex_relaxed.pdb`; the original scaffolds had 6 D residues (102-107) and the relaxed ones
+> have exactly this one. In array 50395153, **293 of 300** uOR `omega`/`amide` structures were
+> rejected by the chirality gate, and uOR's build-time `rama_prepro` stayed at 26-33 against apj's
+> 16-22 -- the gap the relax was expected to close, left open by one residue.
+>
+> **The consequence for the rebuild plan is specific.** "Design against the relaxed structures"
+> (STATUS.md standing decision 1) was adopted on the grounds that relaxing performs the L
+> conversion. For apj that is true and its relaxed scaffolds are clean. **For uOR it is not a
+> chirality repair**, and treating it as one is how a known-defective residue reached a fresh
+> design run. PHE106 needs an explicit fix -- it is the residue the automatic L rebuild could not
+> resolve, so it will not fix itself on the next read either.
+
 **Practical consequences.**
 
 1. **A relax cannot decide the hand, and will always silently choose L** because of the residue
@@ -777,6 +920,14 @@ possu tree is still the place to *read* source, offline docs and integration tes
 - `tests/test_cyclize.py`: `python3 tests/test_cyclize.py` (~2 s, no Rosetta needed). Pins the
   register, which routes each scaffold is eligible for, the phi-sign turn rules, and the pose index
   arithmetic in the generated XML. A real Rosetta run is not covered -- use `cyclize smoke`.
+  It also pins **gate parity**: `test_geometry_test_gate_parity` fails if `run_geometry_test.py`
+  inlines a threshold instead of reading `validate`'s, and `test_analysis_passes_route` fails if
+  `analysis.py` stops telling `check()` which closure chemistry it is looking at.
+- `scripts/rescore_geom_test.py`: re-scores existing geometry-test output through the **full**
+  production gate, including the transplant-fidelity checks (motif drift, receptor clash, seed
+  handedness) that the geometry test cannot run because it has no receptor. Rebuilds nothing, needs
+  no Rosetta, ~0.6 s/structure single-core. Use it to re-read a finished array rather than
+  resubmitting one when only the scoring has changed.
 - Python: `/home/groups/possu/miniconda/bin/python3` (3.8, numpy 1.24), set in `bin/cyclize`;
   override with `CYCLIZE_PYTHON`.
 

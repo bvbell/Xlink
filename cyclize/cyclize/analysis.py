@@ -24,14 +24,28 @@ def analyse(cfg):
                                                   cfg['motif_chain']), cfg['motif_chain'])
         seed_num = man['n_motif'] + 1 if man['route'] == 'amide' and man['added'] else None
         # ssapp prepends a Cys, so the motif starts at design position 2, not 1.
-        offset = man.get('motif_range', [1])[0] - 1
+        lo, hi = man.get('motif_range', [1, man['n_motif']])
+        offset = lo - 1
+        # Anything outside the motif range was added by the route, so a D residue there is
+        # deliberate -- the D-Cys of a DCYD pair, or a D turn seed like DPRO-GLY. A D residue
+        # INSIDE the motif is a real chirality error (uOR's surviving D-PHE106). Without this,
+        # `check` defaults to expect_d=() and every DCYD variant fails chirality by construction.
+        expect_d = [i for i in range(1, man['n_motif'] + man.get('n_added', 0) + 1)
+                    if not lo <= i <= hi]
         got = sorted(glob.glob(os.path.join(runner.variant_dir(cfg, vid), '*.pdb')))
         passes, best = 0, None
         for f in got:
             try:
+                # `route` and `expect_d` are not optional for the disulfide routes. Defaulting
+                # route to 'amide' walks the ring through a last->first peptide bond that does
+                # not exist in a disulfide-closed macrocycle, and measures closure_ON between the
+                # two Cys instead of the S-S -- so the real bond goes ungated and a meaningless
+                # O...N is gated in its place. That phantom bond alone moved the geometry test's
+                # ss planarity count from 685/1950 to 1581/1950.
                 r = validate.check(f, native, rec, clash=cfg['validate']['clash'],
                                    motif_rmsd=cfg['validate']['motif_rmsd'], seed_num=seed_num,
-                                   offset=offset, n_motif=man['n_motif'])
+                                   offset=offset, n_motif=man['n_motif'],
+                                   route=man['route'], expect_d=expect_d)
             except (struct.StructError, ValueError) as e:
                 rows.append({'variant': vid, 'structure': os.path.basename(f), 'pass': False,
                              'reasons': 'unreadable: %s' % e})

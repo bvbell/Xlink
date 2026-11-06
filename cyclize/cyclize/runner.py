@@ -13,6 +13,22 @@ import glob, json, os, shutil, subprocess, sys
 PKG = os.path.dirname(os.path.abspath(__file__))
 ROSETTA = 'rosetta_scripts.default.linuxgccrelease'
 
+# Flags that define the chemistry of a closure run rather than its paths. Shared with
+# scripts/run_geometry_test.py: a test that builds poses differently from production tells you
+# nothing about production. Omitting -in:detect_disulf false in particular aborts the disulfide
+# routes outright, since the SG pair is far apart until GenKIC closes the ring.
+BUILD_FLAGS = [
+    '-overwrite',
+    # Mirror-symmetric scoring, required for a fair comparison of D and L turn residues.
+    '-score:symmetric_gly_tables',
+    # Without this the S-S CONECT record is dropped and the ring looks open downstream.
+    '-write_all_connect_info',
+    # SG atoms are far apart before closure, so autodetection would mis-pair or miss them;
+    # DeclareBond/ForceDisulfides in the protocol establish the bond explicitly.
+    '-in:detect_disulf', 'false',
+    '-ignore_unrecognized_res', '-ignore_zero_occupancy', 'false',
+]
+
 
 def variant_dir(cfg, vid, base=None):
     return os.path.join(base or cfg['dir'], 'output', vid)
@@ -42,15 +58,7 @@ def command(cfg, input_dir, out_dir, seed):
             '-parser:protocol', os.path.join(input_dir, 'protocol.xml'),
             '-nstruct', str(p['nstruct']),
             '-out:path:pdb', out_dir, '-out:prefix', '',
-            '-overwrite',
-            # Mirror-symmetric scoring, required for a fair comparison of D and L turn residues.
-            '-score:symmetric_gly_tables',
-            # Without this the S-S CONECT record is dropped and the ring looks open downstream.
-            '-write_all_connect_info',
-            # SG atoms are far apart before closure, so autodetection would mis-pair or miss them;
-            # DeclareBond/ForceDisulfides in the protocol establish the bond explicitly.
-            '-in:detect_disulf', 'false',
-            '-ignore_unrecognized_res', '-ignore_zero_occupancy', 'false',
+            ] + BUILD_FLAGS + [
             '-constant_seed', '-jran', str(1000 + seed),
             ] + list(p['extra_flags'])
 

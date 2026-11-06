@@ -47,7 +47,7 @@ CYC = os.path.dirname(HERE)
 ROOT = os.path.dirname(CYC)
 sys.path.insert(0, CYC)
 
-from cyclize import build, config, struct, variants  # noqa: E402
+from cyclize import build, config, runner, struct, validate, variants  # noqa: E402
 
 # the relaxed inputs produced by relax_inputs.sbatch + reexcise_motifs.py
 RELAXED = {
@@ -86,58 +86,81 @@ def dihedral(p0, p1, p2, p3):
     return np.degrees(np.arctan2(np.dot(np.cross(b1, w), v), np.dot(v, w)))
 
 
-def geometry(path):
-    res, seq = collections.defaultdict(dict), {}
-    for line in open(path):
-        if line.startswith(('ATOM', 'HETATM')) and line[76:78].strip() != 'H':
-            n = int(line[22:26])
-            res[n][line[12:16].strip()] = np.array(
-                [float(line[30 + 8 * i:38 + 8 * i]) for i in range(3)])
-            seq[n] = line[17:20]
-    nums = sorted(res)
-    if len(nums) < 4:
+def rosetta_cmd(scaffold_pdb, xml_path, out_dir, nstruct):
+    '''The build command for one variant. -s is the SCAFFOLD, never the complex.
+
+    build.xml numbers residues from 1 within the excised peptide (motif 1-8, turn appended at
+    anchor_rsd 8), so handing Rosetta the two-chain complex appends the turn onto residue 8 of the
+    receptor and GenKIC segfaults in addloopgeometry -- that was the whole of the 50321818 failure.
+    Production gets it right through build.py's manifest; this script did not. runner.BUILD_FLAGS
+    keeps the pose chemistry identical to production, which is the only way the verdict transfers.
+    '''
+    return [runner.ROSETTA,
+            '-parser:protocol', xml_path, '-s', scaffold_pdb,
+            '-nstruct', str(nstruct), '-out:path:pdb', out_dir,
+            '-out:file:scorefile', os.path.join(out_dir, 'score.sc'),
+            '-mute', 'all'] + runner.BUILD_FLAGS
+
+
+def geometry(path, route, n_motif=None):
+    '''Measure ring geometry for one built structure, through the production code path.
+
+    Every measurement and every threshold here comes from `cyclize.validate`, which is the gate
+    production applies. This function used to restate both, and had drifted from production in
+    five places -- `intra_min` was computed and never gated, polar intra was not computed at all,
+    the closure and S-S windows were narrower, chirality was not checked, and the last->first
+    peptide bond was measured even on the disulfide routes, where there is no peptide bond there
+    and the dihedral is meaningless. A test that scores its output differently from production
+    cannot transfer its verdict; that is the same defect class as the `-s` wrong-pose bug that
+    voided 50321818, so the fix is the same one: share the code, do not restate it.
+    '''
+    des = struct.chain_residues(struct.read(path), 'A')
+    if len(des) < 4:
         return None
-    worst_dev, cis_nonpro, n_cis, L = 0.0, 0, 0, len(nums)
-    for i, n in enumerate(nums):
-        nxt = nums[(i + 1) % L]
-        try:
-            om = dihedral(res[n]['CA'], res[n]['C'], res[nxt]['N'], res[nxt]['CA'])
-        except KeyError:
-            continue
-        worst_dev = max(worst_dev, min(abs(om), abs(abs(om) - 180.0)))
-        # No cis bonds AT ALL -- cis-Pro is legitimate in nature but a liability in a synthesised
-        # macrocycle, and both input nanobodies are 100% trans, so nothing native is lost.
-        # cis_nonpro is still reported separately because it is what the archived set was measured
-        # against, but validity below uses the total.
-        if abs(om) < 90:
-            n_cis += 1
-            if seq[nxt] not in ('PRO', 'DPR', 'DPRO'):
-                cis_nonpro += 1
-    # amide closure: the carbonyl O must sit ~2.25 A from the next N (O=C-N ~123 deg).
-    # disulfide closure: SG-SG ~2.05 A with |CB-SG-SG-CB| in the 60-120 deg gauche window.
-    last, first = nums[-1], nums[0]
-    sgs = sorted(n for n in nums if 'SG' in res[n])
-    is_ss = len(sgs) >= 2
-    on, ss_dist, ss_chi3 = float('nan'), float('nan'), float('nan')
-    if is_ss:
-        a, b = sgs[0], sgs[-1]
-        ss_dist = float(np.linalg.norm(res[a]['SG'] - res[b]['SG']))
-        if 'CB' in res[a] and 'CB' in res[b]:
-            ss_chi3 = float(dihedral(res[a]['CB'], res[a]['SG'], res[b]['SG'], res[b]['CB']))
-    elif all(x in res[last] for x in ('C', 'O')) and 'N' in res[first]:
-        on = float(np.linalg.norm(res[last]['O'] - res[first]['N']))
-    intra = np.inf
-    for i, a in enumerate(nums):
-        for b in nums[i + 1:]:
-            if abs(a - b) == 1 or (a == nums[0] and b == nums[-1]):
-                continue
-            for x in res[a].values():
-                for y in res[b].values():
-                    intra = min(intra, float(np.linalg.norm(x - y)))
-    return {'omega_max_dev': round(worst_dev, 2), 'cis_nonpro': cis_nonpro, 'n_cis': n_cis,
-            'closure_ON': round(on, 3), 'ss_dist': round(ss_dist, 3),
-            'ss_chi3': round(ss_chi3, 1), 'is_ss': int(is_ss),
-            'intra_min': round(intra, 2), 'n_res': L}
+    L = len(des)
+    is_ss = route in ('ssapp', 'ssmut')
+    # Added residues are appended after the motif, and Rosetta renumbers the pose 1..N, so the
+    # motif is the first n_motif positions and anything past that is the turn this arm built.
+    n_motif = n_motif if n_motif is not None else L
+    added = {r.num for r in des[n_motif:]}
+
+    # ring_bonds follows the ring only for amide closures -- see the docstring above.
+    bonds = validate.ring_bonds(des, cyclic=not is_ss)
+    devs = [validate._planarity(o) for _, _, o in bonds]
+    worst_dev = max(devs) if devs else 0.0
+    # The worst bond the build could actually affect. In the fixed arms the overall maximum is a
+    # FROZEN motif-interior bond -- apj's PHE106-PRO107 at 15.08 deg, uOR's PHE105-PHE106 at
+    # 12.68 deg -- which the MoveMap holds at bb=0, so omega_max_dev reports the input rather than
+    # the build and is constant to the third decimal across structures. That constancy was logged
+    # as unexplained in inspect_20261101/NOTES.md; this column is what makes the arms comparable.
+    added_devs = [validate._planarity(o) for a, b, o in bonds
+                  if a.num in added or b.num in added]
+    worst_added = max(added_devs) if added_devs else 0.0
+    # No cis bonds AT ALL -- cis-Pro is legitimate in nature but a liability in a synthesised
+    # macrocycle, and both input nanobodies are 100% trans, so nothing native is lost.
+    # cis_nonpro is still reported separately because it is what the archived set was measured
+    # against, but validity below uses the total.
+    cis = [(a, b, o) for a, b, o in bonds if abs(o) < validate.CIS_CUTOFF]
+    cis_nonpro = sum(1 for _, b, _ in cis if b.name not in ('PRO', 'DPR', 'DPRO'))
+
+    geo = validate.closure_geometry(des, route)
+    intra, intra_polar = validate.min_intra_distance(des)
+    # A D residue among the ADDED positions is the turn seed and is deliberate (DPRO-GLY,
+    # DALA-GLY). A D residue inside the motif is an error -- that is defect B, uOR's surviving
+    # D-PHE106, and the test had no way to see it.
+    bad_d = [r for r in validate.d_residues(des) if r.num not in added]
+    return {'omega_max_dev': round(worst_dev, 2),
+            'omega_max_dev_added': round(worst_added, 2),
+            'cis_nonpro': cis_nonpro, 'n_cis': len(cis),
+            'closure_ON': _r(geo['closure_ON'], 3), 'ss_dist': _r(geo['ss_dist'], 3),
+            'ss_chi3': _r(geo['ss_chi3'], 1), 'is_ss': int(is_ss),
+            'intra_min': _r(intra, 2), 'intra_min_polar': _r(intra_polar, 2),
+            'n_bad_chirality': len(bad_d), 'n_res': L}
+
+
+def _r(v, nd):
+    '''Round, carrying None through as NaN so the CSV column stays numeric.'''
+    return float('nan') if v is None else round(v, nd)
 
 
 def main():
@@ -156,13 +179,13 @@ def main():
     a = ap.parse_args()
 
     cfg = RELAXED[a.target]
-    for p in (cfg['complex'], os.path.join(cfg['scaffolds'], a.scaffold + '.pdb')):
+    scaffold_pdb = os.path.join(cfg['scaffolds'], a.scaffold + '.pdb')
+    for p in (cfg['complex'], scaffold_pdb):
         if not os.path.exists(p):
             sys.exit('missing %s -- run relax_inputs.sbatch then reexcise_motifs.py --write' % p)
 
     res = struct.chain_residues(struct.read(cfg['complex']), 'A')
-    keep = {r.num for r in struct.chain_residues(
-        struct.read(os.path.join(cfg['scaffolds'], a.scaffold + '.pdb')), 'A')}
+    keep = {r.num for r in struct.chain_residues(struct.read(scaffold_pdb), 'A')}
     motif = [r for r in res if r.num in keep]
     scan = load_scan(cfg['scan'])
 
@@ -204,36 +227,40 @@ def main():
         os.makedirs(d, exist_ok=True)
         xp = os.path.join(d, 'build.xml')
         open(xp, 'w').write(xml)
-        cmd = ['rosetta_scripts.default.linuxgccrelease',
-               '-parser:protocol', xp, '-s', cfg['complex'],
-               '-nstruct', str(a.nstruct), '-out:path:pdb', d,
-               '-out:file:scorefile', os.path.join(d, 'score.sc'),
-               '-overwrite', '-ignore_unrecognized_res', '-mute', 'all']
+        cmd = rosetta_cmd(scaffold_pdb, xp, d, a.nstruct)
         print('  %s loop=%s' % (tag, plan['loop']), flush=True)
         subprocess.run(cmd, cwd=d, check=False)
         for pdb in sorted(glob.glob(os.path.join(d, '*.pdb'))):
-            g = geometry(pdb)
+            g = geometry(pdb, v['route'], n_motif=len(motif))
             if g is None:
                 continue
             g.update(target=a.target, scaffold=a.scaffold, arm=a.arm, variant=v['id'],
                      route=v['route'], loop=len(plan['loop']),
                      structure=os.path.basename(pdb))
             # Validity is route-aware: the two chemistries close through different bonds, so the
-            # closure criterion differs. Everything else (flanking planarity, no non-proline cis)
-            # applies to both -- omega_trans pins peptide bonds for the disulfide routes too.
-            backbone_ok = g['n_cis'] == 0 and g['omega_max_dev'] <= 30
+            # closure criterion differs. Everything else (planarity, no cis, no self-contact, no
+            # unintended D) applies to both -- omega_trans pins peptide bonds for the disulfide
+            # routes too. Every threshold is validate's, so `valid` here means what `pass` means
+            # in production. Do not inline a number into this block.
+            backbone_ok = g['n_cis'] == 0 and g['omega_max_dev'] <= validate.OMEGA_TOL
             if g['is_ss']:
-                closure_ok = (1.95 <= g['ss_dist'] <= 2.15
-                              and 60 <= abs(g['ss_chi3']) <= 120)
+                closure_ok = (validate.SS_DIST[0] <= g['ss_dist'] <= validate.SS_DIST[1]
+                              and validate.SS_CHI3[0] <= abs(g['ss_chi3']) <= validate.SS_CHI3[1])
             else:
-                closure_ok = 2.15 < g['closure_ON'] < 2.35
-            g['valid'] = int(backbone_ok and closure_ok)
+                closure_ok = (validate.CLOSURE_ON[0] <= g['closure_ON']
+                              <= validate.CLOSURE_ON[1])
+            # The two gates this script documented and never applied.
+            intra_ok = (g['intra_min'] >= validate.INTRA_MIN
+                        and g['intra_min_polar'] >= validate.INTRA_MIN_POLAR)
+            chirality_ok = g['n_bad_chirality'] == 0
+            g['valid'] = int(backbone_ok and closure_ok and intra_ok and chirality_ok)
             rows.append(g)
 
     if rows:
         fields = ['target', 'scaffold', 'arm', 'route', 'variant', 'loop', 'structure',
-                  'closure_ON', 'ss_dist', 'ss_chi3', 'omega_max_dev', 'n_cis',
-                  'cis_nonpro', 'intra_min', 'n_res', 'valid']
+                  'closure_ON', 'ss_dist', 'ss_chi3', 'omega_max_dev', 'omega_max_dev_added',
+                  'n_cis', 'cis_nonpro', 'intra_min', 'intra_min_polar', 'n_bad_chirality',
+                  'n_res', 'valid']
         with open(os.path.join(work, 'result.csv'), 'w', newline='') as fh:
             w = csv.DictWriter(fh, fieldnames=fields)
             w.writeheader()

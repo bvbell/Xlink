@@ -52,3 +52,15 @@ cyclize/scripts/relax_inputs/
 cyclize/scripts/relax_uor_test/
 cyclize/scripts/geom_test/
 cyclize/scripts/relax_iface/
+
+# Preserved output trees from superseded / diagnostic runs. Kept ON DISK deliberately -- the
+# 50344068_prefix tree is the pre-fix geometry baseline and STATUS.md says not to delete it -- but
+# they are bulk PDBs (9.8M, 9.4M, 1.8M) and belong in the OAK archive, not in git.
+cyclize/scripts/geom_test_50321818_crashed/
+cyclize/scripts/geom_test_50344068_prefix/
+cyclize/scripts/repro_apjmed/
+# Inspection set PDBs; NOTES.md beside them IS tracked, same rule as cyclize/inspect/.
+cyclize/scripts/inspect_20261101/*.pdb
+cyclize/scripts/inspect_20261101/*/
+# Rescore: the script and rescore.csv are tracked (the distilled result); the run log is not.
+cyclize/scripts/rescore.log

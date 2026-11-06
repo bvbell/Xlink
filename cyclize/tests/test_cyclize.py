@@ -11,7 +11,7 @@ ROOT = os.path.dirname(HERE)
 REPO = os.path.dirname(ROOT)
 sys.path.insert(0, ROOT)
 
-from cyclize import build, config, hairpin, struct, variants   # noqa: E402
+from cyclize import build, config, hairpin, runner, struct, variants   # noqa: E402
 
 FAILS = []
 
@@ -165,6 +165,20 @@ def test_plan_indices():
     check('omega_trans is switchable off',
           'set_dihedral' in build.xml(vs['long__amide__DPRO-GLY'], amide, off), False)
 
+    # The anchor junction: the bond from the motif to the first APPENDED residue. PeptideStubMover
+    # builds it at omega = 0 (cis) and GenKIC cannot reach it -- it is outside the closed chain, and
+    # apply_set_dihedral hard-asserts on anything outside. Measured cis in 270/270 structures of the
+    # 50344068 geometry test. It is pinned by a SetTorsion before GenKIC, NOT by a perturber, so it
+    # must survive omega_trans=False as well: it is a build defect, not a sampling choice.
+    check('amide pins the anchor junction trans',
+          '<Torsion residue="%d" torsion_name="omega" angle="180"/>' % amide['n'] in x, True)
+    check('ssapp pins its appended junction trans',
+          '<Torsion residue="%d" torsion_name="omega" angle="180"/>' % (ss['n'] + 1) in xs, True)
+    check('the junction fix is independent of omega_trans',
+          'trans_junction' in build.xml(vs['long__amide__DPRO-GLY'], amide, off), True)
+    check('the junction is set before GenKIC runs',
+          x.index('<Add mover="trans_junction"/>') < x.index('<Add mover="genkic"/>'), True)
+
 
 def test_geometry_gates():
     """The gates added 2026-10-30, after 311 chemically invalid designs passed validation.
@@ -315,10 +329,93 @@ def test_runs_helper():
           [len(g) for g in build.ss_torsions(14, 1)], [1, 4, 2])
 
 
+def test_geometry_test_input():
+    '''The geometry test must build the same pose production does.
+
+    Job 50321818 ran all 24 tasks to "COMPLETED" and produced zero structures: it passed the
+    two-chain complex as -s while build.xml addresses a scaffold-only pose, so every variant
+    segfaulted in GenKIC::addloopgeometry. It also dropped -in:detect_disulf false, which aborts
+    the disulfide routes outright.
+    '''
+    print('geometry test input')
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import run_geometry_test as gt
+
+    cmd = gt.rosetta_cmd('/x/apj_scaffolds_relaxed/short.pdb', '/w/build.xml', '/w', 5)
+    check('-s is the scaffold, not the complex', cmd[cmd.index('-s') + 1],
+          '/x/apj_scaffolds_relaxed/short.pdb')
+    check('no complex PDB anywhere in the command',
+          [c for c in cmd if 'complex' in c], [])
+    check('disulfide autodetection is off, as in production',
+          cmd[cmd.index('-in:detect_disulf') + 1], 'false')
+    check('pose chemistry matches production exactly',
+          [c for c in runner.BUILD_FLAGS if c not in cmd], [])
+
+
+def test_geometry_test_gate_parity():
+    '''The geometry test must SCORE what production scores, not just build what it builds.
+
+    It used to restate the gate instead of calling it, and had drifted in five places: intra_min
+    was computed and never gated, polar intra was never computed, the closure and S-S windows were
+    narrower than production's, chirality was unchecked, and ring_bonds was walked cyclically on the
+    disulfide routes -- measuring a last->first "peptide bond" that does not exist there. That last
+    one alone moved the ss omega_max_dev median from 15.1 to 43.0 deg and cis==0 from 1355/1950 to
+    339/1950, which is what made the disulfide routes look dead.
+    '''
+    print('geometry test gate parity')
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import run_geometry_test as gt
+    src = open(gt.__file__).read()
+
+    # No bare thresholds in the validity block -- every one must come from validate.
+    for lit in ('2.15', '2.35', '1.95', '2.15', '<= 30', '60 <=', '<= 120'):
+        check('no inlined threshold %r in the gate' % lit,
+              lit in src.split('backbone_ok')[-1].split('rows.append')[0], False)
+    for name in ('OMEGA_TOL', 'CIS_CUTOFF', 'CLOSURE_ON', 'SS_DIST', 'SS_CHI3',
+                 'INTRA_MIN', 'INTRA_MIN_POLAR'):
+        check('gate reads validate.%s' % name, 'validate.%s' % name in src, True)
+
+    # The disulfide ring has no peptide bond at the seam; the amide ring does.
+    check('ss routes are not walked cyclically', 'cyclic=not is_ss' in src, True)
+
+    # Every column the gate reads must be emitted, or a later reader silently sees nothing.
+    for col in ('intra_min_polar', 'n_bad_chirality', 'omega_max_dev_added'):
+        check('%s reaches the CSV' % col, src.count(col) >= 2, True)
+
+
+def test_analysis_passes_route():
+    '''Production analysis must tell `check` which chemistry it is looking at.
+
+    analysis.py called check() without `route`, so it defaulted to 'amide' for every structure --
+    walking a disulfide ring through a last->first peptide bond that is not there, and gating a
+    meaningless O...N instead of the S-S. It also omitted `expect_d`, which fails every DCYD
+    variant on chirality by construction.
+    '''
+    print('analysis passes route')
+    import inspect
+    from cyclize import analysis
+    src = inspect.getsource(analysis.analyse)
+    check('route is forwarded to check', 'route=man[' in src, True)
+    check('expect_d is forwarded to check', 'expect_d=expect_d' in src, True)
+
+    # expect_d must name the ADDED positions for each topology, and nothing inside the motif.
+    def added_positions(n_motif, n_added, motif_range):
+        lo, hi = motif_range
+        return [i for i in range(1, n_motif + n_added + 1) if not lo <= i <= hi]
+
+    check('amide: added residues follow the motif',
+          added_positions(12, 2, [1, 12]), [13, 14])
+    check('ssapp: one Cys prepended, one appended',
+          added_positions(10, 2, [2, 11]), [1, 12])
+    check('ssmut: nothing is added, so no D is expected',
+          added_positions(8, 0, [1, 8]), [])
+
+
 if __name__ == '__main__':
     for fn in [test_register, test_staple_eligibility, test_turn_rules, test_offregister_refused,
                test_plan_indices, test_geometry_gates, test_ssmut_needs_no_sampling,
-               test_motif_identified_by_position,
+               test_motif_identified_by_position, test_geometry_test_input,
+               test_geometry_test_gate_parity, test_analysis_passes_route,
                test_cys_names, test_runs_helper]:
         fn()
     print('\n%d failure(s)' % len(FAILS))

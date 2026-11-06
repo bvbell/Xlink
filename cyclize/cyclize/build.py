@@ -168,6 +168,26 @@ def xml(variant, p, protocol):
                 anchor = ' anchor_rsd="%d"' % p['n'] if i == 0 else ''
                 out.append('      <Append resname="%s"%s/>' % (name, anchor))
         out.append('    </PeptideStubMover>')
+        # PeptideStubMover builds every appended bond at omega = 0 -- cis -- and never sets it:
+        # there is no mention of omega anywhere in PeptideStubMover.cc. For the bonds *inside* the
+        # GenKIC loop omega_trans pins them trans later, but the bond joining the motif to the first
+        # appended residue is the loop's ANCHOR junction, outside the chain GenKIC closes, so no
+        # perturber can reach it: GeneralizedKICperturber::apply_set_dihedral searches the atom list
+        # "excluding the anchors" and hard-asserts ("dihedral angle specified was not found in the
+        # chain of atoms to be closed") on anything outside it. FastRelax cannot repair it either --
+        # the MoveMap freezes motif backbone. So it has to be set here, before GenKIC runs.
+        #
+        # Measured on the 50344068 geometry test: this bond is 0.000 +/- 0.04 deg in 270 of 270
+        # structures that append anything -- every arm, both targets, both routes. It was the sole
+        # cis bond in the omega and loop7 arms on the short scaffolds, and the i/i+2 compression
+        # across it was also the worst intra-peptide contact (7:C--9:CA at 2.63 A).
+        #
+        # Only the junction is set, deliberately: the other appended bonds are inside the loop, and
+        # leaving them to omega_trans keeps `base` an honest control for whether omega_trans works.
+        junction = p['n'] + 1 if p['prepend'] else p['n']
+        out += ['    <SetTorsion name="trans_junction">',
+                '      <Torsion residue="%d" torsion_name="omega" angle="180"/>' % junction,
+                '    </SetTorsion>']
     for num, name in p['mutate']:
         out.append('    <MutateResidue name="mut%d" target="%d" new_res="%s" preserve_atom_coords="0"/>'
                    % (num, num, name))
@@ -275,6 +295,7 @@ def xml(variant, p, protocol):
     out += ['  </MOVERS>', '  <PROTOCOLS>']
     if p['added']:
         out.append('    <Add mover="build"/>')
+        out.append('    <Add mover="trans_junction"/>')
     for num, _ in p['mutate']:
         out.append('    <Add mover="mut%d"/>' % num)
     if strip_termini:
