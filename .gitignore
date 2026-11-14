@@ -49,3 +49,13 @@ cyclize/runs/*/*/relaxed/
 cyclize/logs/
 cyclize/scripts/rescore.log
 cyclize/runs/**/*.list
+
+# Geometry-test and diagnostic trees: per-variant build.xml and score.sc, one pair per variant dir
+# (75 variants x 3 geometry-test runs). Regenerable from the sbatch beside them, and these trees
+# were ignored wholesale before the 2026-11-13 reorg -- restoring that. The distilled result.csv,
+# the prose and the relax runs' score.xml (which is what recorded the constraint-weight bug) stay
+# tracked. Kept ON DISK deliberately: 50344068_prefix is the pre-fix baseline.
+cyclize/runs/*geomtest*/*/*/build.xml
+cyclize/runs/*geomtest*/*/*/score.sc
+cyclize/runs/*geomtest*/*/*/*.log
+cyclize/runs/*repro_apjmed*/*/
