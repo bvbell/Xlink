@@ -12,7 +12,9 @@ $OAK/bvbell_archive/xlink_cyclize_invalid_geometry_20261030.tar.gz     72 MB, 10
 
 A single tarball deliberately: OAK was at 93% of its inode quota when this was written, and
 `$GROUP_HOME` at 99% of volume, so loose files were not an option. Contents, for all four targets
-(`apj/`, `uor/`, `apj_i1/`, `uor_i1/`):
+(`apj/`, `uor/`, `apj_i1/`, `uor_i1/` — **renamed 2026-11-13** to
+`runs/20261029_designs_{apj,uor,apj_i1,uor_i1}.VOID/`; paths in this file are as they were when it
+was written):
 
 ```
 <target>/output/            the raw GenKIC + FastRelax trajectories

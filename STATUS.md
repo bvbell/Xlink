@@ -178,6 +178,9 @@ the live sources of truth for job state.
 > closed. That is the ARCHIVED pre-10-30 set, which `cyclize/ARCHIVE.md` voids; the command reads
 > output trees `$SCRATCH` has not purged. Newest file under `apj/` is 10-30 11:43, under `uor/`
 > 10-29 13:45. It is not a current run.
+> *(Resolved 2026-11-13: those directories are now `runs/20261029_designs_{apj,uor}.VOID/`, so
+> `cyclize status apj` fails to find a target rather than reporting the archived set as done. The
+> trap this paragraph warns about can no longer fire.)*
 >
 > #### Five ways the geometry test scored something other than what production scores
 >

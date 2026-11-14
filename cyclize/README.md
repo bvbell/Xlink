@@ -4,14 +4,39 @@
 selected from the flex ddG alanine scans (`../flexddg/`) and closes them into cyclic peptides by amide
 or disulfide, holding the ddG-validated binding conformation rigid.
 
-| dir     | complex                | scaffolds                   | receptor | scan source          |
-| ------- | ---------------------- | --------------------------- | -------- | -------------------- |
-| `apj/`  | `../apj_complex.pdb`   | `../apj_scaffolds/*.pdb`    | chain B  | `../flexddg/apj_nb/` |
-| `uor/`  | `../uor_complex.pdb`   | `../uOR_scaffolds/*.pdb`    | chain B  | `../flexddg/uor_nb/` |
-| `runs/20261029_designs_apj_i1.VOID/`, `runs/20261029_designs_uor_i1.VOID/` | as above | as above | chain B | as above |
+## Where things are (changed 2026-11-13 — read this before following any path below)
 
-`runs/20261029_designs_apj_i1.VOID/` and `runs/20261029_designs_uor_i1.VOID/` are the i+1 turn sweep (`redesign_i1`, amide route only); same inputs as
-`apj/` and `uor/`, separate directories so `setup` cannot overwrite the finished grid.
+```
+cyclize/
+  cyclize/  bin/  scripts/  tests/     code. No data.
+  runs/                                ALL output, one directory per run
+    README.md                            the index -- start here
+  logs/                                slurm logs
+```
+
+Run directories are named `<YYYYMMDD>_<stage>_<jobid>[.STATUS]`, each with a `PROVENANCE` file
+saying what it is and what it came from. `.FINAL` deliverable, `.VOID` conclusions wrong,
+`.SUPERSEDED` correct but bettered, `.CRASHED`. **`runs/README.md` names which directory holds the
+final relaxed and scored structures** — that question used to require reading all of STATUS.md.
+
+The four target directories moved into `runs/` as `20261029_designs_{apj,uor,apj_i1,uor_i1}.VOID/`,
+because their contents are the archived 2026-10-29 design set (0 of 311 chemically valid). Their
+`cyclize.json` files remain the reference configs. Paths elsewhere in this document that predate
+the move may still be stale; `runs/README.md` and `PROVENANCE` are authoritative.
+
+| target   | complex                | scaffolds                   | receptor | scan source          |
+| -------- | ---------------------- | --------------------------- | -------- | -------------------- |
+| `apj`    | `../apj_complex.pdb`   | `../apj_scaffolds/*.pdb`    | chain B  | `../flexddg/apj_nb/` |
+| `uor`    | `../uor_complex.pdb`   | `../uOR_scaffolds/*.pdb`    | chain B  | `../flexddg/uor_nb/` |
+| `apj_i1`, `uor_i1` | as above     | as above                    | chain B  | as above             |
+
+`apj_i1` and `uor_i1` are the i+1 turn sweep (`redesign_i1`, amide route only). Their configs are
+byte-identical to `apj`/`uor`'s apart from the title, `routes` and `redesign_i1`, so they share the
+same complex and scaffolds and need no separate input relax or motif re-excision — only a different
+turn-seed enumeration. They are separate targets so `setup` cannot overwrite the finished grid.
+All four are also targets in `scripts/run_geometry_test.py`'s `RELAXED`, which is what the rebuild
+chain actually reads; the i1 pair was added there on 2026-11-13, having been missing since the
+2026-10-30 rebuild.
 
 Everything lives in `$SCRATCH`, which purges files not modified for 90 days: push this repo, and copy
 final designs and summaries to `$GROUP_HOME` or Oak.
@@ -955,9 +980,10 @@ sbatch -D $PWD -J cyclize_distill -p normal,possu -t 04:00:00 -c 1 --mem 8G \
 Order matters inside it: `rescore` and `interface` both read
 `<target>/representatives/representatives.csv`, so `representatives` runs first.
 
-The i+1 sweep lives in its own target directories, `runs/20261029_designs_apj_i1.VOID/` and `runs/20261029_designs_uor_i1.VOID/`, rather than in `apj/` and
-`uor/`. `setup` rewrites `variants.txt` and `inputs/`, so running it in place with a different
-`redesign_i1` would destroy the record of the finished 55-variant grid.
+The i+1 sweep lives in its own target directories, `apj_i1` and `uor_i1`, rather than in `apj` and
+`uor`. `setup` rewrites `variants.txt` and `inputs/`, so running it in place with a different
+`redesign_i1` would destroy the record of the finished 55-variant grid. (The 2026-10-29 output of
+all four is archived under `runs/20261029_designs_*.VOID/`; see "Where things are" at the top.)
 
 `submit` refuses while the target has active jobs, and does not rerun partial/empty variants unless
 you pass `--retry` after `status` has shown you why. Each submission is recorded in
