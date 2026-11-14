@@ -31,6 +31,16 @@ DEFAULTS = {
     'protocol': {'nstruct': 50, 'closure_attempts': 2000, 'min_solutions': 1,
                  'scorefxn': 'ref2015', 'relax_rounds': 1, 'design_i2': False, 'rama_cutoff': None, 'seed_rama_cutoff': None, 'coord_dev': 0.5,
                  'omega_trans': True, 'omega_weight': None,
+                 # ssmut only. ForceDisulfides DECLARES a bond whether or not the geometry can
+                 # hold one, and on ssmut it forces the native terminal pair together across a gap
+                 # that cannot: S-S 1.56 A against an ideal 2.05, chi3 outside the gauche window
+                 # in 50 of 50, 0 valid. Disulfidize instead SEARCHES and validates against native
+                 # disulfide 6D geometry (match_rt_limit), so an impossible pair is rejected rather
+                 # than forced. Expect that to turn 50 false positives into 50 honest rejections,
+                 # NOT into working designs: ssmut samples nothing and relaxes with bb="0", so the
+                 # backbone has no freedom to form the bond. Giving the termini that freedom is a
+                 # separate change. Left on because a forced 1.56 A bond is worse than no bond.
+                 'ssmut_disulfidize': True,
                  # target_loop was read by inputs.py but missing here, so _merge rejected any
                  # cyclize.json that set it -- the option was unreachable. See variants.TARGET_LOOP.
                  'target_loop': 5,

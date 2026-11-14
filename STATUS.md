@@ -98,6 +98,23 @@ the live sources of truth for job state.
 > * **`structure` is not a primary key** in `relaxed.csv`: 630 rows hold 215 distinct values,
 >   because the variant id carries scaffold and route but not target or build_arm. Join on
 >   `(relax_arm, target, scaffold, route, build_arm, structure)`.
+> * **`ssmut` now validates its disulfide instead of forcing it** — `protocol.ssmut_disulfidize`,
+>   default on, ssmut only. See the corrected recommendation further down; expect honest
+>   rejections rather than working designs, because that route's backbone is frozen.
+>
+> #### Jobs in flight as of 2026-11-13 evening
+>
+> | job | what | state |
+> | --- | --- | --- |
+> | **52280090** | amide re-run, 15 chunks → `runs/20261113_relaxscore_amide_rerun/` | RUNNING |
+> | **52281659** | i+1 sweep rebuild, 8 tasks → `runs/20261113_geomtest_i1/` | PENDING |
+>
+> 52281659 builds `apj_i1` and `uor_i1` at 1050 structures per cell (21 swept identities x
+> nstruct 50), amide only, arms `omega` + `loop7`, from the same relaxed inputs as the main cohort.
+> One task per cell rather than per seed group: the parent run built these 8-mers at ~1 s/structure
+> (150-structure tasks ran 1.5-3 min), so a cell lands in ~20 min and the array respects the
+> aggregate-to-10-minutes rule. Smoke at nstruct 2 gave 29/42 valid, in line with the parent's
+> ~71%. `base` is omitted as the already-established control.
 >
 > ### Superseded 2026-11-13 — kept for the reasoning trail
 >
@@ -240,9 +257,27 @@ the live sources of truth for job state.
 > backbone by construction, which is the entire problem every other route has. Its only blockers are
 > (a) S-S distance **1.56 A** and chi3 out of gauche in 50/50, because `ForceDisulfides` forces a
 > bond across a gap that cannot hold one, and (b) defect B, since ssmut exists only on uOR/short.
-> **Recommended: replace `ForceDisulfides` with `Disulfidize`** on this route — it searches and
+> ~~**Recommended: replace `ForceDisulfides` with `Disulfidize`** on this route — it searches and
 > validates against native disulfide 6D geometry (`match_rt_limit`) instead of forcing. Set
-> `min_loop` explicitly; its default of 8 silently rejects an 8-mer closing 1<->8. Not yet done.
+> `min_loop` explicitly; its default of 8 silently rejects an 8-mer closing 1<->8. Not yet done.~~
+> **DONE 2026-11-13**, behind `protocol.ssmut_disulfidize` (default on), ssmut only — `ssapp` keeps
+> `ForceDisulfides`, where GenKIC closes the ring around the appended cysteines and the bond is
+> real (median 2.05-2.06 A). `min_loop` is emitted as the actual separation (7 for a 1<->8 ring),
+> and `set1`/`set2` confine the search to the pair the route already chose. Pinned by
+> `test_ssmut_validates_its_disulfide`.
+>
+> **Temper the expectation: this will probably turn 50 false positives into 50 honest rejections,
+> not into working designs.** ssmut appends nothing, samples nothing, and relaxes with `bb="0"`
+> (`build.py`, the `if not p['loop']` branch), so the backbone has **no freedom to form the bond** —
+> `Disulfidize` will simply decline a pair whose 6D geometry does not support a disulfide instead
+> of fabricating one at 1.56 A. Giving the termini that freedom is a separate change and is not
+> made. Blocker (b) is also untouched, so nothing from this route is interpretable until D-PHE106
+> is repaired; that is why no job was submitted for it.
+>
+> Worth noting it is the same *class* of defect as the 2026-11-13 constraint-weight bug at the top
+> of this file: a mover asserting chemistry that nothing downstream verifies. `ForceDisulfides`
+> declared a bond the geometry could not hold; the relax scorefunction ignored the constraints that
+> were supposed to hold one. Both were invisible until someone measured the resulting geometry.
 >
 > #### Why appending idealised beta-strand residues will not reach disulfide distance
 >

@@ -531,6 +531,48 @@ def test_interface_declares_the_ring():
     check('InterfaceAnalyzer uses the plain one', 'InterfaceAnalyzerMover name="ia" scorefxn="sfxn"' in loose, True)
 
 
+def test_ssmut_validates_its_disulfide():
+    '''ssmut must SEARCH for a disulfide, not force one; ssapp must keep forcing.
+
+    ForceDisulfides declares a bond whether or not the geometry can hold it. On ssmut -- which
+    appends nothing, samples nothing and relaxes with bb="0" -- it bridges the native terminal
+    pair across a gap that cannot support a bond: S-S 1.56 A against an ideal 2.05, chi3 outside
+    the gauche window, 0 of 50 valid. Disulfidize validates against native disulfide 6D geometry
+    instead, so an impossible pair is rejected rather than fabricated.
+
+    ssapp is deliberately NOT changed: it appends its cysteines and GenKIC closes the ring around
+    them, so there the forced bond is one the geometry already supports (median 2.05-2.06 A).
+    '''
+    print('ssmut validates its disulfide')
+    res = struct.chain_residues(struct.read(os.path.join(REPO, 'uOR_scaffolds_relaxed',
+                                                         'short.pdb')), 'A')
+    proto = dict(config.DEFAULTS['protocol'])
+
+    sm = [v for v in variants.enumerate_variants('short', res, {}, routes=('ssmut',))]
+    check('ssmut is offered on uOR/short', bool(sm), True)
+    p = build.plan(sm[0], res)
+    x = build.xml(sm[0], p, proto)
+    check('ssmut searches with Disulfidize', '<Disulfidize name="cyclize"' in x, True)
+    check('ssmut no longer forces the bond', 'ForceDisulfides' in x, False)
+    check('Disulfidize is confined to the route\'s own pair',
+          'set1="cys1" set2="cys2"' in x, True)
+    # min_loop defaults to 8 and the separation of an 8-mer closing 1<->8 is 7, so the default
+    # rejects the only case ssmut is ever offered for. It must be set, and set below 8.
+    import re
+    m = re.search(r'<Disulfidize[^>]*min_loop="(\d+)"', x)
+    check('min_loop is set explicitly', bool(m), True)
+    if m:
+        check('min_loop admits a 1<->8 ring (must be < 8)', int(m.group(1)) < 8, True)
+
+    off = build.xml(sm[0], p, dict(proto, ssmut_disulfidize=False))
+    check('the flag reverts to ForceDisulfides', 'ForceDisulfides' in off, True)
+
+    sa = [v for v in variants.enumerate_variants('short', res, {}, routes=('ssapp',))]
+    xa = build.xml(sa[0], build.plan(sa[0], res), proto)
+    check('ssapp still forces its bond', 'ForceDisulfides' in xa, True)
+    check('ssapp does not use Disulfidize', 'Disulfidize' in xa, False)
+
+
 def test_analysis_passes_route():
     '''Production analysis must tell `check` which chemistry it is looking at.
 
@@ -565,6 +607,7 @@ if __name__ == '__main__':
                test_motif_identified_by_position, test_geometry_test_input,
                test_geometry_test_gate_parity, test_analysis_passes_route,
                test_interface_declares_the_ring, test_sampled_residues_are_not_drift,
+               test_ssmut_validates_its_disulfide,
                test_in_place_motif_rmsd_excludes_released,
                test_cys_names, test_runs_helper]:
         fn()

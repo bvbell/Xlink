@@ -155,8 +155,15 @@ def xml(variant, p, protocol):
     out += ['    </ScoreFunction>', '  </SCOREFXNS>', '  <RESIDUE_SELECTORS>',
             '    <Index name="first" resnums="1"/>',
             '    <Index name="last" resnums="%d"/>' % p['last'],
-            '    <Index name="motif" resnums="%d-%d"/>' % p['motif_range'],
-            '  </RESIDUE_SELECTORS>', '  <MOVERS>']
+            '    <Index name="motif" resnums="%d-%d"/>' % p['motif_range']]
+    # Disulfidize searches for a pair rather than being told one, so confine it to the two
+    # positions this route already chose. Without set1/set2 it would scan the whole peptide and
+    # could staple somewhere the route never intended.
+    c0 = p['close']
+    if c0['atom1'] == 'SG' and not p['loop'] and protocol.get('ssmut_disulfidize'):
+        out += ['    <Index name="cys1" resnums="%d"/>' % min(c0['res1'], c0['res2']),
+                '    <Index name="cys2" resnums="%d"/>' % max(c0['res1'], c0['res2'])]
+    out += ['  </RESIDUE_SELECTORS>', '  <MOVERS>']
     if p['added']:
         out.append('    <PeptideStubMover name="build">')
         if p['prepend']:
@@ -279,8 +286,22 @@ def xml(variant, p, protocol):
                'coord_dev="%s" residue_selector="motif" CA_only="1"/>' % protocol['coord_dev'])
     c2 = p['close']
     if c2['atom1'] == 'SG':
-        out.append('    <ForceDisulfides name="cyclize" disulfides="%d:%d"/>'
-                   % (min(c2['res1'], c2['res2']), max(c2['res1'], c2['res2'])))
+        lo_s, hi_s = min(c2['res1'], c2['res2']), max(c2['res1'], c2['res2'])
+        # ssmut is the route with no sampled loop. It is also the only one where ForceDisulfides
+        # has to bridge a gap GenKIC never got to close, which is why it reads S-S 1.56 A in 50 of
+        # 50. ssapp appends its cysteines and GenKIC closes the ring around them, so there
+        # ForceDisulfides is declaring a bond the geometry already supports (median 2.05-2.06 A
+        # against an ideal 2.05) and is left alone.
+        if not p['loop'] and protocol.get('ssmut_disulfidize'):
+            # min_loop MUST be set: it defaults to 8, and the sequence separation of an 8-mer
+            # closing 1<->8 is 7, so the default silently rejects the only case ssmut is ever
+            # offered for. Pass the actual separation.
+            out.append('    <Disulfidize name="cyclize" set1="cys1" set2="cys2" min_loop="%d" '
+                       'match_rt_limit="2.0" keep_current_disulfides="false" '
+                       'include_current_disulfides="false" scorefxn="sfxn"/>'
+                       % (hi_s - lo_s))
+        else:
+            out.append('    <ForceDisulfides name="cyclize" disulfides="%d:%d"/>' % (lo_s, hi_s))
     else:
         out.append('    <PeptideCyclizeMover name="cyclize"/>')
     out.append('    <FastRelax name="relax" scorefxn="sfxn_cst" repeats="%d">' % protocol['relax_rounds'])

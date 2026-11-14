@@ -51,6 +51,22 @@ Three consequences, and they drive every decision in this package:
 stapled by mutation, no matter how it repacks. Measured: only **uOR/short (4.4 A)** qualifies; the
 other five are 5.6-6.0 A and need Cys appended on free backbone instead.
 
+**Cb-Cb in the window is necessary, not sufficient, and `ssmut` is 0 of 50 because of it.** Passing
+the Cb screen does not mean the full 6D geometry supports a bond, and `ForceDisulfides` declares
+one regardless: S-S came out at **1.56 A** against an ideal 2.05 with chi3 outside the gauche
+window in all 50. Since 2026-11-13 the route emits **`Disulfidize`** instead
+(`protocol.ssmut_disulfidize`, default on), which validates the pair against native disulfide 6D
+geometry (`match_rt_limit`) and declines it if it does not fit. `min_loop` is emitted explicitly as
+the real sequence separation — its default of 8 would silently reject the 1<->8 ring that is the
+only case `ssmut` is ever offered for — and `set1`/`set2` confine the search to the route's own
+pair rather than letting it staple anywhere.
+
+Expect **honest rejections rather than working designs**: `ssmut` samples nothing and relaxes with
+`bb="0"`, so the backbone cannot move to accommodate the bond. Letting the termini relax is a
+separate change and has not been made. `ssapp` is deliberately unchanged — it appends its
+cysteines and GenKIC closes the ring around them, so there the forced bond is one the geometry
+already supports (median 2.05-2.06 A against an ideal 2.05).
+
 ## Turn seeding
 
 A hairpin-capping turn must be type I' or II' (the mirror types; I and II impose the wrong sheet
