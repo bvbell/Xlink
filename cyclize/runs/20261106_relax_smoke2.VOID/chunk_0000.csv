@@ -1,0 +1,3 @@
+relax_arm,target,scaffold,route,build_arm,structure,motif_rmsd,motif_rmsd_relaxed,pep_shift,post_min_receptor_dist,post_omega_max_dev,post_n_cis,post_closure_ON,post_ss_dist,post_intra_min,post_intra_min_polar,dG_separated,dSASA_int,ddg,total_score,post_error
+loose,apj,medium,amide,loop7,medium__amide__ASN-GLY__medium_0005,0.004,5.524,1.218,2.54,38.43,0,1.593,,3.08,3.02,54.960,1900.216,53.127,-721.592,
+loose,apj,medium,amide,loop7,medium__amide__ASN-GLY__medium_0025,0.004,6.964,0.679,2.45,77.43,0,2.52,,3.08,3.25,20.337,2112.239,20.005,-735.252,

@@ -26,41 +26,26 @@ flexddg/pipeline/
 *.tmp
 __pycache__/
 
-# cyclize run data: regenerable from cyclize.json via `cyclize setup` / `submit`
-cyclize/*/output/
-cyclize/*/inputs/
-cyclize/*/logs/
-cyclize/*/tasks/
-
-# Derived structures: regenerable by scripts/representatives.py and scripts/interface.py from the
-# run data above. The CSV manifests beside them ARE tracked -- they are the distilled result and the
-# only part worth reading without Rosetta.
-cyclize/*/representatives/*.pdb
-# inspection set: regenerable by scripts/inspect_set.py. manifest.csv and README.md ARE tracked.
-cyclize/inspect/*/*/*.pdb
-cyclize/inspect/reference/
-cyclize/*/interface/complexes/
-cyclize/*/rescore/*.silent
-cyclize/*/rescore/*.reb
-
-# Pre-bugfix disulfide runs, kept to measure what the rm_lower phantom did to geometry
-cyclize/*/output_prebug/
-
-# Rebuild run artifacts (2026-10-30): regenerable by the sbatch scripts beside them.
+# cyclize run data now lives in cyclize/runs/<YYYYMMDD>_<stage>_<jobid>[.STATUS]/ -- one
+# directory per run, see cyclize/runs/README.md. These patterns replaced the old cyclize/<target>/
+# and cyclize/scripts/<tree>/ ones on 2026-11-13 when the tree was reorganised; the old patterns
+# silently stopped matching after the move, which would have committed 1.6 GB of structures.
+#
+# TRACKED: the distilled tables (*.csv), the Rosetta XMLs and scorefiles, and the prose
+# (README.md, NOTES.md, PROVENANCE, VOID.md, cyclize.json, variants.txt, setup.log).
+# IGNORED: every structure and raw trajectory. They are regenerable, they are bulk, and $SCRATCH
+# holds the only copy -- so the OAK archive named in cyclize/ARCHIVE.md, not git, is their backup.
+cyclize/runs/**/*.pdb
+cyclize/runs/**/*.silent
+cyclize/runs/**/*.reb
+cyclize/runs/*/output/
+cyclize/runs/*/output_prebug/
+cyclize/runs/*/inputs/
+cyclize/runs/*/logs/
+cyclize/runs/*/tasks/
+cyclize/runs/*/reference/
+cyclize/runs/*/*/complexes/
+cyclize/runs/*/*/relaxed/
 cyclize/logs/
-cyclize/scripts/relax_inputs/
-cyclize/scripts/relax_uor_test/
-cyclize/scripts/geom_test/
-cyclize/scripts/relax_iface/
-
-# Preserved output trees from superseded / diagnostic runs. Kept ON DISK deliberately -- the
-# 50344068_prefix tree is the pre-fix geometry baseline and STATUS.md says not to delete it -- but
-# they are bulk PDBs (9.8M, 9.4M, 1.8M) and belong in the OAK archive, not in git.
-cyclize/scripts/geom_test_50321818_crashed/
-cyclize/scripts/geom_test_50344068_prefix/
-cyclize/scripts/repro_apjmed/
-# Inspection set PDBs; NOTES.md beside them IS tracked, same rule as cyclize/inspect/.
-cyclize/scripts/inspect_20261101/*.pdb
-cyclize/scripts/inspect_20261101/*/
-# Rescore: the script and rescore.csv are tracked (the distilled result); the run log is not.
 cyclize/scripts/rescore.log
+cyclize/runs/**/*.list

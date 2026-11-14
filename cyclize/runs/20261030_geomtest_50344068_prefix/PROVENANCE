@@ -1,0 +1,3 @@
+stage: geometry test, pre-fix baseline
+job:    array 50344068 (24/24 COMPLETED, 285 structures, 0 valid)
+status: KEEP -- deliberate pre-fix baseline for comparison. Not void, not superseded.

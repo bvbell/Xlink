@@ -1,0 +1,38 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) devel   2) math
+######## nobump ########
+exit=0
+protocols.jd2.JobDistributor: (0) medium_0001 reported success in 7 seconds
+protocols.jd2.JobDistributor: (0) 1 jobs considered, 1 jobs attempted in 7 seconds
+wall 7.94 s
+
+######## many ########
+exit=1
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Closure unsuccessful.
+protocols.jd2.JobDistributor: (0) [ WARNING ] medium_0001 reported failure 1 times and will no longer retry (permanent failure)
+protocols.jd2.JobDistributor: (0) 1 jobs considered, 1 jobs attempted in 74 seconds
+wall 74.54 s
+
+######## nobump_many ########
+exit=0
+protocols.jd2.JobDistributor: (0) medium_0001 reported success in 6 seconds
+protocols.jd2.JobDistributor: (0) 1 jobs considered, 1 jobs attempted in 6 seconds
+wall 6.48 s
+
+######## noperturb_many ########
+exit=1
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Closure unsuccessful.
+protocols.jd2.JobDistributor: (0) [ WARNING ] medium_0001 reported failure 1 times and will no longer retry (permanent failure)
+protocols.jd2.JobDistributor: (0) 1 jobs considered, 1 jobs attempted in 58 seconds
+wall 57.99 s
+
+######## glygly_many ########
+exit=1
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Closure unsuccessful.
+protocols.jd2.JobDistributor: (0) [ WARNING ] medium_0001 reported failure 1 times and will no longer retry (permanent failure)
+protocols.jd2.JobDistributor: (0) 1 jobs considered, 1 jobs attempted in 71 seconds
+wall 71.39 s
+
+=== DONE ===

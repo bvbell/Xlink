@@ -246,7 +246,8 @@ def write_with_closure(src, dest):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--n', type=int, default=6, help='structures per bucket per target')
-    ap.add_argument('--out', default=os.path.join(CYC, 'inspect'))
+    ap.add_argument('--out', required=True,
+                    help='output dir, under cyclize/runs/ -- e.g. runs/<YYYYMMDD>_inspect. Required\n                          rather than defaulted because the old default (cyclize/inspect) was reused\n                          across runs and inspect_set.py copies in WITHOUT pruning, which is how that\n                          set ended up with a 24-row manifest describing 76 PDBs on disk.')
     args = ap.parse_args()
 
     manifest, bonds = [], []

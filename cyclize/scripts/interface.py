@@ -48,6 +48,16 @@ similar the shape still is, where the question here is whether the pharmacophore
 native put it. Re-fitting a drifted motif back onto the native and calling it faithful is exactly
 the error this column exists to make visible.
 
+In place or not, it is measured over the PINNED residues only (`released=`, same convention as
+`validate.check`). Both columns here -- `motif_rmsd` through `build_complex(fit=...)` and
+`motif_rmsd_relaxed` -- are restricted that way, so the pair is comparable and a difference between
+them is relax-induced motion and nothing else. They were NOT comparable before 2026-11-10: the
+pre-relax value was already pinned-only while the post-relax one covered the whole motif, which made
+an unmoved structure read as 0.004 -> 6.313 and invited exactly one false "the relax walked the
+motif 5-7 A" conclusion before the structures were eyeballed and it did not survive. The whole-motif
+figure is kept as `motif_rmsd_relaxed_all`, for continuity with `validate`'s `motif_rmsd_all` and
+because a wild released residue is worth seeing. Do not gate on it.
+
 The repack is the part that decides whether any of this means anything. On a raw superposed complex
 both numbers are dominated by fa_rep, so `pack_input` is on: without it you rank clash severity
 rather than binding. The one rule that matters is that every design gets the identical treatment.
@@ -119,30 +129,67 @@ def write_complex(pep_lines, receptor_lines, dest):
         fh.write('TER\nEND\n')
 
 
-def build_complex(design_path, native, receptor_lines, offset, dest):
-    '''-> motif RMSD. Writes a two-chain PDB: design as chain P, receptor as it was.'''
+def build_complex(design_path, native, receptor_lines, offset, dest, fit=None):
+    '''-> motif RMSD. Writes a two-chain PDB: design as chain P, receptor as it was.
+
+    `fit` is passed to superimpose_on_motif -- give it the PINNED motif positions. Fitting on all of
+    them lets the residues GenKIC deliberately re-sampled pull the alignment, and every receptor
+    distance measured through the transform inherits that. It is not a small effect: switching to the
+    pinned fit moved apj short__amide__GLY-GLY/short_0027 from 2.35 to 1.76 A and cost it its status
+    as the only structure passing the gate.
+    '''
     design = struct.chain_residues(struct.read(design_path), 'A')
-    transform, rmsd, _ = validate.superimpose_on_motif(design, native, offset=offset)
+    transform, rmsd, _ = validate.superimpose_on_motif(design, native, offset=offset, fit=fit)
     write_complex(transformed_lines(design_path, transform), receptor_lines, dest)
     return rmsd
 
 
-def in_place_motif_rmsd(complex_path, native, offset):
-    '''CA RMSD of the motif against the native, WITHOUT re-fitting. -> rmsd or nan.
+def released_of(man):
+    '''-> motif residues GenKIC re-sampled, 1-based motif-relative, from a variant manifest.
+
+    The manifest stores `release_*` in PDB numbering; every consumer of `released` wants
+    motif-relative. Same conversion as `analysis.py`, which is where this logic already lived.
+    '''
+    first = man.get('motif_first_pdb')
+    if first is None:
+        return []
+    return [x - first + 1 for x in man.get('release_n', []) + man.get('release_c', [])]
+
+
+def in_place_motif_rmsd(complex_path, native, offset, released=()):
+    '''CA RMSD of the motif against the native, WITHOUT re-fitting. -> (pinned, all), either nan.
 
     See the module docstring: re-fitting would answer "is the shape still similar", which is not
     the question. The question is whether the motif is still where the native put it.
+
+    `released` is 1-based motif-relative, exactly as `validate.check` takes it, and the measurement
+    is restricted to its complement. This is not optional. Without it the released residues dominate
+    the number and it stops being a drift measurement at all: `pick_release` hands those residues to
+    the GenKIC loop on purpose, so they diverge from the native BEFORE anything relaxes. On the
+    2026-11-06 smoke pair the as-is complex -- nothing moved, re-fitted pinned RMSD 0.004 -- already
+    scored 6.313 and 6.739 whole-motif, and the relax then moved it to 5.524 and 6.964, i.e. one
+    structure got *better*. Over the pinned residues the same pair reads 0.004 -> 0.511 and
+    0.004 -> 0.489, which is the 0.5 A CA restraint doing what it says. Reporting the whole-motif
+    figure as drift is the `4904e47` mistake made a second time, one layer down.
+
+    The second return value is that whole-motif figure, for continuity with `validate.check`'s
+    `motif_rmsd_all` and because a wild released residue is still worth seeing. Do not gate on it.
     '''
     try:
         pep = struct.chain_residues(struct.read(complex_path), PEP_CHAIN)
     except (struct.StructError, IOError):
-        return float('nan')
-    pairs = [(d, n) for d, n in zip(pep[offset:], native)
+        return float('nan'), float('nan')
+    pairs = [(i, d, n) for i, (d, n) in enumerate(zip(pep[offset:], native), start=1)
              if 'CA' in d.atoms and 'CA' in n.atoms and d.name == n.name]
-    if len(pairs) < 3:
-        return float('nan')
-    return math.sqrt(sum(struct.dist(d.atoms['CA'], n.atoms['CA']) ** 2
-                         for d, n in pairs) / len(pairs))
+
+    def rms(chosen):
+        if len(chosen) < 3:
+            return float('nan')
+        return math.sqrt(sum(struct.dist(d.atoms['CA'], n.atoms['CA']) ** 2
+                             for _, d, n in chosen) / len(chosen))
+
+    drop = set(released)
+    return rms([p for p in pairs if p[0] not in drop]), rms(pairs)
 
 
 def peptide_shift(before_path, after_path):
@@ -190,6 +237,20 @@ def xml(cyclize_it, receptor_chain, relax=True, motif_resnums=None, motif_sd=Non
     `cyclize_it` there instead would force an N-to-C amide across the S-S gap (see ../README.md,
     "The disulfide routes take the opposite rule").
     '''
+    # Declaring the ring is not enough on its own: the relax scorefunction must SCORE the
+    # declaration. PeptideCyclizeMover holds the amide closure with atom_pair, angle and dihedral
+    # constraints, and ref2015.wts lists no constraint scoretype at all, so all three default to
+    # weight 0. Until 2026-11-13 `sfxn_cst` reweighted only coordinate_constraint, so FastRelax
+    # ignored every constraint the cyclize mover added and the amide ring was held by nothing but a
+    # CA leash -- which constrains neither the closure C-N distance, nor the carbonyl oxygen, nor
+    # omega. Measured on array 51808648: of 116 amide structures that all passed the 2.05-2.45 A
+    # closure gate BEFORE the relax, 27 passed after, scattering both ways (44 collapsed below 2.05,
+    # 45 drifted above 2.45, worst 7.69 A -- an open ring, not a strained bond). The disulfide
+    # routes were unaffected because ForceDisulfides declares real CYD connectivity and dslf_fa13
+    # carries weight 1.25 in ref2015, so their S-S held at a median 2.04 A against an ideal 2.05.
+    # That asymmetry was protocol, not chemistry, and it is what made ssapp look like the better
+    # route. InterfaceAnalyzer and Ddg still use plain `sfxn`, so reported energies stay ref2015.
+    #
     # Declare the ring BEFORE anything minimises it -- amide and disulfide alike.
     #
     # The amide half of this was always here; the disulfide half was missing entirely, and nothing
@@ -237,6 +298,9 @@ def xml(cyclize_it, receptor_chain, relax=True, motif_resnums=None, motif_sd=Non
             '    <ScoreFunction name="sfxn" weights="ref2015"/>\n'
             '    <ScoreFunction name="sfxn_cst" weights="ref2015">\n'
             '      <Reweight scoretype="coordinate_constraint" weight="1.0"/>\n'
+            '      <Reweight scoretype="atom_pair_constraint" weight="1.0"/>\n'
+            '      <Reweight scoretype="angle_constraint" weight="1.0"/>\n'
+            '      <Reweight scoretype="dihedral_constraint" weight="1.0"/>\n'
             '    </ScoreFunction>\n'
             '  </SCOREFXNS>\n'
             '  <RESIDUE_SELECTORS>%s</RESIDUE_SELECTORS>\n' % selectors +
@@ -291,9 +355,17 @@ def read_scorefile(path):
     return out
 
 
-def score_group(work, label, pdbs, cyclic, receptor_chain, relax, ex):
-    '''Run one route class through Rosetta. -> (scores by tag, relaxed-output dir or None).'''
-    open(os.path.join(work, '%s.xml' % label), 'w').write(xml(cyclic, receptor_chain, relax))
+def score_group(work, label, pdbs, cyclic, receptor_chain, relax, ex,
+                motif_resnums=None, motif_sd=None, disulfide=None, rdir=None):
+    '''Run one route class through Rosetta. -> (scores by tag, relaxed-output dir or None).
+
+    `motif_resnums`/`motif_sd`/`disulfide` are forwarded to xml(); see there. `rdir` overrides where
+    relaxed poses are written, which a caller running two restraint arms needs so the arms do not
+    overwrite each other's output.
+    '''
+    open(os.path.join(work, '%s.xml' % label), 'w').write(
+        xml(cyclic, receptor_chain, relax, motif_resnums=motif_resnums, motif_sd=motif_sd,
+            disulfide=disulfide))
     listfile = os.path.join(work, '%s.list' % label)
     open(listfile, 'w').write(''.join(p + '\n' for p in pdbs))
     # Rosetta APPENDS to a scorefile and writes its header once, so a leftover file from a
@@ -304,14 +376,14 @@ def score_group(work, label, pdbs, cyclic, receptor_chain, relax, ex):
         os.remove(scorefile)
     cmd = [ROSETTA, '-l', listfile, '-parser:protocol', '%s.xml' % label,
            '-no_nstruct_label', '-overwrite', '-mute', 'all']
-    rdir = None
     if relax:
         # The relaxed pose has to be written: motif_rmsd_relaxed and pep_shift are measured on it,
         # and without them a relaxed dG cannot be interpreted at all.
-        rdir = os.path.join(work, 'relaxed')
+        rdir = rdir or os.path.join(work, 'relaxed')
         os.makedirs(rdir, exist_ok=True)
         cmd += ['-out:file:scorefile', '%s.sc' % label, '-out:path:pdb', rdir]
     else:
+        rdir = None
         cmd += ['-out:file:score_only', '%s.sc' % label, '-out:nooutput']
     if ex:
         cmd += ['-ex1', '-ex2']
@@ -353,9 +425,12 @@ def score_target(target, use_all=False, keep=False, relax=True, ex=True, native=
         # ssapp prepends a Cys, so the motif starts at design position 2 -- the same offset validate
         # uses. Getting it wrong misaligns every pair and the superposition is silently garbage.
         offset = man.get('motif_range', [1])[0] - 1
-        rmsd = build_complex(path, native_motif(man['scaffold']), receptor_lines, offset, dest)
+        released = released_of(man)
+        pinned = [i for i in range(1, man['n_motif'] + 1) if i not in set(released)]
+        rmsd = build_complex(path, native_motif(man['scaffold']), receptor_lines, offset, dest,
+                             fit=pinned if released else None)
         built.append({'tag': tag, 'pdb': dest, 'variant': variant, 'route': route,
-                      'scaffold': man['scaffold'], 'offset': offset,
+                      'scaffold': man['scaffold'], 'offset': offset, 'released': released,
                       'motif_rmsd': round(rmsd, 3), 'is_native': False})
     print('%s: built %d complexes -> %s' % (target, len(built), cdir))
 
@@ -371,7 +446,7 @@ def score_target(target, use_all=False, keep=False, relax=True, ex=True, native=
             write_complex(relabelled_lines(cfg['scaffolds'][scaffold], cfg['motif_chain']),
                           receptor_lines, dest)
             built.append({'tag': tag, 'pdb': dest, 'variant': tag, 'route': 'native',
-                          'scaffold': scaffold, 'offset': 0,
+                          'scaffold': scaffold, 'offset': 0, 'released': [],
                           'motif_rmsd': 0.0, 'is_native': True})
         print('  + %d native references (one per scaffold)' % len(cfg['scaffolds']))
 
@@ -392,15 +467,17 @@ def score_target(target, use_all=False, keep=False, relax=True, ex=True, native=
                 continue
             post = os.path.join(rdir, b['tag'] + '.pdb') if rdir else None
             if post and os.path.exists(post):
-                mr = in_place_motif_rmsd(post, natives[b['scaffold']], b['offset'])
+                mr, mr_all = in_place_motif_rmsd(post, natives[b['scaffold']], b['offset'],
+                                                 released=b['released'])
                 shift = peptide_shift(b['pdb'], post)
             else:
-                mr = shift = float('nan')
+                mr = mr_all = shift = float('nan')
             row = {'target': target, 'structure': b['tag'], 'variant': b['variant'],
                    'route': b['route'], 'scaffold': b['scaffold'],
                    'turn': b['variant'].split('__')[2] if not b['is_native'] else '',
                    'motif_rmsd': b['motif_rmsd'],
                    'motif_rmsd_relaxed': '' if mr != mr else round(mr, 3),
+                   'motif_rmsd_relaxed_all': '' if mr_all != mr_all else round(mr_all, 3),
                    'pep_shift': '' if shift != shift else round(shift, 3),
                    'cyclized': int(cyclic), 'relaxed': int(relax), 'ex': int(ex)}
             for key, col in (('dG_separated', 'if_dG_separated'), ('dSASA_int', 'if_dSASA_int'),

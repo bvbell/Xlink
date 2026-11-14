@@ -1,0 +1,5 @@
+stage:  production design set, 2026-10-29 (target directory: config + outputs)
+kind:   i+1 turn sweep (redesign_i1, amide only) -- 63 variants
+status: VOID -- pre-2026-10-30, 0 of 311 scored complexes chemically valid (see VOID.md here and
+        ../../ARCHIVE.md). Built BEFORE the anchor-junction SetTorsion fix and omega_trans.
+note:   cyclize.json here is still the reference config for this target. Rebuild, do not rescore.

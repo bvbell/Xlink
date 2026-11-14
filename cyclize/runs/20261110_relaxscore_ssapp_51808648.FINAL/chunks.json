@@ -1,0 +1,3918 @@
+[
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__amide__ASN-GLY",
+    "structure": "medium_0005.pdb"
+   },
+   {
+    "variant": "medium__amide__ASN-GLY",
+    "structure": "medium_0025.pdb"
+   },
+   {
+    "variant": "medium__amide__ASN-GLY",
+    "structure": "medium_0035.pdb"
+   },
+   {
+    "variant": "medium__amide__ASN-GLY",
+    "structure": "medium_0044.pdb"
+   },
+   {
+    "variant": "medium__amide__DPRO-GLY",
+    "structure": "medium_0014.pdb"
+   },
+   {
+    "variant": "medium__amide__DPRO-GLY",
+    "structure": "medium_0037.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0006.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0013.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0017.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0018.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0022.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0028.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0034.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0037.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0038.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0044.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0049.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0004.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0005.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0008.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0013.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0015.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0019.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0020.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0021.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0023.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0029.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0033.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0034.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0035.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0036.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0041.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0042.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0043.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0044.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0045.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0046.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0049.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0006.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0007.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0008.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0013.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0019.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0020.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0022.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0027.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0032.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0033.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0039.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0042.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0044.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0045.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0046.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0001.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0002.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0005.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0008.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0014.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0016.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0022.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0025.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0029.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0030.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0032.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0038.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0039.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0041.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0042.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0047.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0049.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0004.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0005.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0006.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0007.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0010.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0014.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0015.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0017.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0023.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0028.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0030.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0034.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0035.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0036.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0037.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0040.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0041.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0043.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0044.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0045.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0048.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0049.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0001.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0002.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0004.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0007.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0018.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0019.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0021.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0023.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0024.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0025.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0027.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0039.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0040.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0043.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0044.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0045.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0048.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0049.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0002.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0005.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0007.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0009.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0010.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0014.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0015.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0016.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0017.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0030.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0031.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0037.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0040.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0042.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0046.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0048.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0007.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0011.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0031.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0044.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0008.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0021.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0044.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0049.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0018.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0031.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0037.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0050.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0003.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0011.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0018.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0021.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0038.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0050.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0018.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0044.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0001.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0004.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0007.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0037.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0043.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0011.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0031.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0050.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0001.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0011.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0047.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0050.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0018.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0031.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0033.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0037.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0038.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0047.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "uor",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0002.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0004.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0008.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0021.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0029.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0034.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0039.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0041.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0043.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0045.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0046.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0007.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0015.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0016.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0017.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0021.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0025.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "uor",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0031.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0034.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0035.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0046.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0013.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0016.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0023.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0027.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0033.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0035.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0038.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0047.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0048.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "uor",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0021.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0032.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "uor",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0033.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0037.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0044.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "uor",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0050.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__amide__ASN-GLY",
+    "structure": "medium_0005.pdb"
+   },
+   {
+    "variant": "medium__amide__ASN-GLY",
+    "structure": "medium_0025.pdb"
+   },
+   {
+    "variant": "medium__amide__ASN-GLY",
+    "structure": "medium_0035.pdb"
+   },
+   {
+    "variant": "medium__amide__ASN-GLY",
+    "structure": "medium_0044.pdb"
+   },
+   {
+    "variant": "medium__amide__DPRO-GLY",
+    "structure": "medium_0014.pdb"
+   },
+   {
+    "variant": "medium__amide__DPRO-GLY",
+    "structure": "medium_0037.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0006.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0013.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0017.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0018.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0022.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0028.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0034.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0037.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0038.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0044.pdb"
+   },
+   {
+    "variant": "medium__amide__GLY-GLY",
+    "structure": "medium_0049.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0004.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0005.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0008.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0013.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0015.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0019.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0020.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0021.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0023.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0029.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0033.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0034.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0035.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0036.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0041.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0042.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0043.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0044.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0045.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0046.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0049.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0006.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0007.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0008.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0013.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0019.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0020.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0022.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0027.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0032.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0033.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0039.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0042.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0044.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0045.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0046.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0001.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0002.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0005.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0008.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0014.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0016.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0022.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0025.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0029.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0030.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0032.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0038.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0039.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0041.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0042.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0047.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0049.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0004.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0005.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0006.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0007.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0010.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0014.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0015.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0017.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0023.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0028.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0030.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0034.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0035.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0036.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0037.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0040.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0041.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0043.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0044.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0045.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0048.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0049.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0001.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0002.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0004.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0007.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0018.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0019.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0021.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0023.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0024.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0025.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0027.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0039.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0040.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0043.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0044.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0045.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0048.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0049.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0002.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0005.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0007.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0009.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0010.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0014.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0015.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0016.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0017.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0030.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0031.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0037.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0040.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0042.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0046.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0048.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0007.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0011.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0031.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0044.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0008.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0021.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0044.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0049.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0018.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0031.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0037.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0050.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0003.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0011.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0018.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0021.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0038.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0050.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0018.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0044.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0001.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0004.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0007.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0037.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0043.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0011.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0031.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0050.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0001.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0011.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0047.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0050.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0018.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0031.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0033.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0037.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0038.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0047.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "uor",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0002.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0004.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0008.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0021.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0029.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0034.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0039.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0041.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0043.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0045.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0046.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0007.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0015.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0016.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0017.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0021.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0025.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "uor",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0031.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0034.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0035.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-DCYD",
+    "structure": "medium_0046.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0013.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0016.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0023.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0027.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0033.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0035.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0038.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0047.pdb"
+   },
+   {
+    "variant": "medium__ssapp__DCYD-CYD",
+    "structure": "medium_0048.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "uor",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0021.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__GLY-GLY",
+    "structure": "short_0032.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "uor",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0033.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0037.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-CYD",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0044.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "uor",
+  "scaffold": "short",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__ssapp__CYD-DCYD",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__ssapp__DCYD-CYD",
+    "structure": "short_0050.pdb"
+   }
+  ]
+ }
+]

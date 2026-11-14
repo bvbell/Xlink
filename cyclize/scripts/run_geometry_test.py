@@ -58,6 +58,16 @@ RELAXED = {
             'scaffolds': os.path.join(ROOT, 'uOR_scaffolds_relaxed'),
             'scan': os.path.join(ROOT, 'flexddg/uor_nb/analysis_output/alascan_summary.csv')},
 }
+# The i+1 sweep rides on the SAME relaxed inputs: apj_i1/cyclize.json is byte-identical to
+# apj/cyclize.json apart from title, `routes` and `redesign_i1` (same `complex`, same `scaffolds`),
+# and likewise for uor_i1. So the sweep needs neither an input relax nor a motif re-excision -- only
+# a different turn-seed enumeration, and it is amide-only by config. Carrying it as its own target
+# name rather than a flag is deliberate: the name flows into the geom_test dir, the `target` column
+# of rescore.csv and the relax_rescore chunk keys, which is what keeps the two cohorts separable
+# when they are finally compared. The archived i1 designs (2026-10-29) predate the anchor-junction
+# fix and omega_trans, so they are rebuilt here, not rescored.
+for _base in ('apj', 'uor'):
+    RELAXED[_base + '_i1'] = dict(RELAXED[_base], redesign_i1=True)
 ARMS = {
     'base':  {'omega_trans': False},
     'omega': {'omega_trans': True},
@@ -172,9 +182,10 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--routes', default='amide',
                     help='comma list: amide and/or ssapp,ssmut')
-    ap.add_argument('--seeds', default='DPRO-GLY,ASN-GLY,GLY-GLY',
+    ap.add_argument('--seeds', default=None,
                     help='amide turn seeds to test; ignored for the disulfide routes, whose '
-                         '"seed" field is the Cys pair rather than a turn')
+                         '"seed" field is the Cys pair rather than a turn. Defaults to the '
+                         'hand-picked grid (DPRO-GLY,ASN-GLY,GLY-GLY); REQUIRED for an i1 target')
     ap.add_argument('--max-variants', type=int, default=3)
     a = ap.parse_args()
 
@@ -193,14 +204,29 @@ def main():
     kw = {}
     if 'target_loop' in ARMS[a.arm]:
         kw['target_loop'] = ARMS[a.arm]['target_loop']
+    if cfg.get('redesign_i1'):
+        # Sweep every legal identity at i+1 with i+2 held at GLY, instead of the five hand-picked
+        # TURN_SEEDS. This is what makes apj_i1/uor_i1 a different cohort from apj/uor while sharing
+        # their relaxed scaffolds, and it is the enumeration that inputs.py:23 uses in production.
+        kw['seeds'] = variants.sweep_seeds()
     vs = variants.enumerate_variants(a.scaffold, motif, scan, **kw)
     routes = [r for r in a.routes.split(',') if r]
     vs = [v for v in vs if v['route'] in routes]
     if 'amide' in routes:
         # the amide id's trailing field is the turn seed, so select on it
         want = set(a.seeds.split(','))
-        vs = ([v for v in vs if v['route'] == 'amide' and v['id'].split('__')[-1] in want]
-              + [v for v in vs if v['route'] != 'amide'])
+        amide = [v for v in vs if v['route'] == 'amide']
+        hit = [v for v in amide if v['id'].split('__')[-1] in want]
+        # Fail loudly rather than returning an empty cell. The default --seeds are the hand-picked
+        # grid's (DPRO-GLY, ASN-GLY, GLY-GLY) and NONE of them exist under redesign_i1, which sweeps
+        # PHI_POS minus the fixed identities -- so forgetting --seeds on an i1 task would otherwise
+        # exit 0 having built nothing, which is exactly how array 50321818 looked COMPLETED while
+        # producing no structures at all.
+        if amide and not hit:
+            sys.exit('--seeds %s matched none of this cell\'s %d amide variants; available: %s'
+                     % (a.seeds, len(amide),
+                        ','.join(sorted({v['id'].split('__')[-1] for v in amide}))))
+        vs = hit + [v for v in vs if v['route'] != 'amide']
     # disulfide variants are few per scaffold (and ssmut exists only where Cb-Cb is in the
     # 3.4-4.6 A window -- uOR/short alone), so take the first few of each route rather than
     # filtering on a seed name that means something different for them.

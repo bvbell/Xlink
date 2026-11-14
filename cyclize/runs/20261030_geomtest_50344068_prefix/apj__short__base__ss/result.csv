@@ -1,0 +1,16 @@
+target,scaffold,arm,route,variant,loop,structure,closure_ON,ss_dist,ss_chi3,omega_max_dev,n_cis,cis_nonpro,intra_min,n_res,valid
+apj,short,base,ssapp,short__ssapp__CYD-CYD,5,short_0001.pdb,nan,2.175,161.2,55.06,2,2,2.6,10,0
+apj,short,base,ssapp,short__ssapp__CYD-CYD,5,short_0002.pdb,nan,2.347,-33.0,56.99,3,3,1.85,10,0
+apj,short,base,ssapp,short__ssapp__CYD-CYD,5,short_0003.pdb,nan,2.266,167.1,80.7,3,3,2.63,10,0
+apj,short,base,ssapp,short__ssapp__CYD-CYD,5,short_0004.pdb,nan,2.553,-24.6,73.94,2,2,2.63,10,0
+apj,short,base,ssapp,short__ssapp__CYD-CYD,5,short_0005.pdb,nan,2.104,134.8,77.59,2,2,2.63,10,0
+apj,short,base,ssapp,short__ssapp__CYD-DCYD,5,short_0001.pdb,nan,2.039,57.2,62.11,3,3,2.44,10,0
+apj,short,base,ssapp,short__ssapp__CYD-DCYD,5,short_0002.pdb,nan,2.494,-52.8,66.86,2,2,2.63,10,0
+apj,short,base,ssapp,short__ssapp__CYD-DCYD,5,short_0003.pdb,nan,2.027,-99.1,41.9,3,3,1.86,10,0
+apj,short,base,ssapp,short__ssapp__CYD-DCYD,5,short_0004.pdb,nan,2.272,100.4,35.94,2,2,2.63,10,0
+apj,short,base,ssapp,short__ssapp__CYD-DCYD,5,short_0005.pdb,nan,2.166,32.4,22.7,3,3,1.86,10,0
+apj,short,base,ssapp,short__ssapp__DCYD-CYD,5,short_0001.pdb,nan,2.106,89.2,85.27,2,2,2.55,10,0
+apj,short,base,ssapp,short__ssapp__DCYD-CYD,5,short_0002.pdb,nan,2.064,-169.7,62.62,3,3,2.49,10,0
+apj,short,base,ssapp,short__ssapp__DCYD-CYD,5,short_0003.pdb,nan,2.124,-64.2,83.7,2,2,2.63,10,0
+apj,short,base,ssapp,short__ssapp__DCYD-CYD,5,short_0004.pdb,nan,2.029,-134.0,64.02,3,3,2.46,10,0
+apj,short,base,ssapp,short__ssapp__DCYD-CYD,5,short_0005.pdb,nan,2.402,-177.0,30.41,3,3,2.4,10,0

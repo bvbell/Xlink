@@ -1,0 +1,203 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) devel   2) math
+######## apj_medium_amide ########
+exit=1
+19:core.conformation.Conformation: (0) [ WARNING ] missing heavyatom:  OXT on residue LEU:CtermProteinFull 10
+182:core.chemical.AtomICoor: (0) [ WARNING ] IcoorAtomID::atom_id(): Cannot get atom_id for POLYMER_LOWER of residue LYS 1.  Returning BOGUS ID instead.
+183:core.conformation.Residue: (0) [ WARNING ] missing an atom: 1  H   that depends on a nonexistent polymer connection! 
+184:core.conformation.Residue: (0) [ WARNING ]  --> generating it using idealized coordinates.
+189:protocols.jd2.JobDistributor: (0) [ WARNING ] medium_0001 reported failure 1 times and will no longer retry (permanent failure)
+194:[ ERROR ]: Error(s) were encountered when running jobs.
+196:Check the output further up for additional error messages.
+---- tail ----
+protocols.relax.RelaxScriptManager: (0) min 0.01
+protocols.relax.RelaxScriptManager: (0) coord_cst_weight 0.0
+protocols.relax.RelaxScriptManager: (0) scale:fa_rep 1
+protocols.relax.RelaxScriptManager: (0) repack
+protocols.relax.RelaxScriptManager: (0) min 0.00001
+protocols.relax.RelaxScriptManager: (0) accept_to_best
+protocols.relax.RelaxScriptManager: (0) endrepeat
+protocols.rosetta_scripts.RosettaScriptsParser: (0) Defined mover named "relax" of type FastRelax
+protocols.rosetta_scripts.ParsedProtocol: (0) ParsedProtocol mover with the following settings
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "build"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "rm_upper"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "rm_lower"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "declare"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "genkic"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "pin"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "cyclize"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "relax"
+protocols.jd2.PDBJobInputter: (0) PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) filling pose from saved copy /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER PeptideStubMover - build=======================
+protocols.cyclic_peptide.PeptideStubMover: (0) Temporary fold tree: FOLD_TREE  JEDGE 12 10 1 ORIG N  INTRA_RES_STUB  EDGE 10 11 -1  EDGE 10 1 -1 
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER ModifyVariantType - rm_upper=======================
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER ModifyVariantType - rm_lower=======================
+core.chemical.AtomICoor: (0) [ WARNING ] IcoorAtomID::atom_id(): Cannot get atom_id for POLYMER_LOWER of residue LYS 1.  Returning BOGUS ID instead.
+core.conformation.Residue: (0) [ WARNING ] missing an atom: 1  H   that depends on a nonexistent polymer connection! 
+core.conformation.Residue: (0) [ WARNING ]  --> generating it using idealized coordinates.
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER DeclareBond - declare=======================
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER GeneralizedKIC - genkic=======================
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Closure unsuccessful.
+protocols.rosetta_scripts.ParsedProtocol: (0) Mover GeneralizedKIC reports failure!
+protocols.jd2.JobDistributor: (0) [ WARNING ] medium_0001 reported failure 1 times and will no longer retry (permanent failure)
+protocols.jd2.JobDistributor: (0) no more batches to process... 
+protocols.jd2.JobDistributor: (0) 1 jobs considered, 1 jobs attempted in 12 seconds
+
+---------------------------------------------------------------
+[ ERROR ]: Error(s) were encountered when running jobs.
+1 jobs failed;
+Check the output further up for additional error messages.
+---------------------------------------------------------------
+
+
+######## uor_medium_amide ########
+exit=0
+19:core.conformation.Conformation: (0) [ WARNING ] missing heavyatom:  OXT on residue TYR:CtermProteinFull 10
+182:core.chemical.AtomICoor: (0) [ WARNING ] IcoorAtomID::atom_id(): Cannot get atom_id for POLYMER_LOWER of residue VAL 1.  Returning BOGUS ID instead.
+183:core.conformation.Residue: (0) [ WARNING ] missing an atom: 1  H   that depends on a nonexistent polymer connection! 
+184:core.conformation.Residue: (0) [ WARNING ]  --> generating it using idealized coordinates.
+---- tail ----
+core.pack.pack_rotamers: (0) built 101 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  226.294  1.17863  1.17863  0.30745
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  232.132  1.17863  1.17863  0.31955
+protocols.relax.FastRelax: (0) CMD: min  221.922  1.1371  1.1371  0.31955
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  221.922  1.1371  1.1371  0.31955
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  312.848  1.1371  1.1371  0.55
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 101 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  312.81  1.1371  1.1371  0.55
+protocols.relax.FastRelax: (0) CMD: min  299.944  1.00165  1.00165  0.55
+protocols.relax.FastRelax: (0) MRP: 0  299.944  299.944  1.00165  1.00165  
+protocols.relax.FastRelax: (0) CMD: accept_to_best  299.944  1.00165  1.00165  0.55
+protocols.relax.FastRelax: (0) CMD: endrepeat  299.944  1.00165  1.00165  0.55
+protocols::checkpoint: (0) Deleting checkpoints of FastRelax
+protocols.rosetta_scripts.ParsedProtocol: (0) setting status to success
+protocols.jd2.JobDistributor: (0) medium_0001 reported success in 10 seconds
+protocols.jd2.JobDistributor: (0) no more batches to process... 
+protocols.jd2.JobDistributor: (0) 1 jobs considered, 1 jobs attempted in 10 seconds
+basic.citation_manager.CitationManager: (0) 
+The following Rosetta modules were used during this run of Rosetta, and should be cited:
+
+rosetta_scripts Application's citation(s):
+Fleishman SJ, Leaver-Fay A, Corn JE, Strauch E-M, Khare SD, Koga N, Ashworth J, Murphy P, Richter F, Lemmon G, Meiler J, and Baker D.  (2011).  RosettaScripts: A Scripting Language Interface to the Rosetta Macromolecular Modeling Suite.  PLoS ONE 6(6):e20161.  doi: 10.1371/journal.pone.0020161.
+
+PeptideStubMover Mover's citation(s):
+*Bhardwaj G, *Mulligan VK, *Bahl G, Gilmore JM, Harvey PJ, Cheneval O, Buchko GW, Pulavarti SVSRK, Kaas Q, Eletsky A, Huang P-S, Johnsen PS, Greisen P Jr., Rocklin GJ, Song Y, Linsky TW, Watkins A, Rettie SA, Xu X, Carter LP, Bonneau R, Olson JM, Coutsias E, Correnti CE, Szyperski T, Craik DJ, and Baker D.  (2016).  Accurate de novo design of hyperstable constrained peptides.  Nature 538(7625):329-35.  doi: 10.1038/nature19791.  (*Co-primary authors.)
+
+GeneralizedKIC Mover's citation(s):
+*Bhardwaj G, *Mulligan VK, *Bahl G, Gilmore JM, Harvey PJ, Cheneval O, Buchko GW, Pulavarti SVSRK, Kaas Q, Eletsky A, Huang P-S, Johnsen PS, Greisen P Jr., Rocklin GJ, Song Y, Linsky TW, Watkins A, Rettie SA, Xu X, Carter LP, Bonneau R, Olson JM, Coutsias E, Correnti CE, Szyperski T, Craik DJ, and Baker D.  (2016).  Accurate de novo design of hyperstable constrained peptides.  Nature 538(7625):329-35.  doi: 10.1038/nature19791.  (*Co-primary authors.)
+
+FastRelax Mover's citation(s):
+*Tyka MD, *Keedy DA, André I, Dimaio F, Song Y, Richardson DC, Richardson JS, and Baker D.  (2011).  Alternate states of proteins revealed by detailed energy landscape mapping.  J Mol Biol 405(2):607-18.  doi: 10.1016/j.jmb.2010.11.008.  (*Co-primary authors.)
+
+Khatib F, Cooper S, Tyka MD, Xu K, Makedon I, Popovic Z, Baker D, and Players F.  (2011).  Algorithm discovery by protein folding game players.  Proc Natl Acad Sci USA 108(47):18949-53.  doi: 10.1073/pnas.1115898108.
+
+Maguire JB, Haddox HK, Strickland D, Halabiya SF, Coventry B, Griffin JR, Pulavarti SVSRK, Cummins M, Thieker DF, Klavins E, Szyperski T, DiMaio F, Baker D, and Kuhlman B.  (2021).  Perturbing the energy landscape for improved packing during computational protein design.  Proteins 89(4):436-449.  doi: 10.1002/prot.26030.
+
+
+
+######## apj_short_amide ########
+exit=0
+19:core.conformation.Conformation: (0) [ WARNING ] missing heavyatom:  OXT on residue GLU:CtermProteinFull 8
+182:core.chemical.AtomICoor: (0) [ WARNING ] IcoorAtomID::atom_id(): Cannot get atom_id for POLYMER_LOWER of residue VAL 1.  Returning BOGUS ID instead.
+183:core.conformation.Residue: (0) [ WARNING ] missing an atom: 1  H   that depends on a nonexistent polymer connection! 
+184:core.conformation.Residue: (0) [ WARNING ]  --> generating it using idealized coordinates.
+---- tail ----
+core.pack.pack_rotamers: (0) built 38 rotamers at 10 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  244.825  1.06512  1.06512  0.30745
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  250.898  1.06512  1.06512  0.31955
+protocols.relax.FastRelax: (0) CMD: min  235.565  1.11365  1.11365  0.31955
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  235.565  1.11365  1.11365  0.31955
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  323.849  1.11365  1.11365  0.55
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 36 rotamers at 10 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  323.181  1.11365  1.11365  0.55
+protocols.relax.FastRelax: (0) CMD: min  318.588  1.12995  1.12995  0.55
+protocols.relax.FastRelax: (0) MRP: 0  318.588  318.588  1.12995  1.12995  
+protocols.relax.FastRelax: (0) CMD: accept_to_best  318.588  1.12995  1.12995  0.55
+protocols.relax.FastRelax: (0) CMD: endrepeat  318.588  1.12995  1.12995  0.55
+protocols::checkpoint: (0) Deleting checkpoints of FastRelax
+protocols.rosetta_scripts.ParsedProtocol: (0) setting status to success
+protocols.jd2.JobDistributor: (0) short_0001 reported success in 9 seconds
+protocols.jd2.JobDistributor: (0) no more batches to process... 
+protocols.jd2.JobDistributor: (0) 1 jobs considered, 1 jobs attempted in 9 seconds
+basic.citation_manager.CitationManager: (0) 
+The following Rosetta modules were used during this run of Rosetta, and should be cited:
+
+rosetta_scripts Application's citation(s):
+Fleishman SJ, Leaver-Fay A, Corn JE, Strauch E-M, Khare SD, Koga N, Ashworth J, Murphy P, Richter F, Lemmon G, Meiler J, and Baker D.  (2011).  RosettaScripts: A Scripting Language Interface to the Rosetta Macromolecular Modeling Suite.  PLoS ONE 6(6):e20161.  doi: 10.1371/journal.pone.0020161.
+
+PeptideStubMover Mover's citation(s):
+*Bhardwaj G, *Mulligan VK, *Bahl G, Gilmore JM, Harvey PJ, Cheneval O, Buchko GW, Pulavarti SVSRK, Kaas Q, Eletsky A, Huang P-S, Johnsen PS, Greisen P Jr., Rocklin GJ, Song Y, Linsky TW, Watkins A, Rettie SA, Xu X, Carter LP, Bonneau R, Olson JM, Coutsias E, Correnti CE, Szyperski T, Craik DJ, and Baker D.  (2016).  Accurate de novo design of hyperstable constrained peptides.  Nature 538(7625):329-35.  doi: 10.1038/nature19791.  (*Co-primary authors.)
+
+GeneralizedKIC Mover's citation(s):
+*Bhardwaj G, *Mulligan VK, *Bahl G, Gilmore JM, Harvey PJ, Cheneval O, Buchko GW, Pulavarti SVSRK, Kaas Q, Eletsky A, Huang P-S, Johnsen PS, Greisen P Jr., Rocklin GJ, Song Y, Linsky TW, Watkins A, Rettie SA, Xu X, Carter LP, Bonneau R, Olson JM, Coutsias E, Correnti CE, Szyperski T, Craik DJ, and Baker D.  (2016).  Accurate de novo design of hyperstable constrained peptides.  Nature 538(7625):329-35.  doi: 10.1038/nature19791.  (*Co-primary authors.)
+
+FastRelax Mover's citation(s):
+*Tyka MD, *Keedy DA, André I, Dimaio F, Song Y, Richardson DC, Richardson JS, and Baker D.  (2011).  Alternate states of proteins revealed by detailed energy landscape mapping.  J Mol Biol 405(2):607-18.  doi: 10.1016/j.jmb.2010.11.008.  (*Co-primary authors.)
+
+Khatib F, Cooper S, Tyka MD, Xu K, Makedon I, Popovic Z, Baker D, and Players F.  (2011).  Algorithm discovery by protein folding game players.  Proc Natl Acad Sci USA 108(47):18949-53.  doi: 10.1073/pnas.1115898108.
+
+Maguire JB, Haddox HK, Strickland D, Halabiya SF, Coventry B, Griffin JR, Pulavarti SVSRK, Cummins M, Thieker DF, Klavins E, Szyperski T, DiMaio F, Baker D, and Kuhlman B.  (2021).  Perturbing the energy landscape for improved packing during computational protein design.  Proteins 89(4):436-449.  doi: 10.1002/prot.26030.
+
+
+
+######## apj_medium_ssapp ########
+exit=1
+19:core.conformation.Conformation: (0) [ WARNING ] missing heavyatom:  OXT on residue LEU:CtermProteinFull 10
+184:core.chemical.AtomICoor: (0) [ WARNING ] IcoorAtomID::atom_id(): Cannot get atom_id for POLYMER_LOWER of residue LYS 1.  Returning BOGUS ID instead.
+185:core.conformation.Residue: (0) [ WARNING ] missing an atom: 1  H   that depends on a nonexistent polymer connection! 
+186:core.conformation.Residue: (0) [ WARNING ]  --> generating it using idealized coordinates.
+193:protocols.jd2.JobDistributor: (0) [ WARNING ] medium_0001 reported failure 1 times and will no longer retry (permanent failure)
+198:[ ERROR ]: Error(s) were encountered when running jobs.
+200:Check the output further up for additional error messages.
+---- tail ----
+protocols.relax.RelaxScriptManager: (0) scale:fa_rep 0.559
+protocols.relax.RelaxScriptManager: (0) repack
+protocols.relax.RelaxScriptManager: (0) scale:fa_rep 0.581
+protocols.relax.RelaxScriptManager: (0) min 0.01
+protocols.relax.RelaxScriptManager: (0) coord_cst_weight 0.0
+protocols.relax.RelaxScriptManager: (0) scale:fa_rep 1
+protocols.relax.RelaxScriptManager: (0) repack
+protocols.relax.RelaxScriptManager: (0) min 0.00001
+protocols.relax.RelaxScriptManager: (0) accept_to_best
+protocols.relax.RelaxScriptManager: (0) endrepeat
+protocols.rosetta_scripts.RosettaScriptsParser: (0) Defined mover named "relax" of type FastRelax
+protocols.rosetta_scripts.ParsedProtocol: (0) ParsedProtocol mover with the following settings
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "build"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "declare"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "genkic"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "pin"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "cyclize"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "relax"
+protocols.jd2.PDBJobInputter: (0) PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) filling pose from saved copy /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER PeptideStubMover - build=======================
+core.chemical.AtomICoor: (0) [ WARNING ] IcoorAtomID::atom_id(): Cannot get atom_id for POLYMER_LOWER of residue LYS 1.  Returning BOGUS ID instead.
+core.conformation.Residue: (0) [ WARNING ] missing an atom: 1  H   that depends on a nonexistent polymer connection! 
+core.conformation.Residue: (0) [ WARNING ]  --> generating it using idealized coordinates.
+protocols.cyclic_peptide.PeptideStubMover: (0) Temporary fold tree: FOLD_TREE  JEDGE 13 11 1 ORIG N  INTRA_RES_STUB  EDGE 11 12 -1  EDGE 11 1 -1 
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER DeclareBond - declare=======================
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER GeneralizedKIC - genkic=======================
+core.conformation.Conformation: (0) appending residue by a chemical bond in the foldtree: 3 CYS:disulfide anchor:  SG     2 root:  SG 
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Closure unsuccessful.
+protocols.rosetta_scripts.ParsedProtocol: (0) Mover GeneralizedKIC reports failure!
+protocols.jd2.JobDistributor: (0) [ WARNING ] medium_0001 reported failure 1 times and will no longer retry (permanent failure)
+protocols.jd2.JobDistributor: (0) no more batches to process... 
+protocols.jd2.JobDistributor: (0) 1 jobs considered, 1 jobs attempted in 11 seconds
+
+---------------------------------------------------------------
+[ ERROR ]: Error(s) were encountered when running jobs.
+1 jobs failed;
+Check the output further up for additional error messages.
+---------------------------------------------------------------
+
+
+=== DONE ===

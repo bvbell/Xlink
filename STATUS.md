@@ -1,13 +1,160 @@
 # Project status
 
-Last updated 2026-11-06. Hand-maintained; `cyclize status <target>` and `flexddg status <target>` are
+Last updated 2026-11-13. Hand-maintained; `cyclize status <target>` and `flexddg status <target>` are
 the live sources of truth for job state.
+
+> ### Read this first: 51808648 finished, its amide half is VOID, and the tree moved (2026-11-13)
+>
+> **Every output path in this file changed today.** Run outputs now live in `cyclize/runs/` as
+> `<YYYYMMDD>_<stage>_<jobid>[.STATUS]`, one directory per run, each with a `PROVENANCE` file;
+> `scripts/` is code only. Start at **`cyclize/runs/README.md`** — it names which directory holds
+> the final structures, which is the question this file used to answer badly. Status suffixes:
+> `.FINAL` deliverable, `.VOID` conclusions wrong, `.SUPERSEDED` correct but bettered, `.CRASHED`.
+>
+> **Array 51808648 completed 2026-11-10 18:13, 52/52, all 862 structure-scorings.** The banner
+> below describing it as RUNNING is stale. Its results split in two:
+>
+> | | where | state |
+> | --- | --- | --- |
+> | **ssapp, 630 rows** | `runs/20261110_relaxscore_ssapp_51808648.FINAL/` | **FINAL** |
+> | amide, 232 rows | `runs/20261110_relaxscore_amide_51808648.VOID/` | **VOID** |
+> | amide re-run | `runs/20261113_relaxscore_amide_rerun/` | running, job **52280090** |
+>
+> #### The amide half is void because the relax never restrained the amide ring
+>
+> `interface.xml()` built the relax scorefunction as `ref2015` with **only**
+> `coordinate_constraint` reweighted. `PeptideCyclizeMover` holds the amide closure with
+> **atom_pair, angle and dihedral** constraints, and `ref2015.wts` lists **no constraint scoretype
+> at all** (checked in the 3.14 database), so all three sat at weight **0**. FastRelax ignored every
+> constraint the cyclize mover added; the ring was held only by a CA leash, which constrains
+> neither the closure C–N distance, nor the carbonyl oxygen, nor omega.
+>
+> All 116 amide structures passed the 2.05–2.45 Å closure gate *before* the relax. After it, 27 did
+> — failing in **both** directions (44 collapsed below 2.05, 45 drifted above 2.45, worst **7.69 Å**,
+> which is an open ring, not a strained bond) with the median sitting at an ideal 2.32. That
+> two-sided scatter is an unrestrained degree of freedom, not a design defect.
+>
+> **The disulfides were untouched**, because `ForceDisulfides` declares real CYD connectivity and
+> **`dslf_fa13` already carries weight 1.25 in ref2015** — an active scored term. Post-relax S-S
+> median **2.04 Å** against an ideal 2.05, 287/315 in gate.
+>
+> **So every amide-vs-ssapp route comparison from this array is confounded**: ssapp's ring was
+> restrained and amide's was not. "ssapp is the better route" is NOT established. Fixed in
+> `interface.xml()` (all three terms at 1.0; `InterfaceAnalyzer` and `Ddg` still use plain
+> `ref2015`), pinned by `test_interface_declares_the_ring`.
+>
+> **Paired smoke, chunk 10, same 4 structures, same arm, only the weights changed:**
+> closure 2.179/2.883/2.908/2.005 → **2.243/2.250/2.213/2.247** (ideal 2.25), omega
+> 54.8/27.7/23.7/38.7 → **17.5/11.1/21.6/12.2**, and dG moves only ±3 REU with no consistent
+> direction. The fix repairs the chemistry without inflating the score.
+>
+> #### Corrected gate counts — four post_* columns were missing and are now backfilled
+>
+> `--collect` writes the current `FIELDS` list with `r.get(k, '')`, so columns added after a run
+> appear **as headers that are empty in every row**. `post_min_motif_receptor_dist`,
+> `post_min_added_receptor_dist`, `post_ss_chi3` and `post_n_bad_chirality` were in that state for
+> all 630 ssapp rows. Without the first two the production receptor gate cannot be applied at all —
+> `post_min_receptor_dist` is a single all-atom minimum, while production uses **2.2 Å for motif
+> residues and 3.0 Å for added residues**. Backfilled from the relaxed PDBs on disk
+> (`scripts/backfill_post_columns.py`, no Rosetta re-run, same `validate` functions).
+>
+> **Full production gate on the 630 ssapp rows, passing in BOTH restraint arms: 51** (apj 46,
+> uOR 5). Per gate, out of 315 per arm:
+>
+> | gate | loose | tight |
+> | --- | --- | --- |
+> | cis == 0 | 315 | 315 |
+> | omega ≤ 30° | 300 | 294 |
+> | S-S 1.90–2.20 Å | 287 | 287 |
+> | **S-S chi3 60–120°** | **257** | **270** |
+> | chirality clean | 315 | 315 |
+> | self-contact | 220 | 222 |
+> | motif–receptor ≥ 2.2 Å | 315 | 312 |
+> | **added–receptor ≥ 3.0 Å** | **114** | **109** |
+>
+> **The added-residue clash gate is now the binding constraint**, and the chi3 gauche window
+> rejects 15–18% — neither was being checked post-relax before today. Any earlier count that used a
+> single 2.2 Å all-atom threshold and no chi3 is too generous.
+>
+> **What still stands from the 11-10 run:** the receptor clash IS largely a rigid-placement
+> artifact. Motif–receptor clearance reaches 2.2 Å in 315/315 and 312/315 — including in the
+> `tight` arm, where the motif is pinned at 0.1 Å and moves a median 0.03 Å. The clash clears
+> without abandoning the pharmacophore, which is the question the whole run existed to answer.
+>
+> #### Also today
+>
+> * **The i+1 sweep will be rebuilt** (user decision, 2026-11-13, both `apj_i1` and `uor_i1`).
+>   `apj_i1/cyclize.json` is byte-identical to `apj`'s apart from `routes`, `redesign_i1` and the
+>   title — same complex, same scaffolds — so it needs **no input relax and no motif re-excision**,
+>   only the `sweep_seeds()` enumeration. Both are now targets in `run_geometry_test.RELAXED`, with
+>   `sweep_seeds()` threaded through the build *and* `relax_rescore.context()`. The sbatch is not
+>   written yet. The archived i1 designs cannot be rescored into validity — **rebuild, not rescore**.
+> * `--seeds` is now **required** for an i1 target: the old default shares `ASN-GLY` with the sweep,
+>   so forgetting it would have built 1 variant of 21 and exited 0.
+> * `relax_rescore.py` gained `--geom-test`; that input path was hardcoded with no override.
+> * `inspect_set.py --out` is now required — the old default was reused across runs and the script
+>   copies in without pruning, which is why `runs/20261030_inspect.VOID/` has a 24-row manifest
+>   describing 76 PDBs.
+> * **`structure` is not a primary key** in `relaxed.csv`: 630 rows hold 215 distinct values,
+>   because the variant id carries scaffold and route but not target or build_arm. Join on
+>   `(relax_arm, target, scaffold, route, build_arm, structure)`.
+>
+> ### Superseded 2026-11-13 — kept for the reasoning trail
+>
+> ### Read this first: the relax run is finally submitted (2026-11-10, array 51808648)
+>
+> **`relax_rescore` array 51808648, tasks 0-51, submitted 2026-11-10, RUNNING since 12:23.** 431
+> placement-independent passers x 2 restraint arms = 862 structure-scorings. This is the run every
+> "the relax has never run" note below was waiting for, and it is the **baseline**, not a comparison
+> against one: every interface number elsewhere in this file is an as-is, no-relax number on archived
+> structures. Collect with `python3 cyclize/runs/20261110_relaxscore_ssapp_51808648.FINAL.py --collect`. Full description in
+> `cyclize/README.md`, "The relax run".
+>
+> **Live state, 2026-11-10 ~12:50:** tasks 0 and 1 running (27 min in, both on `sh03-01n08`), 2-51
+> pending on queue depth alone, 0 of 52 chunk CSVs written -- each chunk writes its CSV only at the
+> end, so progress is read from `relax_rescore/*/relaxed/*.pdb`, not from the CSV count. **Cost,
+> measured rather than estimated:** `amide` ~2.4 min/structure, `ssapp` ~4.4, and since `ssapp` is
+> **315 of the 431** it governs the wall clock -- ~55 CPU-hours total, longest chunk ~1.5 h against
+> the 4 h limit. At 2 concurrent tasks that is a long tail; Slurm will widen as cores free.
+> Task 1 is one of the four chunks sharing the label `loose__apj__medium__ssapp__loop7`, so the
+> chunk-index fix below is confirmed under real concurrency and not just in the validation run.
+>
+> **Three bugs were fixed to get there, and two of them retract things I reported earlier the same
+> day.** Both were caught by the user looking at the structures instead of the numbers, after I
+> reported that the relax had walked the motif 5-7 A and failed to clear the clash:
+>
+> 1. **`motif_rmsd_relaxed` was never a drift measurement.** The CSV paired a pinned-only, re-fitted
+>    `motif_rmsd` against a whole-motif, in-place `motif_rmsd_relaxed` and invited exactly one false
+>    reading. Running the same function on the **as-is** complex -- nothing moved at all -- returns
+>    **6.313**, against the 5.524 I called drift. Over the pinned residues the pair is
+>    **0.004 -> 0.511**, i.e. the 0.5 A CA restraint doing what it says. This is `4904e47`'s mistake
+>    one layer down, and **production `interface.py` had it one line up too** (`build_complex` called
+>    with no `fit=`). Both fixed; whole-motif value kept as `motif_rmsd_relaxed_all`, not gated on.
+> 2. **The clash finding was backwards.** With the as-is control: **0.36 -> 2.54 A** and
+>    **0.46 -> 2.45 A**. The relax cleared it, reproducing 50216944's 0.77 -> 2.88.
+> 3. **52 chunks share only 20 labels**, so up to 4 concurrent array tasks would have shared one work
+>    dir and dropped each other's score rows. The work dir now carries the chunk index.
+>
+> **What survives, and what to expect.** The ring damage is real: on the amide/`loop7` smoke pair the
+> relax drove `omega_max_dev` 15.03 -> 38.43 and 77.43 and pulled a closure carbonyl from 2.240 to
+> 1.593, *introducing* the 2026-10-30 misplaced-O defect, because the restraint is on CA only. But it
+> is **not universal** -- the pre-submit validation chunk (ssapp/`omega`) came back at 16.48 and 19.72
+> with S-S 2.034/2.21, essentially undamaged. Route- and arm-dependent, which is what 862 structures
+> are for. **Read the `post_*` columns before any dG.**
+>
+> That validation chunk also produced `dG_separated` **-43.5 and -42.8** over ~2030 A^2 against the
+> as-is best of -25.2. Two structures, unconfirmed, **not a result** -- but the first numbers here
+> from a relaxed, chemically-gated, pinned-fit pose.
+>
+> Still not done: **restraining omega/closure through the relax.** The fix is a restraint, not a
+> filter, and it should be chosen from this run's 862 structures rather than from 2.
 
 > ### Read this first: the gate was wrong, and the corrected answer is 1 of 3750 (2026-11-06)
 >
-> **Nothing has run since 2026-10-30.** No compute was used for any number below — array 50395153's
+> **Nothing had run since 2026-10-30** (true as of 2026-11-06; superseded by array 51808648 above).
+> No compute was used for any number below — array 50395153's
 > structures were already built with `omega_trans`, so re-scoring them is a valid measurement of the
-> current protocol. `scripts/rescore_geom_test.py` wrote `scripts/rescore_20261106/rescore.csv`
+> current protocol. `scripts/rescore_geom_test.py` wrote `runs/20261106_rescore_wholemotif.VOID/rescore.csv`
 > (3750 rows).
 >
 > **Beware `cyclize status apj` / `status uor`.** Both still report every variant `done`, 50/50
@@ -215,7 +362,7 @@ run since 2026-10-30 18:23.) The geometry test re-run, array **50395153**, finis
 2026-10-30 18:23 — 24/24 COMPLETED, 3750 structures, and every task produced its full 150 (or 200),
 including the six apj/medium tasks that built nothing last time. Its readout is the banner
 immediately below. The pre-fix baseline is preserved at
-`cyclize/scripts/geom_test_50344068_prefix/`; this run wrote to `scripts/geom_test/`.
+`cyclize/runs/20261030_geomtest_50344068_prefix/`; this run wrote to `runs/20261030_geomtest_50395153/`.
 
 The rest of the rebuild chain has run: relax inputs (array
 **50326999**, 20/20 COMPLETED), re-excise motifs (**50319161**, COMPLETED), and the geometry test
@@ -349,9 +496,9 @@ job 50216944 (uOR clash relief) and the `cldn6_9v32fab` scan (array 50209855 + a
 >
 > ### What has NOT been scored
 >
-> **ddG has not been run on anything from 50395153.** ~~`cyclize/apj/interface/interface.csv` is 52
+> **ddG has not been run on anything from 50395153.** ~~`cyclize/runs/20261029_designs_apj.VOID/interface/interface.csv` is 52
 > rows dated 10-30 11:43 — the archived design plus three natives from the `interface.py`
-> verification run. `cyclize/uor/interface/` has no `interface.csv` at all.~~ **Both halves of that
+> verification run. `cyclize/runs/20261029_designs_uor.VOID/interface/` has no `interface.csv` at all.~~ **Both halves of that
 > are wrong — corrected 2026-11-06, see the banner at the top.** The 52 rows are as-is, no-relax
 > output on archived structures, with **no native rows** and none of the rewrite's columns; the
 > emitted XML contains zero relax movers. And `uor/interface/interface.csv` **does** exist. The
@@ -360,7 +507,7 @@ job 50216944 (uOR clash relief) and the `cldn6_9v32fab` scan (array 50209855 + a
 >
 > ### Inspection set
 >
-> `cyclize/scripts/inspect_20261101/` — the 4 full passers and 16 that fail only the suspect
+> `cyclize/runs/20261101_inspect.SUPERSEDED/` — the 4 full passers and 16 that fail only the suspect
 > motif-receptor gate, each as a peptide PDB and as a two-chain complex (peptide chain P, receptor
 > chain B). apj only; uOR excluded for defect B. `NOTES.md` there records two things to be
 > suspicious of: two of the four passers clear the closure only on `validate`'s slacker 2.05-2.45 A
@@ -441,7 +588,7 @@ job 50216944 (uOR clash relief) and the `cldn6_9v32fab` scan (array 50209855 + a
 > both the production runner and the geometry test use it, so a test can no longer build a
 > different pose from the thing it is testing. Regression test `test_geometry_test_input` pins
 > `-s` to the scaffold and the flag list to production's. The crashed output tree is kept at
-> `cyclize/scripts/geom_test_50321818_crashed/` for the crash logs.
+> `cyclize/runs/20261030_geomtest_50321818.CRASHED/` for the crash logs.
 
 > **The relax was resubmitted.** The first attempt (50318433) ran `nstruct 10` serially in two
 > tasks against a 3 h wall. Measured rate was ~18 min/decoy on uor and **~32 min on apj**, so apj
@@ -617,7 +764,7 @@ volume. The originals stay under `cyclize/<target>/` until `$SCRATCH` purges the
 
 ### The plan
 
-1. **Relax both input complexes** (`cyclize/scripts/relax_inputs.sbatch`, array **50326999**).
+1. **Relax both input complexes** (`cyclize/runs/20261030_relaxinputs_50326999.sbatch`, array **50326999**).
    CA-restrained FastRelax, sd 0.5 Å, 3 repeats, 10 decoys per target — **one decoy per array
    task**, so the step costs one decoy's wall time rather than ten. See the banner for why the
    serial first attempt (50318433) was cancelled.
@@ -886,7 +1033,7 @@ Every variant closed 50/50. **2750 structures, 1205 passed validation.** Numbers
 were rerun under the `rm_lower` fix — so the `ssapp`/`ssmut` rows differ slightly from earlier
 versions of this file (apj `ssapp` was 232, uOR `ssapp` was 197; see Open questions).
 
-A separate 126-variant i+1 sweep lives in `apj_i1/` and `uor_i1/` and is reported below.
+A separate 126-variant i+1 sweep lives in `runs/20261029_designs_apj_i1.VOID/` and `runs/20261029_designs_uor_i1.VOID/` and is reported below.
 
 | target | route   | variants | closed | passed | rate |
 | ------ | ------- | -------- | ------ | ------ | ---- |
@@ -956,7 +1103,7 @@ scaffold split" rests on 2-4 structures.
 ### What to do next
 
 1. **The i+1 turn sweep is complete** (2026-10-29; arrays 50164053 apj / 50164055 uor, in
-   `cyclize/apj_i1/` and `cyclize/uor_i1/`). Sequence was the only axis left once sampling saturated,
+   `cyclize/runs/20261029_designs_apj_i1.VOID/` and `cyclize/runs/20261029_designs_uor_i1.VOID/`). Sequence was the only axis left once sampling saturated,
    and the one position the closure chemistry frees is i+1 of the amide turn. 21 legal identities x 3
    scaffolds x 2 targets = 126 variants, all 63/63 done on both targets, **2483 passing structures**
    (apj 1403, uOR 1080). See `cyclize/README.md` for why this is enumeration rather than Rosetta
@@ -1597,12 +1744,12 @@ See the top banner before quoting any yield number from this project.
 
 ```bash
 cd /scratch/users/bvbell/xlink/cyclize
-column -s, -t scripts/geom_test/*/result.csv | less -S     # per-structure
+column -s, -t runs/20261030_geomtest_50395153/*/result.csv | less -S     # per-structure
 # or, the number that decides everything:
 python3 - <<'EOF'
 import csv, glob, collections
 c = collections.Counter()
-for f in glob.glob('scripts/geom_test/*/result.csv'):
+for f in glob.glob('runs/20261030_geomtest_50395153/*/result.csv'):
     for r in csv.DictReader(open(f)):
         c[(r['arm'], r['route'], r['valid'])] += 1
 for (arm, route, v), n in sorted(c.items()):
@@ -1625,27 +1772,27 @@ full nstruct — so `closure_attempts` does not need raising.
 **Picking up where 2026-11-01 left off**, in priority order. Nothing is running. The whole rebuild
 chain is done and read out; the geometry question is settled and the open problems moved.
 
-0. **Decide what to do about motif drift — this is now the critical path.** 68% of apj builds and
-   59% of uOR builds move the transplanted motif more than 1.0 A, which is the gate that replaced
-   geometry as the binding constraint. It is not yet diagnosed. The obvious suspects are the
-   `FastRelax` at the end of the build (its MoveMap freezes motif `bb` but not sidechains) and the
-   closure itself pulling on the motif termini. Until this is understood, a production run
-   produces mostly structures that no longer present the pharmacophore they were built for.
+0. **~~Decide what to do about motif drift.~~ CLOSED 2026-11-06 by `4904e47`: there was no drift.**
+   The 68%/59% figures were `pick_release` handing cold terminal motif residues to the GenKIC loop
+   on purpose, measured against a whole-motif fit. Over the **pinned** residues drift is RMSD 0.00,
+   max 0.00, in every target, route and arm. Nothing to diagnose; the gate was penalising the
+   protocol for working as designed. *(Re-closed 2026-11-10: the same mistake had been reintroduced
+   in `interface.in_place_motif_rmsd` and in production `build_complex`, where it made an unmoved
+   structure read 0.004 -> 6.313. Both now take the pinned subset. If a drift number ever looks
+   large again, recompute the as-is value with the same function before believing it.)*
 1. **~~Read out the geometry test.~~ DONE 2026-11-01 — see the top banner.** Array 50395153,
    24/24, 3750 structures. `base` ~0, `omega` 54-78%, `loop7` dropped. Cis bonds eliminated
    entirely; the amide closure protocol works. Two defects fell out of the readout and are **not
    fixed in code**: `run_geometry_test.py`'s `valid` column omits the documented intra-peptide
    clash gate, and `uOR_scaffolds_relaxed/*` still carry D-PHE106.
-2. **Score ddG on the structures that pass the geometry gates.** This is the gap that matters —
-   nothing from 50395153 has been through `interface.py` and `dG_vs_native` has never been
-   computed for a valid structure. Score the set that passes geometry + motif RMSD + handedness
-   and **ignore the motif-receptor clash gate**, since that is the relax-recoverable artifact from
-   50216944 and `interface.py` relaxes anyway; gating on it first leaves a sample of 4. The script is
-   done (see "The `interface.py` rewrite"); what is outstanding is running it. Two things to know
-   before you do: relaxed and as-is numbers are not comparable, so **rescore everything at once**;
-   and it is now far slower than the 3.6 s/structure it used to be — the restrained relax plus
-   `-ex1 -ex2` on a full receptor complex runs minutes per structure, so this belongs in an
-   sbatch, not an interactive session.
+2. **~~Score ddG on the structures that pass the geometry gates.~~ SUBMITTED 2026-11-10, array
+   51808648** — `cyclize/runs/20261110_relaxscore_ssapp_51808648.FINAL.py` + `relax_rescore.sbatch`, 431 structures x 2
+   restraint arms, 52 chunks. Selection is by placement-independent gates only and deliberately
+   ignores the motif-receptor clash gate, since that gate is the relax-recoverable artifact from
+   50216944 and judging it is the point of the run; gating on it first leaves a sample of 1. Two
+   things still true of the readout: relaxed and as-is numbers are not comparable, so this rescores
+   everything at once; and it runs minutes per structure, hence the array. **Outstanding: nothing
+   until it lands.** Collect with `--collect`, then read `post_*` before any dG — see the top banner.
 
    *(Two items formerly in this slot are closed. "Repair uOR 102-107 to L chirality" is superseded
    by the decision to design against the relaxed structures — the relax performs the L conversion
@@ -1677,10 +1824,18 @@ chain is done and read out; the geometry question is settled and the open proble
    measurement that was missing. Full description under "The `interface.py` rewrite"; *running*
    it is item 2, and it is pointless against bad builds, which is why it sits behind item 1.
 
-   Still outstanding from this item: **a motif-sidechain-restrained relax arm.** The relax
-   currently restrains CA only, which is what lets the peptide travel up to 1.26 Å. That is
-   visible now (`pep_shift`, `motif_rmsd_relaxed`) rather than silent, but if the rescore shows
-   designs buying their dG by walking the motif, restraining the motif sidechains is the fix.
+   ~~Still outstanding from this item: **a motif-sidechain-restrained relax arm.**~~ Partly done:
+   the `tight` arm (motif CA at 0.1 Å, everything else at `RELAX_SD`) is one of the two arms running
+   in array 51808648, which is the experiment this paragraph asked for. It restrains motif **CA**,
+   not sidechains; if the readout shows designs buying dG through sidechain motion with the backbone
+   pinned, sidechain restraints are still the next step.
+
+   **What CA-only restraints demonstrably do let through is ring damage**, which this paragraph did
+   not anticipate: omega and the closure geometry are unrestrained, and on the amide/`loop7` smoke
+   pair the relax drove `omega_max_dev` 15.03 → 38.43/77.43 and a closure carbonyl 2.240 → 1.593.
+   The `post_*` columns now report it. Restraining omega through the relax is the open fix, and the
+   choice of how should come from 51808648's 862 structures rather than from 2 — the ssapp/`omega`
+   validation chunk was essentially undamaged (16.48/19.72), so this is not uniform.
 6. **`cldn6_9v32fab` needs a go/no-go decision, and the evidence now points at no-go.** Resolved
    2026-10-30: the interface is a one-residue pharmacophore because the epitope is only 11% conserved
    (see the scan section above), and the dead heavy chain is an artifact of the chimera holding the
@@ -1712,12 +1867,17 @@ chain is done and read out; the geometry question is settled and the open proble
     `uor_complex_relaxed.pdb`, and it reaches 98% of uOR designs. uOR is parked behind apj anyway
     (standing decision), so this is not urgent — but it must be done before, not after, and
     "we relaxed it" does not count as having done it.
-12. **Diagnose or drop the disulfide routes.** `ssapp` is at 5% and `ssmut` at 0% in every arm,
-    and the failure is cis/non-planarity — exactly what `omega_trans` fixed for amide and did not
-    fix here. Also worth knowing: `ssmut` appends nothing, so its three arms are the same run
-    three times and 100 of its 150 structures are wasted compute. Either work out why
-    `omega_trans` does not reach these bonds, or make amide the sole route and stop paying for
-    13 of 24 geometry-test tasks.
+12. **~~Diagnose or drop the disulfide routes.~~ Mostly closed 2026-11-06 (`520dbef`): `ssapp` is
+    not broken, the gate was.** The 5% figure came from walking a last-to-first peptide bond that a
+    disulfide-closed ring does not have. Scored as disulfides, S-S median is 2.05-2.06 Å, and
+    **`ssapp` is now the largest contributor to the relax run — 315 of the 431 selected structures.**
+    The pre-submit validation chunk (apj/medium/ssapp/`omega`) relaxed to S-S 2.034/2.21 Å with
+    `dG_separated` −43.5/−42.8, the best numbers this project has produced. Do not drop this route.
+
+    **`ssmut` is still 0 and is the one real casualty**, blocked by `ForceDisulfides` compressing
+    S-S to 1.56 Å; it contributes nothing to 51808648. Swapping in `Disulfidize` is the recommended
+    next change and is **not done**. Still true and still worth fixing: `ssmut` appends nothing, so
+    its three geometry-test arms are the same run three times, wasting 100 of its 150 structures.
 
 Do **not** re-run the i+1 sweep or add nstruct to it: item 1 under "What to do next" shows the
 sampling is saturated and i+1 is conformationally inert, so more of either buys nothing.
@@ -1743,12 +1903,27 @@ provenance for `uor_complex.pdb` and `apj_complex.pdb`. The 17 MB of relax decoy
 `analysis_output/` + `plots/`, and the raw Coot / AF3 input models. The earlier note here — "22
 uncommitted paths, committing today's work is the outstanding housekeeping step" — is done.
 
-**Committed through `3824ba1`, NOT yet pushed, and the working tree is no longer clean**
-(updated 2026-11-01). Four commits sit ahead of `origin/main`: `2e198e0` (relax fan-out +
-reexcise scorefile merge), `8fabada` (the `interface.py` rewrite), `d2ab2eb` (the `uor_nb`
-decision and the docs audit), `3824ba1` (hygiene note correction). **Push them** — `$SCRATCH`
-purges at 90 days and the remote is the only durable copy, so until `git push` runs this work
-exists in exactly one place.
+**Branch `fix/gate-parity` is 8 commits ahead of `origin/main` and NOTHING is pushed**
+(updated 2026-11-10). Four from 2026-10-30/11-01 (`2e198e0` relax fan-out, `8fabada` the
+`interface.py` rewrite, `d2ab2eb` the `uor_nb` decision + docs audit, `3824ba1` hygiene note) and
+four from 2026-11-06 (`520dbef` gate parity + disulfides scored as disulfides, `b1392d5` ring
+declared before the scoring relax, `d1aeaa4` and `4904e47` the released-residue fit). **Push them** —
+`$SCRATCH` purges at 90 days and the remote is the only durable copy, so until `git push` runs, the
+work that retracted four wrong conclusions exists in exactly one place.
+
+**Uncommitted on top of that, as of 2026-11-10** — this is the relax run and its fixes, and array
+51808648 is running against it:
+- Modified: `cyclize/scripts/interface.py` (the pinned subset in `in_place_motif_rmsd` *and* in
+  production `build_complex`, plus `released_of` and the `motif_rmsd_relaxed_all` column),
+  `cyclize/tests/test_cyclize.py` (`test_in_place_motif_rmsd_excludes_released`),
+  `cyclize/README.md`, this file.
+- Untracked and worth tracking: `cyclize/runs/20261110_relaxscore_ssapp_51808648.FINAL.py`,
+  `cyclize/runs/20261110_relaxscore_ssapp_51808648.FINAL.sbatch`, `cyclize/runs/20261110_inspect_relax.VOID/` (the
+  before/after pair whose NOTES.md carries the corrected measurements).
+- Untracked outputs, regenerable, do not track: `relax_rescore/` (the array's output, 52 chunk CSVs
+  when it lands), `relax_rescore_pre/` (the single-chunk pre-submit validation), `relax_smoke/` and
+  `relax_smoke2/` (the 2026-11-06 smoke test; `relax_smoke2/chunk_0000.csv` is the record of the
+  pre-fix `motif_rmsd_relaxed` column and is **not** a current measurement).
 
 **Uncommitted on top of that, and this is the part that matters: the anchor-junction fix itself
 has never been committed.** Modified: `cyclize/cyclize/build.py` (the `SetTorsion`),
@@ -1759,10 +1934,10 @@ only in one working tree on `$SCRATCH`.
 
 Untracked and worth a decision: `{apj,uor}_complex_relaxed.pdb` and
 `{apj_scaffolds,uOR_scaffolds}_relaxed/` (the rebuild inputs — small, should be tracked, though
-note uOR's carry D-PHE106), `cyclize/scripts/inspect_20261101/` (the manual inspection set),
+note uOR's carry D-PHE106), `cyclize/runs/20261101_inspect.SUPERSEDED/` (the manual inspection set),
 `cyclize/scripts/repro_apjmed/` (the apj/medium diagnosis), and the two preserved geometry-test
 trees `geom_test_50321818_crashed/` and `geom_test_50344068_prefix/`.
-`cyclize/scripts/geom_test/` — the 3750 structures from 50395153 — is gitignored
+`cyclize/runs/20261030_geomtest_50395153/` — the 3750 structures from 50395153 — is gitignored
 (`.gitignore:53`) and regenerable, but its 75 `result.csv` and `score.sc` files are the only
 record of the readout and are not.
 

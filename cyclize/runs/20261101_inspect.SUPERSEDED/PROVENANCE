@@ -1,0 +1,6 @@
+stage:  manual inspection set, 2026-11-01 -- 4 full passers + 16 near-misses
+in:     20261030_geomtest_50395153, omega arm, amide route, apj only
+status: SUPERSEDED -- the STRUCTURES are valid post-fix builds, but the SELECTION used the gate as
+        it stood on 11-01, before the five gate-parity divergences and the pinned fit were fixed
+        on 11-06. So this is the wrong 20 structures, not 20 wrong structures. Its NOTES.md counts
+        ('4 full passers') no longer hold.

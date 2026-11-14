@@ -1,0 +1,4 @@
+stage: CA-restrained FastRelax of both input complexes
+job:    array 50326999 (20/20 COMPLETED). One decoy per array task.
+out:    feeds reexcise_motifs.py -> {apj,uor}_complex_relaxed.pdb and *_scaffolds_relaxed/
+status: LIVE -- the whole chain's inputs derive from this

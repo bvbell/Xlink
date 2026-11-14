@@ -39,13 +39,14 @@ def retag(line, chain, xyz):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--geom-test', default=os.path.join(HERE, 'geom_test'))
+    ap.add_argument('--geom-test',
+                    default=os.path.join(CYC, 'runs', '20261030_geomtest_50395153'))
     ap.add_argument('--target', default='apj')
     ap.add_argument('--arm', default='omega')
     ap.add_argument('--scaffold', default='short')
     ap.add_argument('--pick', action='append', required=True,
                     help='"<variant>/<structure.pdb>", repeatable')
-    ap.add_argument('--out', default=os.path.join(HERE, 'inspect_20261106'))
+    ap.add_argument('--out', default=os.path.join(CYC, 'runs', '20261106_inspect'))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 

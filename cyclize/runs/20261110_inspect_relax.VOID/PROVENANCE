@@ -1,0 +1,3 @@
+stage: before/after inspection pair, apj/medium/amide/loop7
+status: VOID -- amide, relaxed before the constraint-weight fix, so the 'relax damages the ring'
+        finding recorded in its NOTES.md is a protocol artifact. The as-is halves are still valid.

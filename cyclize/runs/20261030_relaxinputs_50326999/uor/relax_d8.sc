@@ -1,0 +1,3 @@
+SEQUENCE: 
+SCORE: total_score VirtualRootMover_root dslf_fa13    fa_atr    fa_dun   fa_elec fa_intra_rep fa_intra_sol_xover4              fa_rep              fa_sol hbond_bb_sc hbond_lr_bb    hbond_sc hbond_sr_bb lk_ball_wtd       omega     p_aa_pp pro_close rama_prepro         ref yhh_planarity description 
+SCORE:   -1106.267               410.000    -1.019 -2477.880   410.468  -736.227        5.219              60.969             289.912            1436.936     -40.656     -78.120     -45.705    -219.859     -66.269      36.017     -64.805     1.443      49.481     333.557         0.270 uor_complex_d8_0001

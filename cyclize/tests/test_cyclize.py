@@ -418,6 +418,55 @@ def test_sampled_residues_are_not_drift():
           pinned(8, []), [1, 2, 3, 4, 5, 6, 7, 8])
 
 
+def test_in_place_motif_rmsd_excludes_released():
+    '''The post-relax column must exclude released residues too, or it is not a drift measurement.
+
+    `4904e47` fixed this for the re-fitted gate and left `interface.in_place_motif_rmsd` covering the
+    whole motif, so a CSV row paired a pinned-only `motif_rmsd` against a whole-motif
+    `motif_rmsd_relaxed`. On the 2026-11-06 smoke pair that read 0.004 -> 5.524 and was reported as
+    the relax walking the motif 5-7 A. It had not moved: the AS-IS complex scored 6.313 on the same
+    metric, and over pinned residues the pair is 0.004 -> 0.511. Caught by the user looking at the
+    two PDBs and saying they did not look 5 A apart.
+    '''
+    print('in-place motif RMSD excludes released residues')
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        'iface2', os.path.join(ROOT, 'scripts', 'interface.py'))
+    iface = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(iface)
+
+    check('released_of converts PDB numbering to motif-relative',
+          iface.released_of({'motif_first_pdb': 99, 'release_n': [99, 100, 101], 'release_c': []}),
+          [1, 2, 3])
+    check('released_of is empty when the manifest predates release tracking',
+          iface.released_of({'release_n': [99]}), [])
+
+    # A native scored against itself is 0 whatever the subset -- what must differ is WHICH residues
+    # are paired, so displace the released ones and check only the whole-motif figure notices.
+    path = os.path.join(REPO, 'apj_scaffolds_relaxed', 'short.pdb')
+    native = motif('apj_scaffolds_relaxed/short.pdb')
+    moved = os.path.join(HERE, '_tmp_released_shift.pdb')
+    first = native[0].num
+    with open(moved, 'w') as fh:
+        for l in open(path):
+            if l.startswith(('ATOM', 'HETATM')) and l[21] == 'A':
+                # Chain P is what in_place_motif_rmsd reads; shift residues 1-3 by 10 A in x.
+                rel = int(l[22:26]) - first + 1
+                x = float(l[30:38]) + (10.0 if rel in (1, 2, 3) else 0.0)
+                l = l[:21] + 'P' + l[22:30] + '%8.3f' % x + l[38:]
+            fh.write(l)
+    try:
+        pin, allm = iface.in_place_motif_rmsd(moved, native, 0, released=[1, 2, 3])
+        approx('pinned residues are untouched, so pinned RMSD is 0', pin, 0.0, tol=1e-6)
+        check('the whole-motif figure does see the 10 A displacement', allm > 5.0, True)
+        same, _ = iface.in_place_motif_rmsd(moved, native, 0)
+        approx('without released=, the pinned column inherits the whole-motif value', same, allm,
+               tol=1e-6)
+    finally:
+        os.remove(moved)
+
+
 def test_interface_declares_the_ring():
     '''The scoring relax must know the peptide is a ring, by whichever chemistry closes it.
 
@@ -464,6 +513,23 @@ def test_interface_declares_the_ring():
     check('ssapp motif range is offset by the prepended Cys',
           '<Index name="motif" resnums="2-9"/>' in ssm, True)
 
+    # Declaring the ring is useless if the relax scorefunction does not score the declaration.
+    # PeptideCyclizeMover holds the amide closure with atom_pair/angle/dihedral constraints, and
+    # ref2015.wts lists no constraint scoretype, so all three default to 0. sfxn_cst reweighted
+    # only coordinate_constraint until 2026-11-13, which let FastRelax pull 89 of 116 amide
+    # closures out of the 2.05-2.45 A window they all passed before the relax (worst 7.69 A, an
+    # open ring). The disulfides were untouched because dslf_fa13 is 1.25 in ref2015 already.
+    for term in ('atom_pair_constraint', 'angle_constraint', 'dihedral_constraint',
+                 'coordinate_constraint'):
+        check('relax scorefunction scores %s' % term,
+              '<Reweight scoretype="%s" weight="1.0"/>' % term in loose, True)
+    # The reported energies must stay plain ref2015: only the relax uses the constrained one.
+    head = loose[:loose.index('</SCOREFXNS>')]
+    check('plain sfxn carries no reweights', '<ScoreFunction name="sfxn" weights="ref2015"/>' in head, True)
+    check('FastRelax uses the constrained scorefunction',
+          '<FastRelax name="relax" scorefxn="sfxn_cst"' in loose, True)
+    check('InterfaceAnalyzer uses the plain one', 'InterfaceAnalyzerMover name="ia" scorefxn="sfxn"' in loose, True)
+
 
 def test_analysis_passes_route():
     '''Production analysis must tell `check` which chemistry it is looking at.
@@ -499,6 +565,7 @@ if __name__ == '__main__':
                test_motif_identified_by_position, test_geometry_test_input,
                test_geometry_test_gate_parity, test_analysis_passes_route,
                test_interface_declares_the_ring, test_sampled_residues_are_not_drift,
+               test_in_place_motif_rmsd_excludes_released,
                test_cys_names, test_runs_helper]:
         fn()
     print('\n%d failure(s)' % len(FAILS))

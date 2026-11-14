@@ -1,0 +1,8 @@
+stage:  manual inspection set (inspect_set.py --n 6), built 2026-10-30
+in:     the 2026-10-29 production design sets (runs/20261029_designs_*.VOID/)
+status: VOID -- drawn from the archived set, 0 of 311 chemically valid. Additionally
+        self-inconsistent: manifest.csv has 24 rows against 76 PDBs on disk, because
+        inspect_set.py copies in without pruning. See its README.md.
+keep:   the headline measurement STANDS -- apj/good/apj__medium__amide__DPRO-GLY__c00.pdb has
+        closure O...N 0.38 A against an ideal 2.25, with C-N normal at 1.33. That structure is the
+        evidence for 'the amide closure itself is wrong' and is why this directory is kept.

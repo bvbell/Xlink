@@ -1,0 +1,9 @@
+stage:  rescore of 20261030_geomtest_50395153 with a WHOLE-MOTIF Kabsch fit
+status: VOID -- reclassified from .SUPERSEDED on 2026-11-13. Not merely an older method: it
+        applied the motif-drift gate over the whole motif, including the residues pick_release
+        hands to GenKIC on purpose. The user's standing decision (2026-11-06) is that a residue
+        GenKIC sampled must not be penalised as drift, and switching to the pinned fit CHANGED
+        WHICH STRUCTURE PASSES. So its pass/reasons verdicts are wrong, not just superseded.
+keep:   the placement-independent geometry columns (omega, cis, closure, S-S, intra) are
+        unaffected by the fit and remain correct here.
+super:  ../20261106_rescore_pinned/

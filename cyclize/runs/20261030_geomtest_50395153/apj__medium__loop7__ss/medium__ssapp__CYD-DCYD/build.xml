@@ -1,0 +1,96 @@
+<ROSETTASCRIPTS>
+  <SCOREFXNS>
+    <ScoreFunction name="sfxn" weights="ref2015"/>
+    <ScoreFunction name="sfxn_cst" weights="ref2015">
+      <Reweight scoretype="atom_pair_constraint" weight="1.0"/>
+      <Reweight scoretype="angle_constraint" weight="1.0"/>
+      <Reweight scoretype="dihedral_constraint" weight="1.0"/>
+    </ScoreFunction>
+  </SCOREFXNS>
+  <RESIDUE_SELECTORS>
+    <Index name="first" resnums="1"/>
+    <Index name="last" resnums="12"/>
+    <Index name="motif" resnums="2-11"/>
+  </RESIDUE_SELECTORS>
+  <MOVERS>
+    <PeptideStubMover name="build">
+      <Prepend resname="DCYS:disulfide" anchor_rsd="1"/>
+      <Append resname="CYD" anchor_rsd="11"/>
+    </PeptideStubMover>
+    <SetTorsion name="trans_junction">
+      <Torsion residue="11" torsion_name="omega" angle="180"/>
+    </SetTorsion>
+    <DeclareBond name="declare" res1="12" atom1="SG" res2="1" atom2="SG" add_termini="0"/>
+    <GeneralizedKIC name="genkic" closure_attempts="2000" stop_when_n_solutions_found="1"
+                    selector="lowest_energy_selector" selector_scorefunction="sfxn">
+      <AddResidue res_index="12"/>
+      <AddResidue res_index="1"/>
+      <AddResidue res_index="2"/>
+      <AddResidue res_index="3"/>
+      <AddResidue res_index="4"/>
+      <AddResidue res_index="5"/>
+      <AddResidue res_index="6"/>
+      <SetPivots res1="12" atom1="CA" res2="3" atom2="CA" res3="6" atom3="CA"/>
+      <CloseBond prioratom_res="12" prioratom="CB" res1="12" atom1="SG" res2="1" atom2="SG" followingatom_res="1" followingatom="CB" bondlength="2.05" angle1="103.0" angle2="103.0" randomize_flanking_torsions="true"/>
+      <AddPerturber effect="randomize_backbone_by_rama_prepro">
+        <AddResidue index="2"/>
+        <AddResidue index="3"/>
+        <AddResidue index="4"/>
+        <AddResidue index="5"/>
+        <AddResidue index="6"/>
+      </AddPerturber>
+      <AddPerturber effect="randomize_dihedral">
+        <AddAtoms res1="12" atom1="SG" res2="1" atom2="SG"/>
+      </AddPerturber>
+      <AddPerturber effect="randomize_dihedral">
+        <AddAtoms res1="12" atom1="CB" res2="12" atom2="SG"/>
+        <AddAtoms res1="12" atom1="CA" res2="12" atom2="CB"/>
+        <AddAtoms res1="1" atom1="CB" res2="1" atom2="SG"/>
+        <AddAtoms res1="1" atom1="CA" res2="1" atom2="CB"/>
+      </AddPerturber>
+      <AddPerturber effect="randomize_dihedral">
+        <AddAtoms res1="12" atom1="N" res2="12" atom2="CA"/>
+        <AddAtoms res1="1" atom1="CA" res2="1" atom2="C"/>
+      </AddPerturber>
+      <AddPerturber effect="set_dihedral">
+        <AddAtoms res1="1" atom1="C" res2="2" atom2="N"/>
+        <AddValue value="180"/>
+      </AddPerturber>
+      <AddPerturber effect="set_dihedral">
+        <AddAtoms res1="2" atom1="C" res2="3" atom2="N"/>
+        <AddValue value="180"/>
+      </AddPerturber>
+      <AddPerturber effect="set_dihedral">
+        <AddAtoms res1="3" atom1="C" res2="4" atom2="N"/>
+        <AddValue value="180"/>
+      </AddPerturber>
+      <AddPerturber effect="set_dihedral">
+        <AddAtoms res1="4" atom1="C" res2="5" atom2="N"/>
+        <AddValue value="180"/>
+      </AddPerturber>
+      <AddPerturber effect="set_dihedral">
+        <AddAtoms res1="5" atom1="C" res2="6" atom2="N"/>
+        <AddValue value="180"/>
+      </AddPerturber>
+      <AddFilter type="loop_bump_check"/>
+    </GeneralizedKIC>
+    <AddConstraintsToCurrentConformationMover name="pin" use_distance_cst="0" coord_dev="0.5" residue_selector="motif" CA_only="1"/>
+    <ForceDisulfides name="cyclize" disulfides="1:12"/>
+    <FastRelax name="relax" scorefxn="sfxn_cst" repeats="1">
+      <MoveMap name="mm" bb="0" chi="0" jump="0">
+        <Span begin="1" end="6" bb="1" chi="1"/>
+        <Span begin="12" end="12" bb="1" chi="1"/>
+      </MoveMap>
+    </FastRelax>
+  </MOVERS>
+  <PROTOCOLS>
+    <Add mover="build"/>
+    <Add mover="trans_junction"/>
+    <Add mover="declare"/>
+    <Add mover="genkic"/>
+    <Add mover="pin"/>
+    <Add mover="cyclize"/>
+    <Add mover="relax"/>
+  </PROTOCOLS>
+  <OUTPUT scorefxn="sfxn"/>
+</ROSETTASCRIPTS>

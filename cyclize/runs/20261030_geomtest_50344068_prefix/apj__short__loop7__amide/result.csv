@@ -1,0 +1,16 @@
+target,scaffold,arm,route,variant,loop,structure,closure_ON,ss_dist,ss_chi3,omega_max_dev,n_cis,cis_nonpro,intra_min,n_res,valid
+apj,short,loop7,amide,short__amide__DPRO-GLY,7,short_0001.pdb,2.11,nan,nan,21.43,1,0,1.79,10,0
+apj,short,loop7,amide,short__amide__DPRO-GLY,7,short_0002.pdb,2.179,nan,nan,28.23,1,0,2.37,10,0
+apj,short,loop7,amide,short__amide__DPRO-GLY,7,short_0003.pdb,2.261,nan,nan,29.34,1,0,2.63,10,0
+apj,short,loop7,amide,short__amide__DPRO-GLY,7,short_0004.pdb,2.256,nan,nan,48.16,1,0,2.63,10,0
+apj,short,loop7,amide,short__amide__DPRO-GLY,7,short_0005.pdb,0.469,nan,nan,21.08,1,0,2.63,10,0
+apj,short,loop7,amide,short__amide__ASN-GLY,7,short_0001.pdb,1.984,nan,nan,15.07,1,1,2.63,10,0
+apj,short,loop7,amide,short__amide__ASN-GLY,7,short_0002.pdb,2.002,nan,nan,15.07,1,1,2.63,10,0
+apj,short,loop7,amide,short__amide__ASN-GLY,7,short_0003.pdb,2.219,nan,nan,15.09,1,1,2.63,10,0
+apj,short,loop7,amide,short__amide__ASN-GLY,7,short_0004.pdb,2.237,nan,nan,15.1,1,1,2.44,10,0
+apj,short,loop7,amide,short__amide__ASN-GLY,7,short_0005.pdb,2.166,nan,nan,23.2,1,1,2.53,10,0
+apj,short,loop7,amide,short__amide__GLY-GLY,7,short_0001.pdb,2.11,nan,nan,16.6,1,1,2.62,10,0
+apj,short,loop7,amide,short__amide__GLY-GLY,7,short_0002.pdb,2.127,nan,nan,22.63,1,1,2.63,10,0
+apj,short,loop7,amide,short__amide__GLY-GLY,7,short_0003.pdb,2.246,nan,nan,21.9,1,1,2.63,10,0
+apj,short,loop7,amide,short__amide__GLY-GLY,7,short_0004.pdb,2.145,nan,nan,24.79,1,1,2.42,10,0
+apj,short,loop7,amide,short__amide__GLY-GLY,7,short_0005.pdb,2.197,nan,nan,15.06,1,1,2.63,10,0

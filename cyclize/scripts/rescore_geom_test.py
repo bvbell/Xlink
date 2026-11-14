@@ -61,8 +61,9 @@ def variant_index(target, scaffold, arm):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--geom-test', default=os.path.join(HERE, 'geom_test'))
-    ap.add_argument('--out', default=os.path.join(HERE, 'rescore_20261106'))
+    ap.add_argument('--geom-test',
+                    default=os.path.join(CYC, 'runs', '20261030_geomtest_50395153'))
+    ap.add_argument('--out', default=os.path.join(CYC, 'runs', '20261106_rescore_pinned'))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 

@@ -1,0 +1,16 @@
+target,scaffold,arm,route,variant,loop,structure,closure_ON,ss_dist,ss_chi3,omega_max_dev,n_cis,cis_nonpro,intra_min,n_res,valid
+uor,medium,omega,ssapp,medium__ssapp__CYD-CYD,5,medium_0001.pdb,nan,2.523,-32.9,85.57,1,1,2.78,12,0
+uor,medium,omega,ssapp,medium__ssapp__CYD-CYD,5,medium_0002.pdb,nan,2.025,112.1,14.35,1,1,2.87,12,0
+uor,medium,omega,ssapp,medium__ssapp__CYD-CYD,5,medium_0003.pdb,nan,2.027,-87.5,37.46,2,2,2.87,12,0
+uor,medium,omega,ssapp,medium__ssapp__CYD-CYD,5,medium_0004.pdb,nan,2.064,-105.8,71.08,1,1,2.87,12,0
+uor,medium,omega,ssapp,medium__ssapp__CYD-CYD,5,medium_0005.pdb,nan,2.034,122.0,87.51,1,1,2.87,12,0
+uor,medium,omega,ssapp,medium__ssapp__CYD-DCYD,5,medium_0001.pdb,nan,2.15,87.3,87.49,2,2,2.76,12,0
+uor,medium,omega,ssapp,medium__ssapp__CYD-DCYD,5,medium_0002.pdb,nan,2.107,129.8,12.67,2,2,2.6,12,0
+uor,medium,omega,ssapp,medium__ssapp__CYD-DCYD,5,medium_0003.pdb,nan,2.037,-132.3,12.71,2,2,2.58,12,0
+uor,medium,omega,ssapp,medium__ssapp__CYD-DCYD,5,medium_0004.pdb,nan,2.205,49.3,67.63,2,2,2.87,12,0
+uor,medium,omega,ssapp,medium__ssapp__CYD-DCYD,5,medium_0005.pdb,nan,4.43,72.1,82.22,1,1,2.14,12,0
+uor,medium,omega,ssapp,medium__ssapp__DCYD-CYD,5,medium_0001.pdb,nan,2.319,-41.7,49.4,1,1,2.16,12,0
+uor,medium,omega,ssapp,medium__ssapp__DCYD-CYD,5,medium_0002.pdb,nan,2.256,66.8,60.4,1,1,2.48,12,0
+uor,medium,omega,ssapp,medium__ssapp__DCYD-CYD,5,medium_0003.pdb,nan,2.029,132.0,66.86,2,2,2.23,12,0
+uor,medium,omega,ssapp,medium__ssapp__DCYD-CYD,5,medium_0004.pdb,nan,2.409,80.2,44.25,1,1,2.33,12,0
+uor,medium,omega,ssapp,medium__ssapp__DCYD-CYD,5,medium_0005.pdb,nan,3.138,62.4,31.28,1,1,2.03,12,0

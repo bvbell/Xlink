@@ -1,0 +1,2 @@
+stage: pre-submit validation chunk (chunk 7, loose/apj/medium/ssapp/omega)
+status: SUPERSEDED by the full 51808648 run. ssapp, so NOT affected by the weight bug.

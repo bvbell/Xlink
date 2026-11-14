@@ -8,9 +8,9 @@ or disulfide, holding the ddG-validated binding conformation rigid.
 | ------- | ---------------------- | --------------------------- | -------- | -------------------- |
 | `apj/`  | `../apj_complex.pdb`   | `../apj_scaffolds/*.pdb`    | chain B  | `../flexddg/apj_nb/` |
 | `uor/`  | `../uor_complex.pdb`   | `../uOR_scaffolds/*.pdb`    | chain B  | `../flexddg/uor_nb/` |
-| `apj_i1/`, `uor_i1/` | as above | as above | chain B | as above |
+| `runs/20261029_designs_apj_i1.VOID/`, `runs/20261029_designs_uor_i1.VOID/` | as above | as above | chain B | as above |
 
-`apj_i1/` and `uor_i1/` are the i+1 turn sweep (`redesign_i1`, amide route only); same inputs as
+`runs/20261029_designs_apj_i1.VOID/` and `runs/20261029_designs_uor_i1.VOID/` are the i+1 turn sweep (`redesign_i1`, amide route only); same inputs as
 `apj/` and `uor/`, separate directories so `setup` cannot overwrite the finished grid.
 
 Everything lives in `$SCRATCH`, which purges files not modified for 90 days: push this repo, and copy
@@ -490,6 +490,64 @@ is 52, as three lines above and the cluster table both have it.)
 > motif-tight (arm B). Arm A alone cannot separate "the clash is relievable" from "the relax moved
 > the motif out of the way". Pinned by `test_interface_declares_the_ring`.
 
+### The relax run: `runs/20261110_relaxscore_ssapp_51808648.FINAL.py` (submitted 2026-11-10, array 51808648)
+
+`runs/20261110_relaxscore_ssapp_51808648.FINAL.py` + `relax_rescore.sbatch` are the run the section above has been waiting
+for. **431 structures** of 3750, selected by placement-*independent* gates only (cis, omega,
+closure/S-S, self-contact, chirality, and motif drift over the pinned residues) -- the receptor gates
+cannot select what to relax, since judging them is the point. apj 357 + uOR 74; by route apj amide
+110 / apj ssapp 247 / uOR amide 6 / uOR ssapp 68. `ssmut` contributes nothing, failing the
+placement-independent gate before it gets here. Two arms (`loose`, `tight`) x 431 = **862
+structure-scorings in 52 chunks**. Collect with `--collect`.
+
+After the relax it re-runs `validate`'s geometry gates **on the relaxed pose** (the `post_*`
+columns). Nothing in the pipeline did that before, and it matters: FastRelax moves backbone under a
+0.5 A CA restraint, which leaves omega and the closure geometry free.
+
+**Cost, measured on the array rather than estimated:** `amide` runs ~2.4 min/structure and `ssapp`
+~4.4, a ~1.8x gap, both with `-ex1 -ex2` against the full ~370-residue complex. Since `ssapp` is 315
+of the 431, it governs the wall clock -- about **55 CPU-hours** for the whole run, with the longest
+chunk near 1.5 h against the 4 h limit in the sbatch. Raising `--per-chunk` above 20 means raising
+`--time` with it.
+
+Three bugs were fixed on the way to submitting it, two of them found by the user looking at
+structures rather than at numbers:
+
+1. **`motif_rmsd_relaxed` was not a drift measurement** (fixed 2026-11-10). The CSV paired a
+   pinned-only, re-fitted `motif_rmsd` against a whole-motif, in-place `motif_rmsd_relaxed`, and the
+   smoke pair read 0.004 -> 5.524, which was reported as the relax having walked the motif 5-7 A.
+   It had not moved: running the same function on the **as-is** complex -- nothing displaced at all
+   -- returns **6.313**, and the relax then took it to 5.524, i.e. *better*. This is the `4904e47`
+   mistake one layer down: `pick_release` hands 5 of this motif's 10 residues to the GenKIC loop on
+   purpose, so they diverge from the native before anything relaxes. `in_place_motif_rmsd` now takes
+   `released=` like `validate.check`; the whole-motif figure survives as `motif_rmsd_relaxed_all`,
+   which is **not** to be gated on. Pinned by `test_in_place_motif_rmsd_excludes_released`.
+   *Production `interface.py` had the same bug one line up* -- `build_complex` was called with no
+   `fit=`, so the main scoring path fitted on the whole motif too. Also fixed.
+2. **The clash finding was backwards.** Reading `post_min_receptor_dist` 2.54 A against the 2.2 A
+   gate with no as-is baseline looked like "the relax did not clear the clash". With the control:
+   **0.36 -> 2.54 A** and **0.46 -> 2.45 A**, reproducing 50216944's 0.77 -> 2.88. The clash cleared.
+3. **Chunks sharing a work directory.** 52 chunks carry only 20 distinct labels -- a group larger
+   than `--per-chunk` splits across up to 4 chunks that all share one -- and those run as concurrent
+   array tasks. They would have shared `score.list`, `score.xml` and `score.sc`, and since
+   `score_group` deletes a leftover scorefile before Rosetta appends to it, concurrent tasks drop
+   each other's rows and every dropped row surfaces only as `no score row for <tag>`. The work dir
+   now carries the chunk index.
+
+**Expect ring damage in the results, and read `post_*` before any dG.** On the amide/`loop7` smoke
+pair the relax drove `omega_max_dev` from the input's 15.03 deg to **38.43 and 77.43** and pulled
+0005's closure carbonyl from an essentially ideal 2.240 A to **1.593** -- it *introduced* the
+2026-10-30 misplaced-O defect. `n_cis` stayed 0, so these are twisted, not flipped. The cause is
+structural: the restraint is on CA only. **Do not generalise that from n=2, though** -- the
+pre-submit validation chunk (ssapp/`omega`, `runs/20261110_relax_validation.SUPERSEDED/chunk_0007.csv`) came back at
+`omega_max_dev` 16.48 and 19.72 with S-S at 2.034 and 2.21 A, i.e. essentially undamaged. Ring damage
+looks route- and arm-dependent, which is exactly what 862 structures are for and 2 cannot settle.
+
+That same validation chunk is the first real sign the protocol produces binders: `dG_separated`
+**-43.5 and -42.8** over ~2030 A^2, against the as-is best of -25.2 recorded above. Two structures,
+unconfirmed, and not to be quoted as a result -- but it is the first time the numbers in this section
+have come from a relaxed, chemically-gated, pinned-fit pose.
+
 **uOR interface numbers are not usable.** Its 68 representatives come out at **+370 to +413 REU**
 against apj's -25. In the *input pose* this is not a single bad contact: measured in the current
 `uor_complex.pdb`, Y102:CD1 to K238:CD is **3.39 A**, an ordinary van der Waals contact, and the
@@ -881,7 +939,7 @@ sbatch -D $PWD -J cyclize_distill -p normal,possu -t 04:00:00 -c 1 --mem 8G \
 Order matters inside it: `rescore` and `interface` both read
 `<target>/representatives/representatives.csv`, so `representatives` runs first.
 
-The i+1 sweep lives in its own target directories, `apj_i1/` and `uor_i1/`, rather than in `apj/` and
+The i+1 sweep lives in its own target directories, `runs/20261029_designs_apj_i1.VOID/` and `runs/20261029_designs_uor_i1.VOID/`, rather than in `apj/` and
 `uor/`. `setup` rewrites `variants.txt` and `inputs/`, so running it in place with a different
 `redesign_i1` would destroy the record of the finished 55-variant grid.
 
@@ -976,6 +1034,15 @@ possu tree is still the place to *read* source, offline docs and integration tes
   handedness) that the geometry test cannot run because it has no receptor. Rebuilds nothing, needs
   no Rosetta, ~0.6 s/structure single-core. Use it to re-read a finished array rather than
   resubmitting one when only the scoring has changed.
+- `scripts/interface.py`: builds the two-chain complex and scores it through Rosetta, with the
+  restrained relax default-on. `in_place_motif_rmsd` and `build_complex` both take the pinned subset
+  (`released=` / `fit=`); passing neither reports whole-motif numbers that are not drift. See "The
+  relax run" above.
+- `runs/20261110_relaxscore_ssapp_51808648.FINAL.py` + `relax_rescore.sbatch`: the two-arm relax-and-rescore run over the
+  431 placement-independent passers. `--plan` writes `relax_rescore/chunks.json` and submits nothing,
+  `--chunk N` is the array entry point, `--collect` merges the per-chunk CSVs into `relaxed.csv`.
+  `relax_rescore_pre/` is the single-chunk pre-submit validation; `relax_smoke2/` is the 2026-11-06
+  smoke test whose `chunk_0000.csv` still carries the pre-fix `motif_rmsd_relaxed` column.
 - Python: `/home/groups/possu/miniconda/bin/python3` (3.8, numpy 1.24), set in `bin/cyclize`;
   override with `CYCLIZE_PYTHON`.
 

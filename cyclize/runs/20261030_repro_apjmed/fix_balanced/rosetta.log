@@ -1,0 +1,527 @@
+********  (C) Copyright Rosetta Commons Member Institutions.  ***************
+* Use of Rosetta for commercial purposes may require purchase of a license. *
+********  See LICENSE.md or email license@uw.edu for more details. **********
+core.init: (0) Checking for fconfig files in pwd and ./rosetta/flags 
+core.init: (0) Rosetta version: rosetta.source.release-371 r371 2024.09+release.06b3cf8 06b3cf8ad0940d628690d0ed6fa2009d72ad2b44 https://www.rosettacommons.org 2024-03-07T14:59:22.624665
+core.init: (0) command: rosetta_scripts.default.linuxgccrelease -parser:protocol /scratch/users/bvbell/xlink/cyclize/scripts/repro_apjmed/xml/fix_balanced.xml -s /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb -nstruct 5 -out:path:pdb /scratch/users/bvbell/xlink/cyclize/scripts/repro_apjmed/fix_balanced -out:file:scorefile /scratch/users/bvbell/xlink/cyclize/scripts/repro_apjmed/fix_balanced/score.sc -overwrite -score:symmetric_gly_tables -write_all_connect_info -in:detect_disulf false -ignore_unrecognized_res -ignore_zero_occupancy false
+basic.random.init_random_generator: (0) 'RNG device' seed mode, using '/dev/urandom', seed=-1460337631 seed_offset=0 real_seed=-1460337631
+basic.random.init_random_generator: (0) RandomGenerator:init: Normal mode, seed=-1460337631 RG_type=mt19937
+core.init: (0) found database environment variable ROSETTA3_DB: /share/software/user/open/rosetta/3.14/database
+protocols.jd2.PDBJobInputter: (0) Instantiate PDBJobInputter
+protocols.jd2.PDBJobInputter: (0) PDBJobInputter::fill_jobs
+protocols.jd2.PDBJobInputter: (0) pushed /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb nstruct indices 1 - 5
+protocols.evaluation.ChiWellRmsdEvaluatorCreator: (0) Evaluation Creator active ... 
+protocols.jd2.PDBJobInputter: (0) PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) filling pose from PDB /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb
+core.chemical.GlobalResidueTypeSet: (0) Finished initializing fa_standard residue type set.  Created 985 residue types
+core.chemical.GlobalResidueTypeSet: (0) Total time to initialize 0.64 seconds.
+core.import_pose.import_pose: (0) File '/scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb' automatically determined to be of type PDB
+core.conformation.Conformation: (0) [ WARNING ] missing heavyatom:  OXT on residue LEU:CtermProteinFull 10
+protocols.rosetta_scripts.RosettaScriptsParser: (0) dock_design_filename=/scratch/users/bvbell/xlink/cyclize/scripts/repro_apjmed/xml/fix_balanced.xml
+protocols.rosetta_scripts.RosettaScriptsParser: (0) Validating input script...
+protocols.rosetta_scripts.RosettaScriptsSchemaValidator: (0) Generating XML Schema for rosetta_scripts...
+protocols.rosetta_scripts.RosettaScriptsSchemaValidator: (0) ...done
+protocols.rosetta_scripts.RosettaScriptsSchemaValidator: (0) Initializing schema validator...
+protocols.rosetta_scripts.RosettaScriptsSchemaValidator: (0) ...done
+protocols.rosetta_scripts.RosettaScriptsParser: (0) ...done
+protocols.rosetta_scripts.RosettaScriptsParser: (0) Parsed script:
+<ROSETTASCRIPTS>
+	<SCOREFXNS>
+		<ScoreFunction name="sfxn" weights="ref2015"/>
+		<ScoreFunction name="sfxn_cst" weights="ref2015">
+			<Reweight scoretype="atom_pair_constraint" weight="1.0"/>
+			<Reweight scoretype="angle_constraint" weight="1.0"/>
+			<Reweight scoretype="dihedral_constraint" weight="1.0"/>
+		</ScoreFunction>
+	</SCOREFXNS>
+	<RESIDUE_SELECTORS>
+		<Index name="first" resnums="1"/>
+		<Index name="last" resnums="12"/>
+		<Index name="motif" resnums="1-10"/>
+	</RESIDUE_SELECTORS>
+	<MOVERS>
+		<PeptideStubMover name="build">
+			<Append anchor_rsd="10" resname="DPRO"/>
+			<Append resname="GLY"/>
+		</PeptideStubMover>
+		<ModifyVariantType name="rm_upper" remove_type="UPPER_TERMINUS_VARIANT" residue_selector="last"/>
+		<ModifyVariantType name="rm_lower" remove_type="LOWER_TERMINUS_VARIANT" residue_selector="first"/>
+		<DeclareBond add_termini="0" atom1="C" atom2="N" name="declare" res1="12" res2="1"/>
+		<GeneralizedKIC closure_attempts="2000" name="genkic" selector="lowest_energy_selector" selector_scorefunction="sfxn" stop_when_n_solutions_found="1">
+			<AddResidue res_index="10"/>
+			<AddResidue res_index="11"/>
+			<AddResidue res_index="12"/>
+			<AddResidue res_index="1"/>
+			<AddResidue res_index="2"/>
+			<SetPivots atom1="CA" atom2="CA" atom3="CA" res1="10" res2="12" res3="2"/>
+			<CloseBond angle1="116.2" angle2="121.7" atom1="C" atom2="N" bondlength="1.328685" followingatom="CA" followingatom_res="1" prioratom="CA" prioratom_res="12" randomize_flanking_torsions="true" res1="12" res2="1"/>
+			<AddPerturber effect="randomize_backbone_by_rama_prepro">
+				<AddResidue index="10"/>
+				<AddResidue index="11"/>
+				<AddResidue index="12"/>
+				<AddResidue index="1"/>
+				<AddResidue index="2"/>
+			</AddPerturber>
+			<AddFilter type="loop_bump_check"/>
+		</GeneralizedKIC>
+		<AddConstraintsToCurrentConformationMover CA_only="1" coord_dev="0.5" name="pin" residue_selector="motif" use_distance_cst="0"/>
+		<PeptideCyclizeMover name="cyclize"/>
+		<FastRelax name="relax" repeats="1" scorefxn="sfxn_cst">
+			<MoveMap bb="0" chi="0" jump="0" name="mm">
+				<Span bb="1" begin="1" chi="1" end="2"/>
+				<Span bb="1" begin="10" chi="1" end="12"/>
+			</MoveMap>
+		</FastRelax>
+	</MOVERS>
+	<PROTOCOLS>
+		<Add mover="build"/>
+		<Add mover="rm_upper"/>
+		<Add mover="rm_lower"/>
+		<Add mover="declare"/>
+		<Add mover="genkic"/>
+		<Add mover="pin"/>
+		<Add mover="cyclize"/>
+		<Add mover="relax"/>
+	</PROTOCOLS>
+	<OUTPUT scorefxn="sfxn"/>
+</ROSETTASCRIPTS>
+core.scoring.ScoreFunctionFactory: (0) SCOREFUNCTION: ref2015
+core.scoring.etable: (0) Starting energy table calculation
+core.scoring.etable: (0) smooth_etable: changing atr/rep split to bottom of energy well
+core.scoring.etable: (0) smooth_etable: spline smoothing lj etables (maxdis = 6)
+core.scoring.etable: (0) smooth_etable: spline smoothing solvation etables (max_dis = 6)
+core.scoring.etable: (0) Finished calculating energy tables.
+basic.io.database: (0) Database file opened: scoring/score_functions/hbonds/ref2015_params/HBPoly1D.csv
+basic.io.database: (0) Database file opened: scoring/score_functions/hbonds/ref2015_params/HBFadeIntervals.csv
+basic.io.database: (0) Database file opened: scoring/score_functions/hbonds/ref2015_params/HBEval.csv
+basic.io.database: (0) Database file opened: scoring/score_functions/hbonds/ref2015_params/DonStrength.csv
+basic.io.database: (0) Database file opened: scoring/score_functions/hbonds/ref2015_params/AccStrength.csv
+basic.io.database: (0) Database file opened: scoring/score_functions/rama/fd/all.ramaProb
+core.chemical.mainchain_potential.MainchainScoreTable: (0) Symmetrizing tensor for glycine.
+basic.io.database: (0) Database file opened: scoring/score_functions/rama/fd/prepro.ramaProb
+core.chemical.mainchain_potential.MainchainScoreTable: (0) Symmetrizing tensor for glycine.
+basic.io.database: (0) Database file opened: scoring/score_functions/omega/omega_ppdep.all.txt
+basic.io.database: (0) Database file opened: scoring/score_functions/omega/omega_ppdep.gly.txt
+basic.io.database: (0) Database file opened: scoring/score_functions/omega/omega_ppdep.pro.txt
+basic.io.database: (0) Database file opened: scoring/score_functions/omega/omega_ppdep.valile.txt
+basic.io.database: (0) Database file opened: scoring/score_functions/P_AA_pp/P_AA
+basic.io.database: (0) Database file opened: scoring/score_functions/P_AA_pp/P_AA_n
+core.scoring.P_AA: (0) shapovalov_lib::shap_p_aa_pp_smooth_level of 1( aka low_smooth ) got activated.
+basic.io.database: (0) Database file opened: scoring/score_functions/P_AA_pp/shapovalov/10deg/kappa131/a20.prop
+core.scoring.P_AA: (0) Symmetrizing P_AA_pp glycine table.
+core.scoring.etable: (0) Starting energy table calculation
+core.scoring.etable: (0) smooth_etable: changing atr/rep split to bottom of energy well
+core.scoring.etable: (0) smooth_etable: spline smoothing lj etables (maxdis = 6)
+core.scoring.etable: (0) smooth_etable: spline smoothing solvation etables (max_dis = 6)
+core.scoring.etable: (0) Finished calculating energy tables.
+basic.io.database: (0) Database file opened: scoring/score_functions/PairEPotential/pdb_pair_stats_fine
+basic.io.database: (0) Database file opened: scoring/score_functions/InterchainPotential/interchain_env_log.txt
+basic.io.database: (0) Database file opened: scoring/score_functions/InterchainPotential/interchain_pair_log.txt
+basic.io.database: (0) Database file opened: scoring/score_functions/EnvPairPotential/env_log.txt
+basic.io.database: (0) Database file opened: scoring/score_functions/EnvPairPotential/cbeta_den.txt
+basic.io.database: (0) Database file opened: scoring/score_functions/EnvPairPotential/pair_log.txt
+basic.io.database: (0) Database file opened: scoring/score_functions/EnvPairPotential/cenpack_log.txt
+core.scoring.ramachandran: (0) shapovalov_lib::shap_rama_smooth_level of 4( aka highest_smooth ) got activated.
+basic.io.database: (0) Database file opened: scoring/score_functions/rama/shapovalov/kappa25/all.ramaProb
+core.scoring.ramachandran: (0) Symmetrizing glycine Ramachandran table.
+protocols.jd2.parser.ScoreFunctionLoader: (0) defined score function "sfxn" with weights "ref2015"
+protocols.jd2.parser.ScoreFunctionLoader: (0) defined score function "sfxn_cst" with weights "ref2015"
+protocols.jd2.parser.ScoreFunctionLoader: (0)  setting sfxn_cst weight atom_pair_constraint to 1
+protocols.jd2.parser.ScoreFunctionLoader: (0)  setting sfxn_cst weight angle_constraint to 1
+protocols.jd2.parser.ScoreFunctionLoader: (0)  setting sfxn_cst weight dihedral_constraint to 1
+protocols.rosetta_scripts.RosettaScriptsParser: (0) Defined mover named "build" of type PeptideStubMover
+protocols.rosetta_scripts.RosettaScriptsParser: (0) Defined mover named "rm_upper" of type ModifyVariantType
+protocols.rosetta_scripts.RosettaScriptsParser: (0) Defined mover named "rm_lower" of type ModifyVariantType
+protocols.rosetta_scripts.RosettaScriptsParser: (0) Defined mover named "declare" of type DeclareBond
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Parsing options for GeneralizedKIC ("genkic") mover.
+protocols.rosetta_scripts.RosettaScriptsParser: (0) Defined mover named "genkic" of type GeneralizedKIC
+protocols.rosetta_scripts.RosettaScriptsParser: (0) Defined mover named "pin" of type AddConstraintsToCurrentConformationMover
+protocols.rosetta_scripts.RosettaScriptsParser: (0) Defined mover named "cyclize" of type PeptideCyclizeMover
+protocols.relax.RelaxScriptManager: (0) Reading relax scripts list from database.
+core.scoring.ScoreFunctionFactory: (0) SCOREFUNCTION: ref2015
+protocols.relax.RelaxScriptManager: (0) Looking for MonomerRelax2019.txt
+protocols.relax.RelaxScriptManager: (0) ================== Reading script file: /share/software/user/open/rosetta/3.14/database/sampling/relax_scripts/MonomerRelax2019.txt ==================
+protocols.relax.RelaxScriptManager: (0) repeat %%nrepeats%%
+protocols.relax.RelaxScriptManager: (0) coord_cst_weight 1.0
+protocols.relax.RelaxScriptManager: (0) scale:fa_rep 0.040
+protocols.relax.RelaxScriptManager: (0) repack
+protocols.relax.RelaxScriptManager: (0) scale:fa_rep 0.051
+protocols.relax.RelaxScriptManager: (0) min 0.01
+protocols.relax.RelaxScriptManager: (0) coord_cst_weight 0.5
+protocols.relax.RelaxScriptManager: (0) scale:fa_rep 0.265
+protocols.relax.RelaxScriptManager: (0) repack
+protocols.relax.RelaxScriptManager: (0) scale:fa_rep 0.280
+protocols.relax.RelaxScriptManager: (0) min 0.01
+protocols.relax.RelaxScriptManager: (0) coord_cst_weight 0.0
+protocols.relax.RelaxScriptManager: (0) scale:fa_rep 0.559
+protocols.relax.RelaxScriptManager: (0) repack
+protocols.relax.RelaxScriptManager: (0) scale:fa_rep 0.581
+protocols.relax.RelaxScriptManager: (0) min 0.01
+protocols.relax.RelaxScriptManager: (0) coord_cst_weight 0.0
+protocols.relax.RelaxScriptManager: (0) scale:fa_rep 1
+protocols.relax.RelaxScriptManager: (0) repack
+protocols.relax.RelaxScriptManager: (0) min 0.00001
+protocols.relax.RelaxScriptManager: (0) accept_to_best
+protocols.relax.RelaxScriptManager: (0) endrepeat
+protocols.rosetta_scripts.RosettaScriptsParser: (0) Defined mover named "relax" of type FastRelax
+protocols.rosetta_scripts.ParsedProtocol: (0) ParsedProtocol mover with the following settings
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "build"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "rm_upper"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "rm_lower"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "declare"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "genkic"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "pin"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "cyclize"
+protocols.rosetta_scripts.ParsedProtocol: (0) Added mover "relax"
+protocols.jd2.PDBJobInputter: (0) PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) filling pose from saved copy /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER PeptideStubMover - build=======================
+protocols.cyclic_peptide.PeptideStubMover: (0) Temporary fold tree: FOLD_TREE  JEDGE 12 10 1 ORIG N  INTRA_RES_STUB  EDGE 10 11 -1  EDGE 10 1 -1 
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER ModifyVariantType - rm_upper=======================
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER ModifyVariantType - rm_lower=======================
+core.chemical.AtomICoor: (0) [ WARNING ] IcoorAtomID::atom_id(): Cannot get atom_id for POLYMER_LOWER of residue LYS 1.  Returning BOGUS ID instead.
+core.conformation.Residue: (0) [ WARNING ] missing an atom: 1  H   that depends on a nonexistent polymer connection! 
+core.conformation.Residue: (0) [ WARNING ]  --> generating it using idealized coordinates.
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER DeclareBond - declare=======================
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER GeneralizedKIC - genkic=======================
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 1 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 2 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 3 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 4 from attempt 1.
+protocols.generalized_kinematic_closure.selector.GeneralizedKICselector: (0) Choosing GeneralizedKIC solution.
+basic.io.database: (0) Database file opened: scoring/score_functions/elec_cp_reps.dat
+core.scoring.elec.util: (0) Read 40 countpair representative atoms
+core.pack.dunbrack.RotamerLibrary: (0) shapovalov_lib_fixes_enable option is true.
+core.pack.dunbrack.RotamerLibrary: (0) shapovalov_lib::shap_dun10_smooth_level of 1( aka lowest_smooth ) got activated.
+core.pack.dunbrack.RotamerLibrary: (0) Binary rotamer library selected: /home/users/bvbell/.rosetta/database/rotamer/shapovalov/StpDwn_0-0-0/Dunbrack10.lib.bin
+core.pack.dunbrack.RotamerLibrary: (0) Using Dunbrack library binary file '/home/users/bvbell/.rosetta/database/rotamer/shapovalov/StpDwn_0-0-0/Dunbrack10.lib.bin'.
+core.pack.dunbrack.RotamerLibrary: (0) Dunbrack 2010 library took 0.09 seconds to load from binary
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Closure successful.
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER AddConstraintsToCurrentConformationMover - pin=======================
+protocols.constraint_movers.AddConstraintsToCurrentConformationMover: (0) Using SOG function
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER PeptideCyclizeMover - cyclize=======================
+protocols.cyclic_peptide.PeptideCyclizeMover: (0) The last and first residue to close are 12C & 1N
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER FastRelax - relax=======================
+protocols.relax.FastRelax: (0) CMD: repeat  6353.19  0  0  0.55
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  6353.19  0  0  0.55
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  5042.68  0  0  0.022
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 69 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  5006.51  0  0  0.022
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  5015.86  0  0  0.02805
+protocols.relax.FastRelax: (0) CMD: min  15.8468  0.491603  0.491603  0.02805
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  15.8468  0.491603  0.491603  0.02805
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  42.2256  0.491603  0.491603  0.14575
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 68 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  38.6699  0.491603  0.491603  0.14575
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  40.3952  0.491603  0.491603  0.154
+protocols.relax.FastRelax: (0) CMD: min  29.926  0.503208  0.503208  0.154
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  29.926  0.503208  0.503208  0.154
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  47.342  0.503208  0.503208  0.30745
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 70 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  46.6046  0.503208  0.503208  0.30745
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  47.9505  0.503208  0.503208  0.31955
+protocols.relax.FastRelax: (0) CMD: min  40.5934  0.570266  0.570266  0.31955
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  40.5934  0.570266  0.570266  0.31955
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  52.9998  0.570266  0.570266  0.55
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 57 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  52.1983  0.570266  0.570266  0.55
+core.optimization.LineMinimizer: (0) Inaccurate G in step= 3.8147e-06 Deriv= -0.016492 Finite Diff= 0.0486254
+protocols.relax.FastRelax: (0) CMD: min  42.0683  0.59096  0.59096  0.55
+protocols.relax.FastRelax: (0) MRP: 0  42.0683  42.0683  0.59096  0.59096  
+protocols.relax.FastRelax: (0) CMD: accept_to_best  42.0683  0.59096  0.59096  0.55
+protocols.relax.FastRelax: (0) CMD: endrepeat  42.0683  0.59096  0.59096  0.55
+protocols::checkpoint: (0) Deleting checkpoints of FastRelax
+protocols.rosetta_scripts.ParsedProtocol: (0) setting status to success
+protocols.jd2.JobDistributor: (0) medium_0001 reported success in 6 seconds
+protocols.jd2.PDBJobInputter: (0) PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) filling pose from saved copy /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb
+protocols.jd2.PDBJobInputter: (0) PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) filling pose from PDB /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb
+core.import_pose.import_pose: (0) File '/scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb' automatically determined to be of type PDB
+core.conformation.Conformation: (0) [ WARNING ] missing heavyatom:  OXT on residue LEU:CtermProteinFull 10
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER PeptideStubMover - build=======================
+protocols.cyclic_peptide.PeptideStubMover: (0) Temporary fold tree: FOLD_TREE  JEDGE 12 10 1 ORIG N  INTRA_RES_STUB  EDGE 10 11 -1  EDGE 10 1 -1 
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER ModifyVariantType - rm_upper=======================
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER ModifyVariantType - rm_lower=======================
+core.chemical.AtomICoor: (0) [ WARNING ] IcoorAtomID::atom_id(): Cannot get atom_id for POLYMER_LOWER of residue LYS 1.  Returning BOGUS ID instead.
+core.conformation.Residue: (0) [ WARNING ] missing an atom: 1  H   that depends on a nonexistent polymer connection! 
+core.conformation.Residue: (0) [ WARNING ]  --> generating it using idealized coordinates.
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER DeclareBond - declare=======================
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER GeneralizedKIC - genkic=======================
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 1 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 2 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 3 from attempt 1.
+protocols.generalized_kinematic_closure.selector.GeneralizedKICselector: (0) Choosing GeneralizedKIC solution.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Closure successful.
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER AddConstraintsToCurrentConformationMover - pin=======================
+protocols.constraint_movers.AddConstraintsToCurrentConformationMover: (0) Using SOG function
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER PeptideCyclizeMover - cyclize=======================
+protocols.cyclic_peptide.PeptideCyclizeMover: (0) The last and first residue to close are 12C & 1N
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER FastRelax - relax=======================
+protocols.relax.FastRelax: (0) CMD: repeat  11237.1  1.81222  0  0.55
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  11237.1  1.81222  0  0.55
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  10064.8  1.81222  0  0.022
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 69 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  9999.97  1.81222  0  0.022
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  10012.2  1.81222  0  0.02805
+protocols.relax.FastRelax: (0) CMD: min  57.6749  1.6357  0.481273  0.02805
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  57.6749  1.6357  0.481273  0.02805
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  133.945  1.6357  0.481273  0.14575
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 63 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  131.55  1.6357  0.481273  0.14575
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  136.631  1.6357  0.481273  0.154
+protocols.relax.FastRelax: (0) CMD: min  83.7079  1.76629  0.438638  0.154
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  83.7079  1.76629  0.438638  0.154
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  102.1  1.76629  0.438638  0.30745
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 67 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  90.8929  1.76629  0.438638  0.30745
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  92.378  1.76629  0.438638  0.31955
+protocols.relax.FastRelax: (0) CMD: min  85.1448  1.80786  0.488242  0.31955
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  85.1448  1.80786  0.488242  0.31955
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  101.781  1.80786  0.488242  0.55
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 64 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  101.441  1.80786  0.488242  0.55
+core.optimization.LineMinimizer: (0) Inaccurate G in step= 3.8147e-06 Deriv= -0.0440534 Finite Diff= 0.00499074
+protocols.relax.FastRelax: (0) CMD: min  94.6548  1.84957  0.572995  0.55
+protocols.relax.FastRelax: (0) MRP: 0  94.6548  94.6548  1.84957  0.572995  
+protocols.relax.FastRelax: (0) CMD: accept_to_best  94.6548  1.84957  0.572995  0.55
+protocols.relax.FastRelax: (0) CMD: endrepeat  94.6548  1.84957  0.572995  0.55
+protocols::checkpoint: (0) Deleting checkpoints of FastRelax
+protocols.rosetta_scripts.ParsedProtocol: (0) setting status to success
+protocols.jd2.JobDistributor: (0) medium_0002 reported success in 0 seconds
+protocols.jd2.PDBJobInputter: (0) PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) filling pose from saved copy /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb
+protocols.jd2.PDBJobInputter: (0) PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) filling pose from PDB /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb
+core.import_pose.import_pose: (0) File '/scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb' automatically determined to be of type PDB
+core.conformation.Conformation: (0) [ WARNING ] missing heavyatom:  OXT on residue LEU:CtermProteinFull 10
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER PeptideStubMover - build=======================
+protocols.cyclic_peptide.PeptideStubMover: (0) Temporary fold tree: FOLD_TREE  JEDGE 12 10 1 ORIG N  INTRA_RES_STUB  EDGE 10 11 -1  EDGE 10 1 -1 
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER ModifyVariantType - rm_upper=======================
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER ModifyVariantType - rm_lower=======================
+core.chemical.AtomICoor: (0) [ WARNING ] IcoorAtomID::atom_id(): Cannot get atom_id for POLYMER_LOWER of residue LYS 1.  Returning BOGUS ID instead.
+core.conformation.Residue: (0) [ WARNING ] missing an atom: 1  H   that depends on a nonexistent polymer connection! 
+core.conformation.Residue: (0) [ WARNING ]  --> generating it using idealized coordinates.
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER DeclareBond - declare=======================
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER GeneralizedKIC - genkic=======================
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 1 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 2 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 3 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 4 from attempt 1.
+protocols.generalized_kinematic_closure.selector.GeneralizedKICselector: (0) Choosing GeneralizedKIC solution.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Closure successful.
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER AddConstraintsToCurrentConformationMover - pin=======================
+protocols.constraint_movers.AddConstraintsToCurrentConformationMover: (0) Using SOG function
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER PeptideCyclizeMover - cyclize=======================
+protocols.cyclic_peptide.PeptideCyclizeMover: (0) The last and first residue to close are 12C & 1N
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER FastRelax - relax=======================
+protocols.relax.FastRelax: (0) CMD: repeat  15072.2  0.824787  0  0.55
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  15072.2  0.824787  0  0.55
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  14919.4  0.824787  0  0.022
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 73 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  14882.2  0.824787  0  0.022
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  14883  0.824787  0  0.02805
+protocols.relax.FastRelax: (0) CMD: min  15.913  0.814037  0.256206  0.02805
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  15.913  0.814037  0.256206  0.02805
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  31.2154  0.814037  0.256206  0.14575
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 70 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  27.1667  0.814037  0.256206  0.14575
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  28.0012  0.814037  0.256206  0.154
+protocols.relax.FastRelax: (0) CMD: min  10.0739  0.805141  0.28862  0.154
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  10.0739  0.805141  0.28862  0.154
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  15.5967  0.805141  0.28862  0.30745
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 65 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  15.2935  0.805141  0.28862  0.30745
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  15.766  0.805141  0.28862  0.31955
+protocols.relax.FastRelax: (0) CMD: min  15.7643  0.80515  0.288664  0.31955
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  15.7643  0.80515  0.288664  0.31955
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  24.7613  0.80515  0.288664  0.55
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 64 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  23.644  0.80515  0.288664  0.55
+protocols.relax.FastRelax: (0) CMD: min  23.6432  0.805161  0.288698  0.55
+protocols.relax.FastRelax: (0) MRP: 0  23.6432  23.6432  0.805161  0.288698  
+protocols.relax.FastRelax: (0) CMD: accept_to_best  23.6432  0.805161  0.288698  0.55
+protocols.relax.FastRelax: (0) CMD: endrepeat  23.6432  0.805161  0.288698  0.55
+protocols::checkpoint: (0) Deleting checkpoints of FastRelax
+protocols.rosetta_scripts.ParsedProtocol: (0) setting status to success
+protocols.jd2.JobDistributor: (0) medium_0003 reported success in 0 seconds
+protocols.jd2.PDBJobInputter: (0) PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) filling pose from saved copy /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb
+protocols.jd2.PDBJobInputter: (0) PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) filling pose from PDB /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb
+core.import_pose.import_pose: (0) File '/scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb' automatically determined to be of type PDB
+core.conformation.Conformation: (0) [ WARNING ] missing heavyatom:  OXT on residue LEU:CtermProteinFull 10
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER PeptideStubMover - build=======================
+protocols.cyclic_peptide.PeptideStubMover: (0) Temporary fold tree: FOLD_TREE  JEDGE 12 10 1 ORIG N  INTRA_RES_STUB  EDGE 10 11 -1  EDGE 10 1 -1 
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER ModifyVariantType - rm_upper=======================
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER ModifyVariantType - rm_lower=======================
+core.chemical.AtomICoor: (0) [ WARNING ] IcoorAtomID::atom_id(): Cannot get atom_id for POLYMER_LOWER of residue LYS 1.  Returning BOGUS ID instead.
+core.conformation.Residue: (0) [ WARNING ] missing an atom: 1  H   that depends on a nonexistent polymer connection! 
+core.conformation.Residue: (0) [ WARNING ]  --> generating it using idealized coordinates.
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER DeclareBond - declare=======================
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER GeneralizedKIC - genkic=======================
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 1 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 2 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 3 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 4 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 5 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 6 from attempt 1.
+protocols.generalized_kinematic_closure.selector.GeneralizedKICselector: (0) Choosing GeneralizedKIC solution.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Closure successful.
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER AddConstraintsToCurrentConformationMover - pin=======================
+protocols.constraint_movers.AddConstraintsToCurrentConformationMover: (0) Using SOG function
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER PeptideCyclizeMover - cyclize=======================
+protocols.cyclic_peptide.PeptideCyclizeMover: (0) The last and first residue to close are 12C & 1N
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER FastRelax - relax=======================
+protocols.relax.FastRelax: (0) CMD: repeat  20082.9  0.805429  0  0.55
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  20082.9  0.805429  0  0.55
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  19893.1  0.805429  0  0.022
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 70 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  19848.1  0.805429  0  0.022
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  19849.7  0.805429  0  0.02805
+protocols.relax.FastRelax: (0) CMD: min  23.3812  0.82297  0.131717  0.02805
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  23.3812  0.82297  0.131717  0.02805
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  41.476  0.82297  0.131717  0.14575
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 69 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  37.7697  0.82297  0.131717  0.14575
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  38.2837  0.82297  0.131717  0.154
+protocols.relax.FastRelax: (0) CMD: min  29.0281  0.823294  0.1537  0.154
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  29.0281  0.823294  0.1537  0.154
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  36.3496  0.823294  0.1537  0.30745
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 67 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  36.307  0.823294  0.1537  0.30745
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  36.8818  0.823294  0.1537  0.31955
+protocols.relax.FastRelax: (0) CMD: min  36.8754  0.823288  0.153686  0.31955
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  36.8754  0.823288  0.153686  0.31955
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  47.8225  0.823288  0.153686  0.55
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 65 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  47.1598  0.823288  0.153686  0.55
+protocols.relax.FastRelax: (0) CMD: min  39.4632  0.838342  0.360558  0.55
+protocols.relax.FastRelax: (0) MRP: 0  39.4632  39.4632  0.838342  0.360558  
+protocols.relax.FastRelax: (0) CMD: accept_to_best  39.4632  0.838342  0.360558  0.55
+protocols.relax.FastRelax: (0) CMD: endrepeat  39.4632  0.838342  0.360558  0.55
+protocols::checkpoint: (0) Deleting checkpoints of FastRelax
+protocols.rosetta_scripts.ParsedProtocol: (0) setting status to success
+protocols.jd2.JobDistributor: (0) medium_0004 reported success in 0 seconds
+protocols.jd2.PDBJobInputter: (0) PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) filling pose from saved copy /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb
+protocols.jd2.PDBJobInputter: (0) PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) filling pose from PDB /scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb
+core.import_pose.import_pose: (0) File '/scratch/users/bvbell/xlink/apj_scaffolds_relaxed/medium.pdb' automatically determined to be of type PDB
+core.conformation.Conformation: (0) [ WARNING ] missing heavyatom:  OXT on residue LEU:CtermProteinFull 10
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER PeptideStubMover - build=======================
+protocols.cyclic_peptide.PeptideStubMover: (0) Temporary fold tree: FOLD_TREE  JEDGE 12 10 1 ORIG N  INTRA_RES_STUB  EDGE 10 11 -1  EDGE 10 1 -1 
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER ModifyVariantType - rm_upper=======================
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER ModifyVariantType - rm_lower=======================
+core.chemical.AtomICoor: (0) [ WARNING ] IcoorAtomID::atom_id(): Cannot get atom_id for POLYMER_LOWER of residue LYS 1.  Returning BOGUS ID instead.
+core.conformation.Residue: (0) [ WARNING ] missing an atom: 1  H   that depends on a nonexistent polymer connection! 
+core.conformation.Residue: (0) [ WARNING ]  --> generating it using idealized coordinates.
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER DeclareBond - declare=======================
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER GeneralizedKIC - genkic=======================
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 1 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 2 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 3 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 4 from attempt 1.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Storing solution 5 from attempt 1.
+protocols.generalized_kinematic_closure.selector.GeneralizedKICselector: (0) Choosing GeneralizedKIC solution.
+protocols.generalized_kinematic_closure.GeneralizedKIC: (0) Closure successful.
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER AddConstraintsToCurrentConformationMover - pin=======================
+protocols.constraint_movers.AddConstraintsToCurrentConformationMover: (0) Using SOG function
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER PeptideCyclizeMover - cyclize=======================
+protocols.cyclic_peptide.PeptideCyclizeMover: (0) The last and first residue to close are 12C & 1N
+protocols.rosetta_scripts.ParsedProtocol: (0) =======================BEGIN MOVER FastRelax - relax=======================
+protocols.relax.FastRelax: (0) CMD: repeat  25029.2  1.84055  0  0.55
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  25029.2  1.84055  0  0.55
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  24828.4  1.84055  0  0.022
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 74 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  24805.5  1.84055  0  0.022
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  24806.5  1.84055  0  0.02805
+protocols.relax.FastRelax: (0) CMD: min  25.7655  1.92306  0.167192  0.02805
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  25.7655  1.92306  0.167192  0.02805
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  34.9762  1.92306  0.167192  0.14575
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 67 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  33.3116  1.92306  0.167192  0.14575
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  33.8207  1.92306  0.167192  0.154
+protocols.relax.FastRelax: (0) CMD: min  33.3241  1.92582  0.171225  0.154
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  33.3241  1.92582  0.171225  0.154
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  42.5035  1.92582  0.171225  0.30745
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 67 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  42.5027  1.92582  0.171225  0.30745
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  43.2266  1.92582  0.171225  0.31955
+protocols.relax.FastRelax: (0) CMD: min  31.0946  2.07925  0.440138  0.31955
+protocols.relax.FastRelax: (0) CMD: coord_cst_weight  31.0946  2.07925  0.440138  0.31955
+protocols.relax.FastRelax: (0) CMD: scale:fa_rep  37.7239  2.07925  0.440138  0.55
+core.pack.task: (0) Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) built 60 rotamers at 12 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) CMD: repack  35.8177  2.07925  0.440138  0.55
+core.optimization.LineMinimizer: (0) Inaccurate G in step= 3.8147e-08 Deriv= -3.50003 Finite Diff= -0.0681702
+core.optimization.LineMinimizer: (0) Inaccurate G in step= 3.8147e-06 Deriv= -3.50003 Finite Diff= -0.0605787
+core.optimization.Minimizer: (0) Line search failed even after resetting Hessian; aborting at iter#1
+protocols.relax.FastRelax: (0) CMD: min  35.8177  2.07925  0.440138  0.55
+protocols.relax.FastRelax: (0) MRP: 0  35.8177  35.8177  2.07925  0.440138  
+protocols.relax.FastRelax: (0) CMD: accept_to_best  35.8177  2.07925  0.440138  0.55
+protocols.relax.FastRelax: (0) CMD: endrepeat  35.8177  2.07925  0.440138  0.55
+protocols::checkpoint: (0) Deleting checkpoints of FastRelax
+protocols.rosetta_scripts.ParsedProtocol: (0) setting status to success
+protocols.jd2.JobDistributor: (0) medium_0005 reported success in 1 seconds
+protocols.jd2.JobDistributor: (0) no more batches to process... 
+protocols.jd2.JobDistributor: (0) 5 jobs considered, 5 jobs attempted in 7 seconds
+basic.citation_manager.CitationManager: (0) 
+The following Rosetta modules were used during this run of Rosetta, and should be cited:
+
+rosetta_scripts Application's citation(s):
+Fleishman SJ, Leaver-Fay A, Corn JE, Strauch E-M, Khare SD, Koga N, Ashworth J, Murphy P, Richter F, Lemmon G, Meiler J, and Baker D.  (2011).  RosettaScripts: A Scripting Language Interface to the Rosetta Macromolecular Modeling Suite.  PLoS ONE 6(6):e20161.  doi: 10.1371/journal.pone.0020161.
+
+PeptideStubMover Mover's citation(s):
+*Bhardwaj G, *Mulligan VK, *Bahl G, Gilmore JM, Harvey PJ, Cheneval O, Buchko GW, Pulavarti SVSRK, Kaas Q, Eletsky A, Huang P-S, Johnsen PS, Greisen P Jr., Rocklin GJ, Song Y, Linsky TW, Watkins A, Rettie SA, Xu X, Carter LP, Bonneau R, Olson JM, Coutsias E, Correnti CE, Szyperski T, Craik DJ, and Baker D.  (2016).  Accurate de novo design of hyperstable constrained peptides.  Nature 538(7625):329-35.  doi: 10.1038/nature19791.  (*Co-primary authors.)
+
+GeneralizedKIC Mover's citation(s):
+*Bhardwaj G, *Mulligan VK, *Bahl G, Gilmore JM, Harvey PJ, Cheneval O, Buchko GW, Pulavarti SVSRK, Kaas Q, Eletsky A, Huang P-S, Johnsen PS, Greisen P Jr., Rocklin GJ, Song Y, Linsky TW, Watkins A, Rettie SA, Xu X, Carter LP, Bonneau R, Olson JM, Coutsias E, Correnti CE, Szyperski T, Craik DJ, and Baker D.  (2016).  Accurate de novo design of hyperstable constrained peptides.  Nature 538(7625):329-35.  doi: 10.1038/nature19791.  (*Co-primary authors.)
+
+FastRelax Mover's citation(s):
+*Tyka MD, *Keedy DA, André I, Dimaio F, Song Y, Richardson DC, Richardson JS, and Baker D.  (2011).  Alternate states of proteins revealed by detailed energy landscape mapping.  J Mol Biol 405(2):607-18.  doi: 10.1016/j.jmb.2010.11.008.  (*Co-primary authors.)
+
+Khatib F, Cooper S, Tyka MD, Xu K, Makedon I, Popovic Z, Baker D, and Players F.  (2011).  Algorithm discovery by protein folding game players.  Proc Natl Acad Sci USA 108(47):18949-53.  doi: 10.1073/pnas.1115898108.
+
+Maguire JB, Haddox HK, Strickland D, Halabiya SF, Coventry B, Griffin JR, Pulavarti SVSRK, Cummins M, Thieker DF, Klavins E, Szyperski T, DiMaio F, Baker D, and Kuhlman B.  (2021).  Perturbing the energy landscape for improved packing during computational protein design.  Proteins 89(4):436-449.  doi: 10.1002/prot.26030.
+
+

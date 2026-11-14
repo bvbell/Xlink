@@ -1,0 +1,7 @@
+stage:  relax + score, AMIDE half of array 51808648 -- 116 structures x 2 arms
+status: VOID -- see VOID.md here. The relax scorefunction left PeptideCyclizeMover's
+        atom_pair/angle/dihedral constraints at weight 0, so FastRelax ignored them and opened the
+        amide ring: 89 of 116 closures left the 2.05-2.45 A gate, worst 7.69 A.
+super:  ../20261113_relaxscore_amide_rerun/
+holds:  16 VOID__* work dirs (232 relaxed PDBs), 16 VOID_chunk_*.csv, and
+        VOID_relaxed_862_with_void_amide.csv -- the original 862-row merge before the split.

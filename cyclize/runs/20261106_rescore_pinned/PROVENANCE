@@ -1,0 +1,4 @@
+stage: rescore of 20261030_geomtest_50395153, pinned-residue fit
+out:    rescore.csv, 3750 rows -- the SELECTION SOURCE for every relax run (431 pass the
+        placement-independent gates)
+status: LIVE

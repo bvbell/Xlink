@@ -1,0 +1,49 @@
+##############################################################################################################
+#
+# Rosetta crash log. Please submit the contents of this file to http://crash.rosettacommons.org/
+# or use the script Rosetta/main/source/scripts/python/public/report_crashes.py
+#
+
+[START_CRASH_REPORT]
+[ROSETTA_VERSION]: 2020.20.post.dev+70.master.c3272bc
+[COMMIT_DATE]: 2020-05-20T18:57:50
+[APPLICATION]: rosetta_scripts.default.linuxgccrelease
+[MODE]: Release
+[EXTRAS]: default
+[OS]: GNU/Linux
+[COMPILER]: GCC version "4.8.5 20150623 (Red Hat 4.8.5-36)"
+[STDLIB]: libstdc++ version 20150623
+[START_OPTIONS]
+ -in:file:l=scripts/relax_smoke/loose__apj__medium__amide__loop7/score.list -out:overwrite -out:no_nstruct_label -out:mute=all -out:file:scorefile=score.sc -out:path:pdb=scripts/relax_smoke/loose__apj__medium__amide__loop7/relaxed/ -parser:protocol=score.xml -packing:ex1 -packing:ex2
+
+[END_OPTIONS]
+
+[START_BACKTRACE]: RAW_LIBC
+/home/groups/possu/working_build/200522_master/Rosetta/main/source/build/src/release/linux/3.10/64/x86/gcc/4.8/default/libcore.6.so(backtrace_string(int)+0x39) [0x7f78180e7949]
+/home/groups/possu/working_build/200522_master/Rosetta/main/source/build/src/release/linux/3.10/64/x86/gcc/4.8/default/libutility.so(utility::excn::Exception::Exception(char const*, int, std::string const&)+0x51) [0x7f7812c02691]
+/home/groups/possu/working_build/200522_master/Rosetta/main/source/build/src/release/linux/3.10/64/x86/gcc/4.8/default/libutility.so(utility::exit(char const*, int, std::string const&, int)+0xa5) [0x7f7812bca665]
+/home/groups/possu/working_build/200522_master/Rosetta/main/source/build/src/release/linux/3.10/64/x86/gcc/4.8/default/libbasic.so(basic::options::start_files()+0x10cb) [0x7f78138ad1bb]
+/home/groups/possu/working_build/200522_master/Rosetta/main/source/build/src/release/linux/3.10/64/x86/gcc/4.8/default/libprotocols.1.so(protocols::jd2::PDBJobInputter::fill_jobs(protocols::jd2::JobsContainer&)+0x62) [0x7f78188397e2]
+/home/groups/possu/working_build/200522_master/Rosetta/main/source/build/src/release/linux/3.10/64/x86/gcc/4.8/default/libprotocols.1.so(protocols::jd2::JobDistributor::get_job_list_from_job_inputter()+0xce) [0x7f7818816d6e]
+/home/groups/possu/working_build/200522_master/Rosetta/main/source/build/src/release/linux/3.10/64/x86/gcc/4.8/default/libprotocols.1.so(protocols::jd2::JobDistributor::init_jd()+0x169) [0x7f7818817039]
+/home/groups/possu/working_build/200522_master/Rosetta/main/source/build/src/release/linux/3.10/64/x86/gcc/4.8/default/libprotocols.1.so(protocols::jd2::JobDistributor::JobDistributor()+0xc3) [0x7f78188189d3]
+/home/groups/possu/working_build/200522_master/Rosetta/main/source/build/src/release/linux/3.10/64/x86/gcc/4.8/default/libprotocols.1.so(protocols::jd2::FileSystemJobDistributor::FileSystemJobDistributor()+0x14) [0x7f781880b244]
+/home/groups/possu/working_build/200522_master/Rosetta/main/source/build/src/release/linux/3.10/64/x86/gcc/4.8/default/libprotocols.1.so(protocols::jd2::JobDistributorFactory::create_job_distributor()+0x17f) [0x7f781881c75f]
+/home/groups/possu/working_build/200522_master/Rosetta/main/source/build/src/release/linux/3.10/64/x86/gcc/4.8/default/libprotocols.1.so(protocols::jd2::JobDistributor::get_instance()+0xd4) [0x7f7818815134]
+rosetta_scripts.default.linuxgccrelease() [0x4042aa]
+/lib64/libc.so.6(__libc_start_main+0xf5) [0x7f7810927555]
+rosetta_scripts.default.linuxgccrelease() [0x404664]
+
+[END_BACKTRACE]
+
+[FILE]: src/basic/options/util.cc
+[LINE]: 70
+[START_MESSAGE]
+[ ERROR ] UtilityExitException
+ERROR: Unable to open list file: scripts/relax_smoke/loose__apj__medium__amide__loop7/score.list
+
+
+
+[END_MESSAGE]
+[END_CRASH_REPORT]
+

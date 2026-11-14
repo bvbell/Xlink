@@ -1,0 +1,23 @@
+<ROSETTASCRIPTS>
+  <SCOREFXNS>
+    <ScoreFunction name="sfxn" weights="ref2015"/>
+    <ScoreFunction name="sfxn_cst" weights="ref2015">
+      <Reweight scoretype="coordinate_constraint" weight="1.0"/>
+    </ScoreFunction>
+  </SCOREFXNS>
+  <MOVERS>
+    <VirtualRoot name="vroot" removable="true"/>
+    <AddConstraints name="addcst">
+      <CoordinateConstraintGenerator name="coordgen" sd="0.5" ca_only="true"/>
+    </AddConstraints>
+    <FastRelax name="relax" scorefxn="sfxn_cst" repeats="3"/>
+    <RemoveConstraints name="rmcst" constraint_generators="coordgen"/>
+  </MOVERS>
+  <PROTOCOLS>
+    <Add mover="vroot"/>
+    <Add mover="addcst"/>
+    <Add mover="relax"/>
+    <Add mover="rmcst"/>
+  </PROTOCOLS>
+  <OUTPUT scorefxn="sfxn"/>
+</ROSETTASCRIPTS>

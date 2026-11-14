@@ -1,0 +1,3 @@
+stage: reproduction of the apj/medium build failure
+cause:  GenKIC loop_bump_check rejecting on external clash from the cis junction
+status: diagnostic, resolved -- fix_balanced/fix_cside candidates were never needed

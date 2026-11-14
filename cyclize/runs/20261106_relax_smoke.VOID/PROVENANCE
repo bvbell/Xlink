@@ -1,0 +1,2 @@
+stage: relax_rescore smoke test (amide)
+status: VOID -- amide, and predates the 2026-11-13 constraint-weight fix

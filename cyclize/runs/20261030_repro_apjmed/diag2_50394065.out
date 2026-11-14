@@ -1,0 +1,23 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) devel   2) math
+######## A. debug bump reasons (apj medium, 30 attempts) ########
+exit=1
+    162  filter failed due to external clash between loop that was closed and the rest of the structure.
+      2 ---------------------------------------------------------------
+      2 
+      1 [ ERROR ]: Error(s) were encountered when running jobs.
+      1 Check the output further up for additional error messages.
+      1 1 jobs failed;
+######## B. raw genkic solutions apj medium, NO bump, NO relax (nstruct 10) ########
+exit=0 pdbs=10
+######## C. raw genkic solutions uor medium, WITH bump, NO relax (nstruct 10) ########
+exit=0 pdbs=10
+######## FIX TEST fix_balanced (apj medium, bump check ON, nstruct 5) ########
+exit=0 pdbs=5
+0
+######## FIX TEST fix_cside (apj medium, bump check ON, nstruct 5) ########
+exit=0 pdbs=5
+0
+=== DONE ===

@@ -1,0 +1,44 @@
+##############################################################################################################
+#
+# Rosetta crash log. Please submit the contents of this file to http://crash.rosettacommons.org/
+# or use the script Rosetta/main/source/scripts/python/public/report_crashes.py
+#
+
+[START_CRASH_REPORT]
+[ROSETTA_VERSION]: 2024.09+release.06b3cf8
+[COMMIT_DATE]: 2024-03-07T14:59:22.624665
+[APPLICATION]: rosetta_scripts.default.linuxgccrelease
+[MODE]: Release
+[EXTRAS]: mpi (OpenMPI 4.1.6) 
+[OS]: GNU/Linux
+[COMPILER]: GCC version "12.1.0"
+[STDLIB]: libstdc++ version 20220506
+[START_OPTIONS]
+ -in:ignore_unrecognized_res -in:file:s=/scratch/users/bvbell/xlink/apj_complex_relaxed.pdb -out:overwrite -out:nstruct=5 -out:mute=all -out:file:scorefile=/scratch/users/bvbell/xlink/cyclize/scripts/geom_test/apj__short__base__ss/short__ssapp__CYD-DCYD/score.sc -out:path:pdb=/scratch/users/bvbell/xlink/cyclize/scripts/geom_test/apj__short__base__ss/short__ssapp__CYD-DCYD/ -parser:protocol=/scratch/users/bvbell/xlink/cyclize/scripts/geom_test/apj__short__base__ss/short__ssapp__CYD-DCYD/build.xml
+
+[END_OPTIONS]
+
+[START_BACKTRACE]: RAW_LIBC
+/share/software/user/open/rosetta/3.14/bin/../lib/libutility.so(utility::save_crash_report(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)+0x23) [0x7f3f9fe6c3c3]
+/share/software/user/open/rosetta/3.14/bin/../lib/libutility.so(+0x19e7a5) [0x7f3f9fcab7a5]
+/share/software/user/open/gcc/12.4.0/lib64/libstdc++.so.6(+0xa7c26) [0x7f3f9ce47c26]
+/share/software/user/open/gcc/12.4.0/lib64/libstdc++.so.6(+0xa7c91) [0x7f3f9ce47c91]
+/share/software/user/open/gcc/12.4.0/lib64/libstdc++.so.6(__cxa_rethrow+0x47) [0x7f3f9ce47f27]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(+0x2f9db0) [0x7f3fa63c5db0]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::jd2::JobDistributor::run_one_job(std::shared_ptr<protocols::moves::Mover>&, long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned long&, unsigned long&, bool)+0x219c) [0x7f3fa6a25f8c]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::jd2::JobDistributor::go_main(std::shared_ptr<protocols::moves::Mover>)+0x20d) [0x7f3fa6a26eed]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::jd2::FileSystemJobDistributor::go(std::shared_ptr<protocols::moves::Mover>)+0x44) [0x7f3fa6a0d284]
+rosetta_scripts.default.linuxgccrelease() [0x4043cb]
+/lib64/libc.so.6(__libc_start_main+0xf5) [0x7f3f9c4d4555]
+rosetta_scripts.default.linuxgccrelease() [0x4045cd]
+
+[END_BACKTRACE]
+
+[FILE]: St12out_of_range
+[LINE]: 0
+[START_MESSAGE]
+map::at
+
+[END_MESSAGE]
+[END_CRASH_REPORT]
+

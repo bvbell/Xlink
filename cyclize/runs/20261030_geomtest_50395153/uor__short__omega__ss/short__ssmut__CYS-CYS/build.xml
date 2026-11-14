@@ -1,0 +1,35 @@
+<ROSETTASCRIPTS>
+  <SCOREFXNS>
+    <ScoreFunction name="sfxn" weights="ref2015"/>
+    <ScoreFunction name="sfxn_cst" weights="ref2015">
+      <Reweight scoretype="atom_pair_constraint" weight="1.0"/>
+      <Reweight scoretype="angle_constraint" weight="1.0"/>
+      <Reweight scoretype="dihedral_constraint" weight="1.0"/>
+    </ScoreFunction>
+  </SCOREFXNS>
+  <RESIDUE_SELECTORS>
+    <Index name="first" resnums="1"/>
+    <Index name="last" resnums="8"/>
+    <Index name="motif" resnums="1-8"/>
+  </RESIDUE_SELECTORS>
+  <MOVERS>
+    <MutateResidue name="mut1" target="1" new_res="CYS" preserve_atom_coords="0"/>
+    <MutateResidue name="mut8" target="8" new_res="CYS" preserve_atom_coords="0"/>
+    <AddConstraintsToCurrentConformationMover name="pin" use_distance_cst="0" coord_dev="0.5" residue_selector="motif" CA_only="1"/>
+    <ForceDisulfides name="cyclize" disulfides="1:8"/>
+    <FastRelax name="relax" scorefxn="sfxn_cst" repeats="1">
+      <MoveMap name="mm" bb="0" chi="0" jump="0">
+        <Span begin="1" end="1" bb="0" chi="1"/>
+        <Span begin="8" end="8" bb="0" chi="1"/>
+      </MoveMap>
+    </FastRelax>
+  </MOVERS>
+  <PROTOCOLS>
+    <Add mover="mut1"/>
+    <Add mover="mut8"/>
+    <Add mover="pin"/>
+    <Add mover="cyclize"/>
+    <Add mover="relax"/>
+  </PROTOCOLS>
+  <OUTPUT scorefxn="sfxn"/>
+</ROSETTASCRIPTS>

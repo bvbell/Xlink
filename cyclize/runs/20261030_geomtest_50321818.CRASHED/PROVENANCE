@@ -1,0 +1,4 @@
+stage: geometry test, FIRST attempt
+job:    array 50321818 -- VOID. Every task exited 0 having built nothing.
+cause:  -s pointed at the two-chain complex, not the excised scaffold; GenKIC walked off the graph
+status: CRASHED, kept for the crash logs. Do not read a COMPLETED geom_test as a result.

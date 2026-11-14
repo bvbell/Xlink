@@ -1,0 +1,68 @@
+<ROSETTASCRIPTS>
+  <SCOREFXNS>
+    <ScoreFunction name="sfxn" weights="ref2015"/>
+    <ScoreFunction name="sfxn_cst" weights="ref2015">
+      <Reweight scoretype="atom_pair_constraint" weight="1.0"/>
+      <Reweight scoretype="angle_constraint" weight="1.0"/>
+      <Reweight scoretype="dihedral_constraint" weight="1.0"/>
+    </ScoreFunction>
+  </SCOREFXNS>
+  <RESIDUE_SELECTORS>
+    <Index name="first" resnums="1"/>
+    <Index name="last" resnums="10"/>
+    <Index name="motif" resnums="2-9"/>
+  </RESIDUE_SELECTORS>
+  <MOVERS>
+    <PeptideStubMover name="build">
+      <Prepend resname="DCYS:disulfide" anchor_rsd="1"/>
+      <Append resname="CYD" anchor_rsd="9"/>
+    </PeptideStubMover>
+    <DeclareBond name="declare" res1="10" atom1="SG" res2="1" atom2="SG" add_termini="0"/>
+    <GeneralizedKIC name="genkic" closure_attempts="2000" stop_when_n_solutions_found="1"
+                    selector="lowest_energy_selector" selector_scorefunction="sfxn">
+      <AddResidue res_index="10"/>
+      <AddResidue res_index="1"/>
+      <AddResidue res_index="2"/>
+      <AddResidue res_index="3"/>
+      <AddResidue res_index="4"/>
+      <SetPivots res1="10" atom1="CA" res2="2" atom2="CA" res3="4" atom3="CA"/>
+      <CloseBond prioratom_res="10" prioratom="CB" res1="10" atom1="SG" res2="1" atom2="SG" followingatom_res="1" followingatom="CB" bondlength="2.05" angle1="103.0" angle2="103.0" randomize_flanking_torsions="true"/>
+      <AddPerturber effect="randomize_backbone_by_rama_prepro">
+        <AddResidue index="2"/>
+        <AddResidue index="3"/>
+        <AddResidue index="4"/>
+      </AddPerturber>
+      <AddPerturber effect="randomize_dihedral">
+        <AddAtoms res1="10" atom1="SG" res2="1" atom2="SG"/>
+      </AddPerturber>
+      <AddPerturber effect="randomize_dihedral">
+        <AddAtoms res1="10" atom1="CB" res2="10" atom2="SG"/>
+        <AddAtoms res1="10" atom1="CA" res2="10" atom2="CB"/>
+        <AddAtoms res1="1" atom1="CB" res2="1" atom2="SG"/>
+        <AddAtoms res1="1" atom1="CA" res2="1" atom2="CB"/>
+      </AddPerturber>
+      <AddPerturber effect="randomize_dihedral">
+        <AddAtoms res1="10" atom1="N" res2="10" atom2="CA"/>
+        <AddAtoms res1="1" atom1="CA" res2="1" atom2="C"/>
+      </AddPerturber>
+      <AddFilter type="loop_bump_check"/>
+    </GeneralizedKIC>
+    <AddConstraintsToCurrentConformationMover name="pin" use_distance_cst="0" coord_dev="0.5" residue_selector="motif" CA_only="1"/>
+    <ForceDisulfides name="cyclize" disulfides="1:10"/>
+    <FastRelax name="relax" scorefxn="sfxn_cst" repeats="1">
+      <MoveMap name="mm" bb="0" chi="0" jump="0">
+        <Span begin="1" end="4" bb="1" chi="1"/>
+        <Span begin="10" end="10" bb="1" chi="1"/>
+      </MoveMap>
+    </FastRelax>
+  </MOVERS>
+  <PROTOCOLS>
+    <Add mover="build"/>
+    <Add mover="declare"/>
+    <Add mover="genkic"/>
+    <Add mover="pin"/>
+    <Add mover="cyclize"/>
+    <Add mover="relax"/>
+  </PROTOCOLS>
+  <OUTPUT scorefxn="sfxn"/>
+</ROSETTASCRIPTS>

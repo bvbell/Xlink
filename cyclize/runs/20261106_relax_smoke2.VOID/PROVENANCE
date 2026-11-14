@@ -1,0 +1,3 @@
+stage: relax_rescore smoke test, second attempt (amide)
+status: VOID -- amide, and predates the 2026-11-13 constraint-weight fix
+note:   source of the inspect_relax_20261110 before/after pair

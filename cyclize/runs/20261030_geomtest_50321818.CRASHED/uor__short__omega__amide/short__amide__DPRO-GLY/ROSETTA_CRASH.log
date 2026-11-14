@@ -1,0 +1,53 @@
+##############################################################################################################
+#
+# Rosetta crash log. Please submit the contents of this file to http://crash.rosettacommons.org/
+# or use the script Rosetta/main/source/scripts/python/public/report_crashes.py
+#
+
+[START_CRASH_REPORT]
+[ROSETTA_VERSION]: 2024.09+release.06b3cf8
+[COMMIT_DATE]: 2024-03-07T14:59:22.624665
+[APPLICATION]: rosetta_scripts.default.linuxgccrelease
+[MODE]: Release
+[EXTRAS]: mpi (OpenMPI 4.1.6) 
+[OS]: GNU/Linux
+[COMPILER]: GCC version "12.1.0"
+[STDLIB]: libstdc++ version 20220506
+[START_OPTIONS]
+ -in:ignore_unrecognized_res -in:file:s=/scratch/users/bvbell/xlink/uor_complex_relaxed.pdb -out:overwrite -out:nstruct=5 -out:mute=all -out:file:scorefile=/scratch/users/bvbell/xlink/cyclize/scripts/geom_test/uor__short__omega__amide/short__amide__DPRO-GLY/score.sc -out:path:pdb=/scratch/users/bvbell/xlink/cyclize/scripts/geom_test/uor__short__omega__amide/short__amide__DPRO-GLY/ -parser:protocol=/scratch/users/bvbell/xlink/cyclize/scripts/geom_test/uor__short__omega__amide/short__amide__DPRO-GLY/build.xml
+
+[END_OPTIONS]
+
+[START_BACKTRACE]: RAW_LIBC
+/share/software/user/open/rosetta/3.14/bin/../lib/libutility.so(utility::save_crash_report(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)+0x23) [0x7f95ab43a3c3]
+/share/software/user/open/rosetta/3.14/bin/../lib/libutility.so(utility::signal_handler(int)+0xd4) [0x7f95ab43a4d4]
+/lib64/libc.so.6(+0x36400) [0x7f95a7ab6400]
+/share/software/user/open/rosetta/3.14/bin/../lib/libcore.2.so(core::conformation::get_chemical_root_and_anchor_atomnos(core::conformation::Residue const&, core::conformation::Residue const&, unsigned long&, unsigned long&)+0x40) [0x7f95acdefd70]
+/share/software/user/open/rosetta/3.14/bin/../lib/libcore.2.so(core::conformation::get_residue_connections(core::conformation::Residue const&, core::kinematics::FoldTree const&, utility::vector1<std::shared_ptr<core::conformation::Residue const>, std::allocator<std::shared_ptr<core::conformation::Residue const> > > const&, core::id::BondID&, utility::vector1<core::id::BondID, std::allocator<core::id::BondID> >&)+0x88) [0x7f95acdf01e8]
+/share/software/user/open/rosetta/3.14/bin/../lib/libcore.2.so(core::conformation::replace_residue_in_atom_tree(core::conformation::Residue const&, core::kinematics::FoldTree const&, utility::vector1<std::shared_ptr<core::conformation::Residue const>, std::allocator<std::shared_ptr<core::conformation::Residue const> > > const&, core::kinematics::AtomTree&)+0x6a) [0x7f95ace039da]
+/share/software/user/open/rosetta/3.14/bin/../lib/libcore.2.so(core::conformation::insert_residue_into_atom_tree(core::conformation::Residue const&, core::kinematics::FoldTree const&, utility::vector1<std::shared_ptr<core::conformation::Residue const>, std::allocator<std::shared_ptr<core::conformation::Residue const> > > const&, core::kinematics::AtomTree&)+0x241) [0x7f95ace04351]
+/share/software/user/open/rosetta/3.14/bin/../lib/libcore.2.so(core::conformation::Conformation::append_residue(core::conformation::Residue const&, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, core::id::NamedAtomID, bool, bool)+0x169) [0x7f95acda6279]
+/share/software/user/open/rosetta/3.14/bin/../lib/libcore.2.so(core::conformation::Conformation::append_residue_by_bond(core::conformation::Residue const&, bool, int, unsigned long, int, bool, bool)+0x484) [0x7f95acda7154]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols_a.6.so(protocols::generalized_kinematic_closure::GeneralizedKIC::addloopgeometry(core::pose::Pose&, core::pose::Pose const&, bool, utility::vector1<std::pair<unsigned long, unsigned long>, std::allocator<std::pair<unsigned long, unsigned long> > >&)+0x55f) [0x7f95b8e92fbf]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols_a.6.so(protocols::generalized_kinematic_closure::GeneralizedKIC::apply(core::pose::Pose&)+0x10f) [0x7f95b8e9e1df]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::rosetta_scripts::ParsedProtocol::apply_mover(core::pose::Pose&, protocols::rosetta_scripts::ParsedProtocol::ParsedProtocolStep const&)+0x1f1) [0x7f95b1e6c8d1]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::rosetta_scripts::ParsedProtocol::apply_step(core::pose::Pose&, protocols::rosetta_scripts::ParsedProtocol::ParsedProtocolStep const&, bool)+0x16) [0x7f95b1e6cdc6]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::rosetta_scripts::ParsedProtocol::sequence_protocol(core::pose::Pose&, __gnu_cxx::__normal_iterator<protocols::rosetta_scripts::ParsedProtocol::ParsedProtocolStep const*, std::vector<protocols::rosetta_scripts::ParsedProtocol::ParsedProtocolStep, std::allocator<protocols::rosetta_scripts::ParsedProtocol::ParsedProtocolStep> > >)+0x40) [0x7f95b1e6d5a0]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::rosetta_scripts::ParsedProtocol::apply(core::pose::Pose&)+0x11e) [0x7f95b1e6f04e]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::jd2::JobDistributor::run_one_job(std::shared_ptr<protocols::moves::Mover>&, long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned long&, unsigned long&, bool)+0x219c) [0x7f95b1ff3f8c]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::jd2::JobDistributor::go_main(std::shared_ptr<protocols::moves::Mover>)+0x20d) [0x7f95b1ff4eed]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::jd2::FileSystemJobDistributor::go(std::shared_ptr<protocols::moves::Mover>)+0x44) [0x7f95b1fdb284]
+rosetta_scripts.default.linuxgccrelease() [0x4043cb]
+/lib64/libc.so.6(__libc_start_main+0xf5) [0x7f95a7aa2555]
+rosetta_scripts.default.linuxgccrelease() [0x4045cd]
+
+[END_BACKTRACE]
+
+[FILE]: SIGSEGV
+[LINE]: 11
+[START_MESSAGE]
+Segmentation Fault
+
+[END_MESSAGE]
+[END_CRASH_REPORT]
+

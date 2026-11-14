@@ -38,7 +38,7 @@ ml biology rosetta/3.14
 
 CYC=/scratch/users/bvbell/xlink/cyclize
 ROOT=/scratch/users/bvbell/xlink
-WORK=$CYC/scripts/relax_inputs
+WORK=${WORK:-$CYC/runs/20261030_relaxinputs_50326999}
 mkdir -p "$WORK" "$CYC/logs"
 
 TARGETS=("apj $ROOT/apj_complex.pdb" "uor $ROOT/uor_complex.pdb")
