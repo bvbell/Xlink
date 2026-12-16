@@ -3,8 +3,18 @@
 #SBATCH --time=04:00:00
 #SBATCH --mem=8G
 #SBATCH --cpus-per-task=1
+#SBATCH --partition=normal,possu,owners
+#SBATCH --requeue
 #SBATCH --array=0-51
 #SBATCH --output=/scratch/users/bvbell/xlink/cyclize/logs/relax_rescore_%A_%a.out
+#
+# PARTITIONS. normal,possu,owners -- Slurm takes whichever can start the task first. `owners` is
+# PREEMPTIBLE: a task there can be killed at any moment for the node's owner. --requeue is what
+# makes that safe, and it is safe only because a chunk is idempotent: run_chunk writes
+# relaxed/<label>_<idx>/ and chunk_%04d.csv keyed on the chunk index, so a requeued task overwrites
+# its own partial output and nothing else. It restarts from zero, though -- a preemption at 2 h
+# costs the whole 2 h -- which is the argument for keeping --per-chunk at 20 rather than raising it.
+# Never widen this to a fresh WORK dir on a requeue; the index is the key to the overwrite.
 #
 # Relax the geometry test's chemically-sound structures against the receptor and rescore them, in
 # two restraint arms. This is the step the project has never taken: every interface number on disk

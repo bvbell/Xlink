@@ -3,7 +3,12 @@
 #SBATCH --time=03:00:00
 #SBATCH --mem=8G
 #SBATCH --cpus-per-task=1
+#SBATCH --partition=normal,possu,owners
+#SBATCH --requeue
 #SBATCH --output=/scratch/users/bvbell/xlink/cyclize/logs/rescore_geom_test_%j.out
+#
+# `owners` is preemptible. This job is a single pass that writes rescore.csv only at the end, so a
+# requeue simply redoes the ~72 min from the start -- no partial output to clean up.
 #
 # Run the FULL production gate over a geometry-test build tree and write rescore.csv -- the
 # selection source relax_rescore.py --plan reads. The 2026-11-06 run of this did the 20261030
