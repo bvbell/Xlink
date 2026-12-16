@@ -50,6 +50,11 @@ def variant_index(target, scaffold, arm):
     kw = {}
     if 'target_loop' in ARMS[arm]:
         kw['target_loop'] = ARMS[arm]['target_loop']
+    # Must match run_geometry_test's enumeration exactly, as relax_rescore.context() already does:
+    # the i1 cohort sweeps i+1 instead of using TURN_SEEDS, so without this every i1 variant dir
+    # misses `idx` and is silently skipped -- the rescore would write 0 rows for the whole tree.
+    if cfg.get('redesign_i1'):
+        kw['seeds'] = variants.sweep_seeds()
     out = {}
     for v in variants.enumerate_variants(scaffold, motif, scan, **kw):
         try:
