@@ -1,0 +1,13 @@
+stage:  relax + score, AMIDE half RE-RUN with the cyclize ring constraints actually scored
+in:     ../20261030_geomtest_50395153 + ../20261106_rescore_pinned (chunks.json identical to
+        51808648's, so chunk indices mean the same thing and the tables concatenate)
+scope:  the 16 amide chunks only (0,8-13,23,26,34-39,49) = 232 structure-scorings. ssapp unaffected.
+fix:    interface.xml() now reweights atom_pair_constraint, angle_constraint and
+        dihedral_constraint to 1.0 alongside coordinate_constraint. InterfaceAnalyzer and Ddg still
+        use plain ref2015, so reported energies are unchanged in kind.
+smoke:  chunk 10 (n=4) ran 2026-11-13 -- closures 2.243/2.250/2.213/2.247 against an ideal 2.25,
+        omega 11-22 deg, 0 cis. Paired against the void run the same 4 went 2.179/2.883/2.908/2.005.
+status: FINAL -- all 16 chunks landed (15 from array 52280090, chunk 10 from the 2026-11-13
+        smoke, which is a legitimate member: chunks.json gives it 4 items). --collect ran
+        2026-12-16 and wrote relaxed.csv, 232 rows = 116 structures x 2 arms (apj 110, uor 6),
+        matching the planned scope exactly.
