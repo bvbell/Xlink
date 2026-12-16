@@ -60,7 +60,10 @@ ARM_SD = {'loose': None, 'tight': 0.1}      # None -> uniform RELAX_SD, interfac
 # A `.VOID` / `.SUPERSEDED` / `.CRASHED` suffix on a run dir is its status; each carries a
 # PROVENANCE file naming the command, its inputs and its job id.
 RUNS = os.path.join(CYC, 'runs')
-OUT = os.path.join(RUNS, '20261113_relaxscore_amide_rerun')
+# Default --out. It points at the LIVE run, never at a finished one: the amide re-run this
+# used to name is now 20261113_relaxscore_amide_rerun.FINAL, and a default that resolves to a
+# .FINAL tree would let an --out-less invocation overwrite a deliverable in place.
+OUT = os.path.join(RUNS, '20261216_relaxscore_i1')
 # The input tree. This was hardcoded with no flag, which made it the one invisible coupling in the
 # chain: the relax silently reads whatever build output sits here.
 GEOM_TEST = os.path.join(RUNS, '20261030_geomtest_50395153')

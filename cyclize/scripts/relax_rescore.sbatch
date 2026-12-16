@@ -5,7 +5,13 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --partition=normal,possu,owners
 #SBATCH --requeue
-#SBATCH --array=0-51
+#SBATCH --array=0
+#
+# ALWAYS pass --array explicitly: `sbatch --array=0-$N ...`, where N comes from the plan that
+# `relax_rescore.py --plan` just printed. The chunk count is data, not a constant -- it was 52
+# for the 431 cohort and is different for every selection since. The default here is a single
+# task on purpose: a bare `sbatch` should waste one slot, not submit 52 tasks that exit
+# "chunk N out of range" against a shorter chunks.json.
 #SBATCH --output=/scratch/users/bvbell/xlink/cyclize/logs/relax_rescore_%A_%a.out
 #
 # PARTITIONS. normal,possu,owners -- Slurm takes whichever can start the task first. `owners` is
@@ -89,8 +95,17 @@ CYC=/scratch/users/bvbell/xlink/cyclize
 # chunk index against an existing WORK overwrites that chunk's CSV and relaxed/*.pdb in place, so
 # point a re-run at a NEW dir. One directory, one status: 51808648's ssapp half is FINAL in
 # runs/20261110_relaxscore_ssapp_51808648.FINAL/, its amide half is void and lives separately in
-# runs/20261110_relaxscore_amide_51808648.VOID/. This default is the amide re-run replacing it.
-WORK=${WORK:-$CYC/runs/20261113_relaxscore_amide_rerun}
+# runs/20261110_relaxscore_amide_51808648.VOID/.
+# Default WORK. Points at the LIVE run; the amide re-run it used to name is .FINAL now, and a
+# default resolving to a .FINAL tree would let a bare `sbatch` overwrite a deliverable.
+WORK=${WORK:-$CYC/runs/20261216_relaxscore_i1}
+# The build tree the structures are READ from. relax_rescore.py has had a --geom-test flag since
+# the hardcoded default was called out as the chain's one invisible coupling, but this script never
+# passed it, so every array ran against 20261030_geomtest_50395153 whatever WORK said. That is
+# silent for a same-tree re-run and fatal for a different cohort: the i1 cells live under
+# apj_i1__<scaffold>__<arm>__amide, which does not exist in the 20261030 tree, so run_chunk would
+# have built src_dir paths that match nothing. WORK and GEOM_TEST must be set together.
+GEOM_TEST=${GEOM_TEST:-$CYC/runs/20261113_geomtest_i1}
 mkdir -p "$WORK" "$CYC/logs"
 cd "$CYC"
 
@@ -100,5 +115,8 @@ if [ ! -f "$WORK/chunks.json" ]; then
 fi
 
 echo "=== chunk $SLURM_ARRAY_TASK_ID on $(hostname) $(date) ==="
-python3 "$CYC/scripts/relax_rescore.py" --chunk "$SLURM_ARRAY_TASK_ID" --out "$WORK"
+echo "    work $WORK"
+echo "    tree $GEOM_TEST"
+python3 "$CYC/scripts/relax_rescore.py" --chunk "$SLURM_ARRAY_TASK_ID" --out "$WORK" \
+        --geom-test "$GEOM_TEST"
 echo "=== exit $? $(date) ==="

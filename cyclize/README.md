@@ -159,6 +159,31 @@ Reproduce with `python3 scripts/degeneracy.py apj uor apj_i1 uor_i1 --csv-dir=sc
 cross-variant block at the end of each target is the relevant one, and the CSVs it writes now cover
 all four targets.
 
+#### The rebuilt i1 cohort (2026-12-16)
+
+The 2026-10-29 numbers above come from `runs/20261029_designs_*_i1.VOID/`, which predates the
+anchor-junction fix and `omega_trans`. The cohort was **rebuilt**, not rescored, as array 52281659
+into `runs/20261113_geomtest_i1/`: 8 cells (2 targets x 2 scaffolds x {omega, loop7}), amide only,
+1050 structures each. The rebuild **reproduces the inertness conclusion independently** — on
+`apj_i1/short/omega`, 683 structures that pass the placement-independent gates collapse to 37
+conformations at 1.0 A, all 21 identities still represented, median basin 19 structures. So the
+finding survives the fix that voided the designs it was first measured on.
+
+The rebuild also looks *better* than the parent cohort, which is the result the sweep was actually
+for: seed-handedness failures fall from 339/600 to 73/1050 and cis bonds from 562 to 0, and
+intrinsic validity reaches 71.5% on `apj_i1/short/omega`.
+
+**`uor_i1` is not interpretable yet.** It carries defect B (D-PHE106 survives the input relax, see
+below), and both its omega cells produced **0** valid structures; its only non-empty cells are
+loop7 (183 and 138 valid). It was built for symmetry with `apj_i1`, and it stays unreadable until
+the input model is repaired.
+
+Downstream, the i1 branch is relaxed from **representatives, not from every passer** —
+`scripts/representatives_rescore.py`, one structure per cluster, emitting `rescore.csv`'s own
+schema so `relax_rescore.py --plan` consumes it unchanged. That is what makes the inertness finding
+pay: the relax cost drops ~18x without losing an identity. It also means **i1 counts are not
+comparable to the 431 cohort's**, which was relaxed without the reduction.
+
 ## What the sampling actually does, and what it cannot
 
 Measured during development on apj/long; these are the non-obvious results worth keeping:
