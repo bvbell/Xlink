@@ -106,7 +106,15 @@ inputs and therefore starting at the build:
           ↓  relaxed.csv, 672 rows = 336 representatives x 2 arms
           ↓  torsion.csv       peptide-only omega + rama_prepro (peptide_torsion.py)
           ↓  selected.csv      clean in BOTH arms, ranked (analyze_relax.py)
+          ↓  sequences.csv     peptide sequences of the 64 (selected_sequences.py)
+          ↓  recommended.csv + fig_sequences.png + i1_relax_results.pptx (make_deck.py)
 ```
+
+**`structure` is not a unique key.** Both targets use the `short` scaffold and the same variant
+naming, so e.g. `short__amide__DVAL-GLY__short_0045` exists in *both* the `apj_i1` and `uor_i1`
+trees and appears twice in `selected.csv`. Always key on `(target, scaffold, build_arm, structure)`.
+Globbing a relaxed PDB by structure name alone silently picks whichever label dir sorts first — it
+mislabelled 7 of 64 sequences before `selected_sequences.py` was made target-aware.
 
 **The i1 relax is FINAL (2026-12-17).** 38/38 chunks exit 0, 672/672 rows, no `post_error`, 1344
 PDBs. It was submitted `--partition=possu --qos=high_p` because the possu *account* was over the
