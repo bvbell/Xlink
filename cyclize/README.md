@@ -176,8 +176,23 @@ both its omega cells produced **0** valid structures; its only non-empty cells a
 Downstream, the i1 branch is relaxed from **representatives, not from every passer** —
 `scripts/representatives_rescore.py`, one structure per cluster, emitting `rescore.csv`'s own schema
 so `relax_rescore.py --plan` consumes it unchanged. That is what makes the inertness finding pay: the
-relax cost drops ~18x without losing an identity. It also means **i1 counts are not comparable to the
+relax cost drops without losing an identity. It also means **i1 counts are not comparable to the
 431 cohort's**, which was relaxed without the reduction.
+
+**The reduction is 4.4x over the cohort, not the 18.5x that `apj_i1/short/omega` suggests** — 1472
+selected structures to 336 representatives, 188 of them singletons. Degeneracy is extremely uneven
+and `short/omega` is the outlier, so sizing any future run from one cell will underestimate it:
+
+| cell | selected | representatives | cut |
+| --- | --- | --- | --- |
+| `apj_i1/short/omega` | 683 | 37 | 18.5x |
+| `apj_i1/short/loop7` | 514 | 121 | 4.2x |
+| `apj_i1/medium/loop7` | 168 | 117 | 1.4x |
+| `uor_i1/short/loop7` | 79 | 38 | 2.1x |
+| `uor_i1/medium/loop7` | 28 | 23 | 1.2x |
+
+`loop7` releases more of the motif to GenKIC than `omega` does, so it samples a genuinely wider
+conformational space and collapses far less. The cheap cell is the one that was measured first.
 
 ## What the sampling actually does, and what it cannot
 
@@ -585,6 +600,104 @@ prints. The sbatch defaults to a single task on purpose: the chunk count is data
 `--collect` merges the per-chunk CSVs into `relaxed.csv`. Both scripts run on
 `normal,possu,owners` with `--requeue`; `owners` is preemptible and a requeued chunk restarts from
 zero, overwriting its own output keyed on the chunk index.
+
+### The first two-arm result (i1 cohort, array 56134609, 2026-12-17)
+
+**`scripts/analyze_relax.py` is the reader for this.** It applies `validate.py`'s own thresholds to
+the `post_*` columns, pairs the arms, weights by cluster size and writes `selected.csv`.
+
+**The rigid motif-receptor clash gate was over-rejecting, and now there is a number for it.**
+336 representatives, both arms, every row scored:
+
+| | basins | | designs | |
+| --- | ---: | ---: | ---: | ---: |
+| **both arms clear** | **116** | 34.5% | **478** | 32.5% |
+| `loose` only | 17 | 5.1% | 75 | 5.1% |
+| `tight` only | 10 | 3.0% | 21 | 1.4% |
+| neither | 193 | 57.4% | 898 | 61.0% |
+
+A third of the structures the rigid gate rejected clear the receptor after a restrained relax **while
+the pharmacophore stays put** — motif drift in the `tight` arm is 0.041 Å median, 0.266 Å worst. Only
+5.1% are `loose`-only, i.e. cleared by sliding the motif, so the two arms mostly agree and the
+cheap-escape worry turns out to be small. This supersedes the n=2 smoke evidence (0.77→2.88,
+0.36→2.54 Å); it is n=336, and it says the clash is usually a placement artifact.
+
+The arms did what they were built to do: `loose` lets the motif move 0.290 Å median, `tight` 0.041 Å
+— a 7x difference — while clearing the receptor to a nearly identical degree (median closest motif
+approach 2.57 vs 2.55 Å). **Clash relief does not require moving the motif.**
+
+**Cells differ enormously, and `medium` is the loser.** `apj_i1/short/loop7` clears both arms in 66
+of 121 basins; `apj_i1/medium/loop7` manages **2 of 117**. Any further i1 work should drop `medium`.
+
+| cell | both | loose only | tight only | neither |
+| --- | ---: | ---: | ---: | ---: |
+| `apj_i1/short/loop7` | 66 | 7 | 6 | 42 |
+| `uor_i1/short/loop7` | 21 | 0 | 1 | 16 |
+| `apj_i1/short/omega` | 16 | 1 | 0 | 20 |
+| `uor_i1/medium/loop7` | 11 | 2 | 1 | 9 |
+| `apj_i1/medium/loop7` | 2 | 7 | 2 | 106 |
+
+**Ring damage is the real cost, and it is worse than the smoke pair suggested.** Every input passed
+the geometry gates, so every failure below is damage FastRelax did:
+
+| arm | geometry still OK | closure out of 2.05–2.45 Å | omega > 30° |
+| --- | ---: | ---: | ---: |
+| `loose` | 48.2% | 70 | 36 |
+| `tight` | 47.9% | 66 | 42 |
+
+**About half of every relaxed structure comes out chemically broken**, and the rate is the same in
+both arms, so it is not a restraint-tightness problem — the CA-only leash simply leaves omega and the
+closure free. Restraining omega through the relax is the obvious fix and is **not yet done**.
+
+### Selecting designs: `analyze_relax.py` + `peptide_torsion.py`
+
+Selection takes only structures clean in **both** arms on **both** gate families, then ranks on
+`ddg` and torsion energy. The ranking uses the **`tight` arm** deliberately: it is the conservative
+measurement, the one that did not buy its interface by moving the pharmacophore.
+
+**Torsion energy is computed peptide-only, not read from `score.sc`.** `score.sc` does carry `omega`
+and `rama_prepro`, but as whole-complex terms over 237 receptor residues plus a ~12-residue
+macrocycle — the receptor dominates the value and its backbone moves a little under the restraint,
+so the column is comparable only within one cell. `scripts/peptide_torsion.py` recomputes
+`omega + rama_prepro` (ref2015) on the peptide alone. `p_aa_pp` is deliberately **excluded** from
+the sum: it is a sequence-propensity term and would rank identities rather than geometry.
+
+**The result: 64 of 336 basins (328 designs) are clean in both arms, and they are all `short`.**
+`apj_i1/short/loop7` 39, `apj_i1/short/omega` 14, `uor_i1/short/loop7` 11 — `medium` contributes
+nothing at all, in either target.
+
+Top of the ranking (`selected.csv` has all 64; `size` = designs in the basin):
+
+| design | size | ddg tight | ddg loose | torsion | omega° | clash Å |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `short__amide__DLEU-GLY__short_0044` | 2 | **−42.9** | −43.6 | **3.7** | 9.3 | 2.53 |
+| `short__amide__DGLN-GLY__short_0026` | 2 | −42.3 | −40.2 | 13.6 | 9.9 | 2.59 |
+| `short__amide__DMET-GLY__short_0037` | **31** | −41.1 | −43.1 | 4.8 | 9.4 | 2.56 |
+| `short__amide__DALA-GLY__short_0025` | 2 | −40.8 | −41.2 | **3.4** | 11.5 | 2.53 |
+| `short__amide__DGLN-GLY__short_0048` | 11 | −39.4 | −44.6 | 12.6 | 8.1 | 2.49 |
+| `short__amide__SER-GLY__short_0024` | **26** | −38.3 | −40.5 | 7.7 | 12.3 | 2.57 |
+
+**The Pareto front on (ddg, torsion) is two designs** — `DLEU-GLY__short_0044` and
+`DALA-GLY__short_0025`. Nothing in the set beats either on both axes, and the best binder is also
+nearly the least strained, so the two criteria do not fight here. The front is reported **instead of
+a weighted sum**: there is no principled exchange rate between REU of binding and REU of backbone
+strain, and a coefficient would hide that choice rather than make it.
+
+Read `size` alongside `ddg`. `DMET-GLY__short_0037` (−41.1, 31 designs) and `SER-GLY__short_0024`
+(−38.3, 26) are large reproducible basins; the −42.9 leader stands for 2 structures. A deep basin
+with a slightly worse score is the safer synthesis candidate.
+
+**These ddg values are around −33 to −43 against the as-is cohort best of −25.2**, and they survive
+the full post-relax geometry gate in both restraint arms. They are still Rosetta `ddg` on a single
+relaxed pose — not a binding prediction.
+
+**The extraction trap, which this hit once already.** Pulling the peptide out of the complex can
+sever the head-to-tail closure, and an open chain scores a different `omega` (the closure bond stops
+existing) and gains free termini. Worse, a severed-but-still-declared connection drops the bonded
+pair out of countpair exclusion, so Rosetta scores a *bonded* 1.3–1.8 Å contact as a clash —
+measured at **+168 REU of spurious `fa_rep`** on one test case. The relaxed PDBs carry a `LINK`
+record so PyRosetta reads the ring already closed; `peptide_torsion.py` verifies that per structure
+and re-declares rather than trusting it.
 
 ## uOR: the transplanted motif is D-amino acids (2026-10-30)
 

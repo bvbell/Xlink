@@ -14,7 +14,7 @@ conclusions wrong, `.SUPERSEDED` correct but bettered, `.CRASHED`.
 scored complexes valid; `cyclize/ARCHIVE.md`). No pre-10-30 cyclize number should be quoted. The
 flex ddG scans are unaffected except `uor_nb`, which is permanently caveated rather than re-run.
 
-### State as of 2026-12-16
+### State as of 2026-12-17
 
 | piece | state |
 | --- | --- |
@@ -22,10 +22,11 @@ flex ddG scans are unaffected except `uor_nb`, which is permanently caveated rat
 | ssapp half | `runs/20261110_relaxscore_ssapp_51808648.FINAL/`, 630 rows |
 | amide half | `runs/20261113_relaxscore_amide_rerun.FINAL/`, 232 rows (116 structures x 2 arms: apj 110 + uOR 6). 16/16 chunks, `--collect` run 2026-12-16 |
 | combined 862-row table | **does not exist on disk** — concatenate the two `relaxed.csv` files in the analysis |
-| **i+1 cohort (apj_i1, uor_i1)** | build + gate done, relax submitting 2026-12-16 |
+| **i+1 cohort (apj_i1, uor_i1)** | **COMPLETE** — build, gate, relax and first analysis all landed |
 | i1 build | `runs/20261113_geomtest_i1/` — array 52281659, 8 cells x 1050, amide only |
 | i1 gate | `runs/20261216_rescore_i1_55973355/rescore.csv`, 8400 rows |
-| i1 relax | `runs/20261216_relaxscore_i1/` — **deduplicated**, see below |
+| i1 relax | `runs/20261216_relaxscore_i1/` — array 56134609, 38/38 chunks, 672 rows. **deduplicated**, see below |
+| i1 analysis | `relaxed.csv` → `torsion.csv` → `selected.csv`. **64 of 336 basins clean in both arms** |
 | `validate.py` geometry gates | done — 5 gates, reject 314/314 archived, 21 tests |
 | `omega_trans` + anchor-junction fix | done and measured — amide cis 0/600 |
 | `flexddg/uor_nb` | will not be re-run (decision 2026-10-30); hotspots stay unverified |
@@ -494,6 +495,76 @@ no motif drift, no receptor clash, no `reasons` — so they cannot drive `--plan
 **Do not re-run the i+1 sweep with more nstruct**: sampling is saturated and i+1 is
 conformationally inert, so more of either buys nothing. The point of the sweep is that i+1 can be
 chosen on chemistry and interface score without costing closure.
+
+### The relax landed, and the clash gate was over-rejecting (2026-12-17)
+
+Array **56134609**, 38/38 chunks exit 0, **672 rows** (336 representatives x 2 arms), no
+`post_error`, 1344 PDBs. Submitted `--partition=possu --qos=high_p`: the possu *account* sat above
+the `normal` QOS `MaxSubmitJobsPerAccount` ceiling of 3000 for a full day on one user's ~2950-task
+`owners` array. That is a submit-count cap, not contention — the possu partition itself was idle.
+
+**The headline.** A third of what the rigid gate rejected clears the receptor after a restrained
+relax *without* moving the pharmacophore:
+
+| | basins | designs |
+| --- | ---: | ---: |
+| both arms clear | **116** (34.5%) | **478** (32.5%) |
+| `loose` only | 17 (5.1%) | 75 (5.1%) |
+| `tight` only | 10 (3.0%) | 21 (1.4%) |
+| neither | 193 (57.4%) | 898 (61.0%) |
+
+`tight` holds the motif to **0.041 Å** median (0.266 worst) against `loose`'s 0.290, yet the two
+clear the receptor to the same degree (median closest motif approach 2.57 vs 2.55 Å). Only 5.1%
+cleared by sliding the motif. **This supersedes the n=2 smoke evidence; it is n=336.**
+
+**`medium` is dead.** `apj_i1/short/loop7` clears both arms in 66 of 121 basins;
+`apj_i1/medium/loop7` manages **2 of 117**. Drop `medium` from any further i1 work.
+
+**The real cost is ring damage: about half of every relaxed structure comes out chemically broken**
+— geometry still OK in 48.2% (`loose`) and 47.9% (`tight`), with closure out of range in 70/66 and
+omega > 30° in 36/42. Every input passed these gates, so all of it is relax damage, and the rate
+being identical across arms means it is not a restraint-tightness problem. **Restraining omega
+through the relax is the obvious fix and is not yet done.**
+
+**The actual cluster reduction is 4.4x, not 18.5x.** 1472 selected → 336 representatives, 188 of
+them singletons. `apj_i1/short/omega`'s 18.5x is the outlier; `loop7` releases more of the motif to
+GenKIC, samples wider and collapses far less (`apj_i1/medium/loop7` only 1.4x). The sentence above
+sizing the cohort from that one cell underestimates it by 4x — **do not size a run from one cell.**
+
+### Selection, and a torsion-energy readout that is not the build one
+
+`scripts/analyze_relax.py` pairs the arms, applies `validate.py`'s thresholds to the `post_*`
+columns, weights by cluster size and writes `selected.csv`. **64 of 336 basins (328 designs) are
+clean in both arms on both gate families.** Ranking uses the **`tight`** arm — the conservative
+measurement, the one that did not buy its interface by moving the motif.
+
+`scripts/peptide_torsion.py` computes torsion energy **peptide-only**, and this is a different
+instrument from the build-scorefile readout above. `score.sc` carries `omega` and `rama_prepro` as
+**whole-complex** terms over 237 receptor residues plus a ~12-residue macrocycle, so the receptor
+dominates and the column compares only within one cell. `p_aa_pp` is excluded from the sum on
+purpose: it is sequence propensity, so including it ranks identities rather than geometry.
+
+**All 64 survivors are `short`** — `apj_i1/short/loop7` 39, `apj_i1/short/omega` 14,
+`uor_i1/short/loop7` 11, `medium` zero in both targets. Best by `ddg` (tight arm):
+`DLEU-GLY__short_0044` −42.9, `DGLN-GLY__short_0026` −42.3, `DMET-GLY__short_0037` −41.1. The
+**Pareto front on (ddg, torsion) is two designs**, `DLEU-GLY__short_0044` (−42.9, torsion 3.7) and
+`DALA-GLY__short_0025` (−40.8, torsion 3.4) — the best binder is also nearly the least strained, so
+the criteria do not conflict. A front is reported rather than a weighted sum because there is no
+principled exchange rate between REU of binding and REU of strain.
+
+**Weight by basin before picking.** `DMET-GLY__short_0037` (−41.1) stands for **31** designs and
+`SER-GLY__short_0024` (−38.3) for **26**, while the −42.9 leader stands for 2. For synthesis, a
+deep reproducible basin at slightly worse score beats a singleton.
+
+These are ~−33 to −43 `ddg` against the as-is cohort best of −25.2, through the full post-relax
+geometry gate in both arms. Still Rosetta `ddg` on one relaxed pose, not a binding prediction.
+**11 of the 64 are `uor_i1` and remain uninterpretable** — defect B.
+
+**Extracting a macrocycle from a complex is a trap, hit once in this work.** A severed-but-still-
+declared connection drops the bonded pair out of countpair exclusion, so Rosetta scores a *bonded*
+1.3–1.8 Å contact as a clash — **+168 REU of spurious `fa_rep`** on a thioether test case, which
+read as a strained peptide (+160 REU) until the connection was checked. `split_by_chain` preserves
+the connection; `grafting.return_region` does not. Always verify the ring survived extraction.
 
 ## uOR: residues 102-107 are D-amino acids (2026-10-30)
 

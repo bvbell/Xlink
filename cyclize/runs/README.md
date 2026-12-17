@@ -102,8 +102,17 @@ inputs and therefore starting at the build:
 20261216_rescore_i1_55973355/    production gate → rescore.csv, 8400 rows
           ↓  placement-independent gates
           ↓  THEN one structure per conformational cluster (representatives_rescore.py)
-20261216_relaxscore_i1/          relax + score, 2 arms
+20261216_relaxscore_i1/          relax + score, 2 arms (array 56134609)  ← DELIVERABLE
+          ↓  relaxed.csv, 672 rows = 336 representatives x 2 arms
+          ↓  torsion.csv       peptide-only omega + rama_prepro (peptide_torsion.py)
+          ↓  selected.csv      clean in BOTH arms, ranked (analyze_relax.py)
 ```
+
+**The i1 relax is FINAL (2026-12-17).** 38/38 chunks exit 0, 672/672 rows, no `post_error`, 1344
+PDBs. It was submitted `--partition=possu --qos=high_p` because the possu *account* was over the
+`normal` QOS `MaxSubmitJobsPerAccount` ceiling of 3000 — one user's ~2950-task array on `owners`.
+That is a submit-count cap, not contention: the possu partition itself was nearly idle. `high_p`
+has no per-account cap but is valid only on `possu`, so this run had no preemptible fallback.
 
 **The i1 branch is deduplicated and the 431 branch is not.** On `apj_i1/short/omega` that is 683
 selected structures standing behind 37 representatives, an 18.5x cut. A row in the i1 table is a
