@@ -526,6 +526,19 @@ omega > 30° in 36/42. Every input passed these gates, so all of it is relax dam
 being identical across arms means it is not a restraint-tightness problem. **Restraining omega
 through the relax is the obvious fix and is not yet done.**
 
+**Amended 2026-12-18 by the paired control: "about half comes out broken" is two different
+things, and only one of them is damage.** Pairing every relaxed row against its own pre-relax row
+in `rescore.csv` (the same metric, the same structure -- see the standing rule on as-is controls)
+the medians barely move: `intra_min` 3.14 -> 3.05, `intra_min_polar` 2.88 -> 2.82, `closure_ON`
+2.22 -> 2.23, `omega_max_dev` 15.08 -> 16.40 (tight arm, n=336). Two separate readings follow.
+(1) The **largest** failure bucket is not the ring at all but **self-contact, 181 of 336 tight-arm
+rows**, and it is a knife-edge gate: inputs sit at a median 3.14 A against a 3.0 A threshold, so a
+0.07 A median shift flips a third of the cohort. That is the gate sitting inside the distribution,
+not the relax breaking molecules. (2) The ring damage is real but lives in the **tail** -- closure
+p10 2.11 -> 1.63 -- and it is **concentrated in `medium`**: of the tight-arm rows failing closure
+or omega, **82 are apj_i1/medium/loop7 (of 117) against 4 of 121 in apj_i1/short/loop7**. Since
+`medium` is already dropped, restraining the ring buys the cells that matter very little.
+
 **The actual cluster reduction is 4.4x, not 18.5x.** 1472 selected → 336 representatives, 188 of
 them singletons. `apj_i1/short/omega`'s 18.5x is the outlier; `loop7` releases more of the motif to
 GenKIC, samples wider and collapses far less (`apj_i1/medium/loop7` only 1.4x). The sentence above
@@ -565,6 +578,45 @@ declared connection drops the bonded pair out of countpair exclusion, so Rosetta
 1.3–1.8 Å contact as a clash — **+168 REU of spurious `fa_rep`** on a thioether test case, which
 read as a strained peptide (+160 REU) until the connection was checked. `split_by_chain` preserves
 the connection; `grafting.return_region` does not. Always verify the ring survived extraction.
+
+## The two cohorts, side by side (2026-12-18)
+
+`scripts/compare_cohorts.py`, run dir `runs/20261218_cohort_compare/` (report.txt, summary.csv).
+Analysis only -- nothing was re-relaxed. The two tables were never count-comparable, so the 431
+selection was reduced by **the same script at the same 1.0 A cutoff** the i1 branch used
+(`representatives_rescore.py`): **431 -> 222 basins, 162 singletons, 1.9x**, against i1's 1472 ->
+336 (4.4x). The 431 relaxed every member, so a basin's number is its representative's own relax
+result, not a re-run. Every rate below is reported in both units; gates are imported from
+`analyze_relax.py` rather than restated.
+
+**Clean in both arms, both gate families:**
+
+| | designs | basins |
+| --- | --- | --- |
+| 431 cohort, all | 102 / 431 (23.7%) | 51 / 222 (23.0%) |
+| i+1 cohort, all | 328 / 1472 (22.3%) | 64 / 336 (19.0%) |
+| 431 amide/apj | 38 / 110 (34.5%) | 13 / 27 (48.1%) |
+| i+1 amide/apj | 307 / 1365 (22.5%) | 53 / 275 (19.3%) |
+
+**Per relaxed structure the i+1 cohort is not better -- it is slightly worse.** The comparison that
+matters is per structure BUILT, because that is where the sweep was supposed to pay:
+
+| amide/apj | built | selected | clean | per built |
+| --- | ---: | ---: | ---: | ---: |
+| 431 | 900 | 110 (12.2%) | 38 | **4.2%** |
+| i+1 | 4200 | 1365 (32.5%) | 307 | **7.3%** |
+
+**So the i+1 sweep is worth 1.7x end-to-end, not the 7-10x the build-stage gate suggested.** It
+wins 2.7x at the build gate (32.5% vs 12.2% selected) and gives half of it back after the relax
+(22.5% vs 34.5% clean). The honest statement of its value is not yield at all: it is **53 distinct
+clean conformations against 13**, at the same interface quality -- ddG (tight arm, clean set)
+best/median **-42.9 / -29.9 over 53** for i+1 against **-40.5 / -31.3 over 38** for the 431. A 4x
+wider pick at equal score, with i+1 identity chosen on chemistry, is the result; "a better design"
+is not.
+
+Confounds are shown in the report rather than averaged away: the 431 cohort is 73% `ssapp`
+(ssapp 19.4% clean vs amide 35.3%, designs), uOR is uninterpretable in both, and the 431
+amide/apj basin row is n=27. Do not quote its basin percentages without that n.
 
 ## uOR: residues 102-107 are D-amino acids (2026-10-30)
 

@@ -1,0 +1,30 @@
+stage:  cross-cohort comparison -- the 431 cohort against the i+1 cohort, on one unit.
+        Analysis only: no Rosetta, no new structures, nothing re-relaxed.
+in:     431 relax  runs/20261110_relaxscore_ssapp_51808648.FINAL/relaxed.csv   (630 rows, ssapp)
+                   runs/20261113_relaxscore_amide_rerun.FINAL/relaxed.csv      (232 rows, amide)
+        431 gate   runs/20261106_rescore_pinned/rescore.csv                    (3750 rows)
+        i+1 relax  runs/20261216_relaxscore_i1/relaxed.csv                     (672 rows)
+                   runs/20261216_relaxscore_i1/representatives.csv.clusters.csv
+        i+1 gate   runs/20261216_rescore_i1_55973355/rescore.csv               (8400 rows)
+cmd:    # reduce the 431 selection the SAME way the i1 cohort was reduced (1.0 A, same script)
+        /home/groups/possu/miniconda/bin/python3 scripts/representatives_rescore.py \
+            --rescore runs/20261106_rescore_pinned/rescore.csv \
+            --geom-test runs/20261030_geomtest_50395153 \
+            --out runs/20261218_cohort_compare/representatives_431.csv
+        /home/groups/possu/miniconda/bin/python3 scripts/compare_cohorts.py \
+            > runs/20261218_cohort_compare/report.txt
+out:    representatives_431.csv[.clusters.csv]  431 selected -> 222 basins, 162 singletons, 1.9x
+        report.txt                              the full readout
+        summary.csv                             the counts, both units, machine-readable
+method: the two cohorts were never count-comparable (the 431 relaxed every passer, the i+1 one
+        structure per 1.0 A basin), so every rate is reported BOTH as designs (431 rows count 1,
+        i1 rows count their cluster size) and as basins (431 reduced to its 222 representatives,
+        i1 rows count 1). Gates are imported from analyze_relax.py, not restated.
+        The 431's basin reduction is a relabelling of an existing relax -- all 431 were relaxed,
+        so the representative's own relax result is read. No value is re-derived by a different
+        function than the one that produced the number it is compared against.
+caveat: the only unconfounded comparison is amide/apj. The 431 cohort is 73% ssapp; uOR carries
+        defect B in both cohorts; i1 has no `base` arm and its `medium` scaffold is dead.
+caveat: the 431 amide/apj basin counts are n=27 (17 at short). Basin-level rates for that subset
+        are quoted with that n attached or not at all.
+status: COMPLETE 2026-12-18.

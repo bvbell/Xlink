@@ -141,6 +141,7 @@ Anything not on that path is a baseline, a diagnostic or a smoke test. Check its
 | directory | what it is |
 | --- | --- |
 | `20261113_geomtest_i1/` | the i+1 build, 8 cells x 1050. On the live i1 chain above |
+| `20261218_cohort_compare/` | the 431 cohort against the i+1 cohort on one unit. Analysis only: the 431 selection re-reduced to 222 basins at the same 1.0 A cutoff, plus `report.txt` and `summary.csv`. Read it before quoting any count across the two branches |
 | `20261216_rescore_i1_55973355/` | the i+1 production gate. Ran inside an interactive allocation, not a job: `sbatch` was refusing everything with `MaxSubmitJobsPerAccount` that day |
 | `20261029_designs_*_i1.VOID/` | the archived 2026-10-29 i1 designs. Predate the anchor-junction fix and `omega_trans`; rebuilt, not rescored |
 | `20261030_geomtest_50344068_prefix/` | **keep** — deliberate pre-fix geometry baseline |
