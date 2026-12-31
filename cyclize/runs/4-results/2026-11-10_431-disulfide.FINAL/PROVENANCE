@@ -1,0 +1,10 @@
+stage:  relax + score, DISULFIDE (ssapp) half -- 315 structures x 2 restraint arms
+job:    array 51808648 (52/52 COMPLETED, 2026-11-10); the 36 ssapp chunks of it
+in:     ../2-builds/2026-10-30_main-cohort + ../3-gates/2026-11-06_main-cohort
+out:    relaxed.csv -- 630 rows. Structures in */relaxed/*.pdb (630 PDBs).
+status: >>> FINAL <<< these are the deliverable disulfide structures.
+why ok: ForceDisulfides declares real CYD connectivity and dslf_fa13 carries weight 1.25 in
+        ref2015, so the ring was held by an active scored term through FastRelax. Post-relax S-S
+        median 2.04 A against an ideal 2.05, 287/315 inside the 1.90-2.20 A gate. The constraint-
+        weight bug that voided the amide half could not affect this route.
+read:   the post_* columns before any dG.

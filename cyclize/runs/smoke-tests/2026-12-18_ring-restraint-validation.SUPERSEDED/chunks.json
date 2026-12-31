@@ -1,0 +1,198 @@
+[
+ {
+  "relax_arm": "loose",
+  "target": "apj_i1",
+  "scaffold": "medium",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__amide__ASP-GLY",
+    "structure": "medium_0045.pdb"
+   },
+   {
+    "variant": "medium__amide__DALA-GLY",
+    "structure": "medium_0002.pdb"
+   },
+   {
+    "variant": "medium__amide__DALA-GLY",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__amide__DALA-GLY",
+    "structure": "medium_0038.pdb"
+   },
+   {
+    "variant": "medium__amide__DALA-GLY",
+    "structure": "medium_0047.pdb"
+   },
+   {
+    "variant": "medium__amide__DARG-GLY",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__amide__DARG-GLY",
+    "structure": "medium_0022.pdb"
+   },
+   {
+    "variant": "medium__amide__DARG-GLY",
+    "structure": "medium_0031.pdb"
+   },
+   {
+    "variant": "medium__amide__DASN-GLY",
+    "structure": "medium_0010.pdb"
+   },
+   {
+    "variant": "medium__amide__DASN-GLY",
+    "structure": "medium_0050.pdb"
+   },
+   {
+    "variant": "medium__amide__DASP-GLY",
+    "structure": "medium_0009.pdb"
+   },
+   {
+    "variant": "medium__amide__DASP-GLY",
+    "structure": "medium_0015.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0038.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj_i1",
+  "scaffold": "medium",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__amide__ASP-GLY",
+    "structure": "medium_0045.pdb"
+   },
+   {
+    "variant": "medium__amide__DALA-GLY",
+    "structure": "medium_0002.pdb"
+   },
+   {
+    "variant": "medium__amide__DALA-GLY",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__amide__DALA-GLY",
+    "structure": "medium_0038.pdb"
+   },
+   {
+    "variant": "medium__amide__DALA-GLY",
+    "structure": "medium_0047.pdb"
+   },
+   {
+    "variant": "medium__amide__DARG-GLY",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__amide__DARG-GLY",
+    "structure": "medium_0022.pdb"
+   },
+   {
+    "variant": "medium__amide__DARG-GLY",
+    "structure": "medium_0031.pdb"
+   },
+   {
+    "variant": "medium__amide__DASN-GLY",
+    "structure": "medium_0010.pdb"
+   },
+   {
+    "variant": "medium__amide__DASN-GLY",
+    "structure": "medium_0050.pdb"
+   },
+   {
+    "variant": "medium__amide__DASP-GLY",
+    "structure": "medium_0009.pdb"
+   },
+   {
+    "variant": "medium__amide__DASP-GLY",
+    "structure": "medium_0015.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0038.pdb"
+   }
+  ]
+ }
+]

@@ -1,0 +1,93 @@
+NO CLUSTER MANIFEST: all 232 rows weighted as size 1. Expected for the 431
+   cohort, which relaxed every passer; a "designs they stand for" count is
+   then just the row count and is NOT comparable to an i1 basin count.
+232 rows, 116 structures x 2 arms, 116 designs they stand for
+
+==============================================================================
+1. ARM COMPARISON -- is the motif-receptor clash a rigid-placement artifact?
+==============================================================================
+               basins   of all      designs   of all
+both               65    56.0%           65    56.0%
+loose only          5     4.3%            5     4.3%
+tight only          6     5.2%            6     5.2%
+neither            40    34.5%           40    34.5%
+
+  `both` is the only class that supports a claim: the clash was relieved
+  WITHOUT letting the pharmacophore slide. `loose only` cleared the receptor
+  by abandoning the motif and the original rigid gate was right about it.
+
+  by cell:
+                               both  loose  tight   none
+  apj/medium/loop7                0      2      0     15
+  apj/short/loop7                32      1      3      8
+  apj/short/omega                27      2      3     17
+  uor/short/loop7                 6      0      0      0
+
+  motif drift after relax (motif_rmsd_relaxed, pinned residues):
+    loose  med 0.247  p90 0.505  max 0.774 A
+    tight  med 0.031  p90 0.059  max 0.237 A
+
+==============================================================================
+2. RING DAMAGE -- the cost of relaxing, measured on the relaxed pose
+==============================================================================
+arm            n  geom ok   closure  omega>30  both bad
+loose        116    61.2%        17         7         4
+tight        116    67.2%        11         9         5
+  Input structures all PASSED these gates -- every failure here is relax damage.
+
+==============================================================================
+3. SELECTION -- clean in both arms, ranked on ddG and torsion energy
+==============================================================================
+41 of 116 basins survive geometry AND receptor gates in BOTH arms
+   (= 41 designs by cluster weight, of 116)
+
+  by cell: apj/short/loop7 16,  apj/short/omega 22,  uor/short/loop7 3
+
+  Pareto front on (ddg, torsion) -- nothing beats these on both: 7
+    short__amide__GLY-GLY__short_0027            size 1    ddg   -40.5  torsion  17.7
+    short__amide__GLY-GLY__short_0005            size 1    ddg   -40.1  torsion  12.6
+    short__amide__GLY-GLY__short_0046            size 1    ddg   -39.4  torsion  10.4
+    short__amide__GLY-GLY__short_0048            size 1    ddg   -38.7  torsion   8.1
+    short__amide__GLY-GLY__short_0002            size 1    ddg   -38.3  torsion   6.2
+    short__amide__ASN-GLY__short_0046            size 1    ddg   -34.7  torsion   5.3
+    short__amide__GLY-GLY__short_0049            size 1    ddg   -27.9  torsion   5.0
+
+design                                         size    ddg_t    ddg_l  torsion   omega   clash  driftdG_vs_nat
+--------------------------------------------------------------------------------------------------------------
+short__amide__GLY-GLY__short_0027                 1    -40.5    -45.4     17.7    14.0    2.50  0.028      2.5
+short__amide__GLY-GLY__short_0005                 1    -40.1    -41.2     12.6    12.3    2.72  0.036      4.0
+short__amide__GLY-GLY__short_0046                 1    -39.4    -39.8     10.4    15.8    2.55  0.027      3.5
+short__amide__GLY-GLY__short_0048                 1    -38.7    -40.8      8.1    14.2    2.57  0.022      4.0
+short__amide__GLY-GLY__short_0002                 1    -38.3    -39.4      6.2    15.1    2.55  0.027      4.9
+short__amide__GLY-GLY__short_0011                 1    -38.1    -39.7      7.3    15.3    2.57  0.031      4.6
+short__amide__ASN-GLY__short_0024                 1    -37.5    -41.2      7.9    24.4    2.57  0.020      5.2
+short__amide__ASN-GLY__short_0011                 1    -37.3    -38.6     27.5    12.5    2.72  0.038      5.8
+short__amide__ASN-GLY__short_0036                 1    -35.8    -37.2      6.3    12.2    2.57  0.026      7.3
+short__amide__GLY-GLY__short_0045                 1    -35.8    -38.5     13.1    12.2    2.54  0.019      7.3
+short__amide__GLY-GLY__short_0038                 1    -35.3    -42.2     15.0    12.0    2.55  0.017      7.9
+short__amide__ASN-GLY__short_0002                 1    -35.1    -34.0      8.7    21.6    2.55  0.017      7.7
+short__amide__ASN-GLY__short_0046                 1    -34.7    -37.2      5.3    12.3    2.55  0.018      8.1
+short__amide__GLY-GLY__short_0008                 1    -32.9    -37.1      8.3     9.8    2.73  0.033     10.8
+short__amide__GLY-GLY__short_0039                 1    -32.8    -38.5      5.8    11.0    2.45  0.031      9.9
+short__amide__ASN-GLY__short_0040                 1    -32.5    -33.0      7.5    12.2    2.56  0.018     10.9
+short__amide__GLY-GLY__short_0025                 1    -32.4    -34.0     14.9    12.1    2.56  0.022     10.8
+short__amide__GLY-GLY__short_0001                 1    -32.3    -35.1     13.6    11.3    2.55  0.019     14.5
+short__amide__GLY-GLY__short_0029                 1    -31.9    -34.9      5.3    11.9    2.55  0.017     10.7
+short__amide__GLY-GLY__short_0039                 1    -30.8    -38.0      5.8    11.2    2.57  0.023     12.2
+short__amide__GLY-GLY__short_0015                 1    -29.6    -33.1      6.9    17.0    2.57  0.018     12.7
+short__amide__ASN-GLY__short_0020                 1    -28.2    -31.2     16.4    13.0    2.47  0.049     13.2
+short__amide__ASN-GLY__short_0014                 1    -28.2    -31.3      8.8    13.1    2.56  0.032     15.1
+short__amide__GLY-GLY__short_0006                 1    -28.0    -30.3      6.7    11.1    2.57  0.021     14.9
+short__amide__GLY-GLY__short_0049                 1    -27.9    -34.7      5.0    10.3    2.62  0.034     15.8
+
+  ddg_t / ddg_l  Rosetta ddg, tight and loose arm. Ranked on TIGHT.
+  torsion        peptide-only omega + rama_prepro, ref2015 (lower = less strained)
+  omega          worst peptide-bond deviation from planar, deg (gate 30)
+  clash          closest motif-receptor approach, A (gate 2.2)
+  drift          motif RMSD after relax over pinned residues, A (gate 1.0)
+  size           designs in the basin this row represents
+  dG_vs_nat      dG_separated minus the NATIVE motif scored in the same receptor
+                 under the same arm; negative = better than the excised fragment.
+                 Reported, never ranked on -- see the comment above the header.
+
+wrote runs/4-results/2026-11-13_431-amide.FINAL/selected.csv (41 rows)

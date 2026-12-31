@@ -1,0 +1,13 @@
+relax_arm,target,scaffold,route,build_arm,structure,motif_rmsd,motif_rmsd_relaxed,motif_rmsd_relaxed_all,pep_shift,post_min_receptor_dist,post_min_motif_receptor_dist,post_min_added_receptor_dist,post_omega_max_dev,post_n_cis,post_closure_ON,post_ss_dist,post_ss_chi3,post_n_bad_chirality,post_intra_min,post_intra_min_polar,dG_separated,dSASA_int,ddg,total_score,post_error
+tight,apj_i1,medium,amide,loop7,medium__amide__ASP-GLY__medium_0045,0.004,0.148,6.856,0.31,2.11,2.11,2.11,27.0,0,2.15,,,0,2.57,3.1,198.080,2138.866,163.134,-540.426,
+tight,apj_i1,medium,amide,loop7,medium__amide__DALA-GLY__medium_0002,0.004,0.08,7.108,0.468,2.41,2.41,2.67,22.41,0,2.183,,,0,2.91,2.77,45.137,1877.420,40.709,-750.066,
+tight,apj_i1,medium,amide,loop7,medium__amide__DALA-GLY__medium_0026,0.004,0.047,6.682,0.73,2.2,2.57,2.2,20.14,0,2.027,,,0,3.0,2.88,43.704,1778.977,41.156,-697.069,
+tight,apj_i1,medium,amide,loop7,medium__amide__DALA-GLY__medium_0038,0.004,0.031,7.345,0.709,2.11,2.23,2.11,24.87,0,1.644,,,0,2.78,2.25,58.551,2192.395,57.625,-711.849,
+tight,apj_i1,medium,amide,loop7,medium__amide__DALA-GLY__medium_0047,0.004,0.19,7.191,0.454,2.09,2.09,2.17,35.52,0,2.062,,,0,3.21,3.28,168.776,2209.632,152.101,-549.101,
+tight,apj_i1,medium,amide,loop7,medium__amide__DARG-GLY__medium_0011,0.004,0.037,6.144,0.822,2.58,2.58,2.65,11.41,0,2.089,,,0,2.97,2.41,-2.150,1959.684,-4.669,-824.851,
+tight,apj_i1,medium,amide,loop7,medium__amide__DARG-GLY__medium_0022,0.004,0.082,7.003,0.809,2.04,2.04,2.07,15.47,0,1.766,,,0,2.84,3.15,134.019,2111.934,114.372,-631.381,
+tight,apj_i1,medium,amide,loop7,medium__amide__DARG-GLY__medium_0031,0.004,0.065,6.587,0.837,2.57,2.57,2.63,13.21,0,2.246,,,0,2.99,3.14,5.370,2052.044,4.642,-807.000,
+tight,apj_i1,medium,amide,loop7,medium__amide__DASN-GLY__medium_0010,0.004,0.04,6.433,0.801,2.16,2.59,2.16,14.55,0,1.845,,,0,2.92,2.42,6.949,1945.290,6.435,-795.880,
+tight,apj_i1,medium,amide,loop7,medium__amide__DASN-GLY__medium_0050,0.004,0.061,6.556,0.568,2.61,2.61,2.61,17.4,0,1.964,,,0,2.95,2.75,23.392,1886.794,23.675,-746.076,
+tight,apj_i1,medium,amide,loop7,medium__amide__DASP-GLY__medium_0009,0.004,0.068,7.131,0.74,2.17,2.42,2.17,25.09,0,1.927,,,0,3.24,3.08,56.743,2097.149,55.739,-706.302,
+tight,apj_i1,medium,amide,loop7,medium__amide__DASP-GLY__medium_0015,0.004,0.047,6.772,0.407,2.21,2.21,2.38,24.13,0,2.202,,,0,3.07,2.68,-14.317,1919.290,-15.185,-840.650,

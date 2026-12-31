@@ -1,0 +1,15 @@
+stage:  full-production-gate rescore of the i+1 geometry-test tree
+job:    ran inside interactive allocation 55973355 (sbatch refused: MaxSubmitJobsPerAccount,
+        the possu account had 126 jobs in flight on 2026-12-16). 1 core, ~1 GB, ~72 min -- fits
+        the allocation, so it did not need its own job. scripts/rescore_geom_test.sbatch is the
+        submittable equivalent.
+in:     /scratch/users/bvbell/xlink/cyclize/runs/2-builds/2026-11-13_i1-sweep
+cmd:    python3 scripts/rescore_geom_test.py --geom-test /scratch/users/bvbell/xlink/cyclize/runs/2-builds/2026-11-13_i1-sweep --out /scratch/users/bvbell/xlink/cyclize/runs/3-gates/2026-12-16_i1-sweep
+out:    rescore.csv -- the SELECTION SOURCE for the relax run that follows
+note:   the i1 cohort needed a fix to rescore_geom_test.variant_index() to be scored at all: it
+        sweeps i+1 instead of using TURN_SEEDS, so before 2026-12-16 every i1 variant dir was
+        skipped as "not in the enumeration". The in-tree result.csv files are the BUILD's
+        intrinsic gates only -- no motif drift, no receptor clash, no `reasons` -- so they
+        cannot drive relax_rescore.py --plan.
+status: FINAL
+next:   relax_rescore.py --plan --rescore /scratch/users/bvbell/xlink/cyclize/runs/3-gates/2026-12-16_i1-sweep/rescore.csv --geom-test /scratch/users/bvbell/xlink/cyclize/runs/2-builds/2026-11-13_i1-sweep --out <new dir>

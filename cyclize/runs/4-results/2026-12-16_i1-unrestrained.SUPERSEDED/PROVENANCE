@@ -1,0 +1,24 @@
+stage:  restrained relax + post-relax rescore of the i+1 cohort, two arms (loose, tight)
+in:     builds   /scratch/users/bvbell/xlink/cyclize/runs/2-builds/2026-11-13_i1-sweep            (array 52281659, 8 cells x 1050)
+        gates    /scratch/users/bvbell/xlink/cyclize/runs/3-gates/2026-12-16_i1-sweep/rescore.csv
+        selected representatives.csv -- one structure per conformational cluster
+cmd:    python3 scripts/representatives_rescore.py --rescore /scratch/users/bvbell/xlink/cyclize/runs/3-gates/2026-12-16_i1-sweep/rescore.csv \
+                --geom-test /scratch/users/bvbell/xlink/cyclize/runs/2-builds/2026-11-13_i1-sweep --out /scratch/users/bvbell/xlink/cyclize/runs/4-results/2026-12-16_i1-unrestrained.SUPERSEDED/representatives.csv
+        python3 scripts/relax_rescore.py --plan --rescore /scratch/users/bvbell/xlink/cyclize/runs/4-results/2026-12-16_i1-unrestrained.SUPERSEDED/representatives.csv \
+                --geom-test /scratch/users/bvbell/xlink/cyclize/runs/2-builds/2026-11-13_i1-sweep --out /scratch/users/bvbell/xlink/cyclize/runs/4-results/2026-12-16_i1-unrestrained.SUPERSEDED
+        sbatch --partition=possu --qos=high_p --array=0-37 --export=ALL,WORK=/scratch/users/bvbell/xlink/cyclize/runs/4-results/2026-12-16_i1-unrestrained.SUPERSEDED,GEOM_TEST=/scratch/users/bvbell/xlink/cyclize/runs/2-builds/2026-11-13_i1-sweep scripts/relax_rescore.sbatch
+caveat: DEDUPLICATED, unlike the 431 cohort in 4-results/2026-11-13_431-amide.FINAL and
+        4-results/2026-11-10_431-disulfide.FINAL. A row here stands for a whole basin, whose size
+        and spread are in representatives.csv.clusters.csv. Raw counts are NOT comparable across
+        the two runs; weight by cluster size or reduce the 431 the same way first.
+caveat: uor_i1 carries defect B (D-PHE106 survives the input relax) and stays uninterpretable
+        until that is repaired. Its omega arms contributed 0 valid structures at the build stage
+        anyway; whatever uor_i1 rows appear here come from the loop7 arms.
+job:    56134609  (array 0-37, --partition=possu --qos=high_p)
+note:   submitted under high_p because the possu ACCOUNT was over the normal QOS
+        MaxSubmitJobsPerAccount ceiling of 3000 (3013 jobs, ~2950 of them one
+        user's array on `owners`). high_p has no per-account submit cap and is
+        valid only on the possu partition, so this run loses the
+        normal,possu,owners spread and has no preemptible fallback.
+status: COMPLETE -- array 56134609 all 38 tasks COMPLETED (last 2026-12-17 11:13), 672/672 rows, 0 post_error; collected to relaxed.csv on 2026-12-17
+next:   python3 scripts/relax_rescore.py --collect --out /scratch/users/bvbell/xlink/cyclize/runs/4-results/2026-12-16_i1-unrestrained.SUPERSEDED

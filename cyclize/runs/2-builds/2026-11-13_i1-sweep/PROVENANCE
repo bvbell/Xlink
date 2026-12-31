@@ -1,0 +1,15 @@
+stage:  geometry test for the i+1 turn sweep, REBUILT through the fixed pipeline
+job:    array 52281659 (8 tasks: 2 targets x 2 scaffolds x 2 arms, 1050 structures each)
+in:     the SAME relaxed inputs as the main cohort, from ../1-inputs/2026-10-30_relaxed-complexes-and-scaffolds. i1
+        shares them exactly, so no input relax and no motif re-excision was repeated.
+scope:  amide only (a property of the sweep, not a choice); arms omega + loop7, matching those
+        present in the 431 cohort; base omitted as the already-established control.
+why:    apj_i1/uor_i1 were never in the 2026-10-30 rebuild -- RELAXED had only apj and uor -- so
+        two of four target dirs fell out of the chain unnoticed. The archived i1 designs
+        (../../archive/2026-10-29_designs-{apj,uor}-i1.VOID/) predate the anchor-junction fix and omega_trans and
+        cannot be rescored into validity. Rebuild, not rescore.
+caveat: uor_i1 carries defect B (D-PHE106 survives the relax). Uninterpretable until repaired;
+        built here at the user's request for symmetry with apj_i1.
+smoke:  apj_i1/short/omega at nstruct 2 gave 29/42 valid, in line with the parent run's ~71%.
+status: IN PROGRESS
+next:   rescore_geom_test.py over this tree, then relax_rescore --plan/--chunk on the selection.

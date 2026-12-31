@@ -1,0 +1,85 @@
+392 rows, 196 structures x 2 arms, 1276 designs they stand for
+
+==============================================================================
+1. ARM COMPARISON -- is the motif-receptor clash a rigid-placement artifact?
+==============================================================================
+               basins   of all      designs   of all
+both              106    54.1%          529    41.5%
+loose only          9     4.6%           40     3.1%
+tight only          8     4.1%           15     1.2%
+neither            73    37.2%          692    54.2%
+
+  `both` is the only class that supports a claim: the clash was relieved
+  WITHOUT letting the pharmacophore slide. `loose only` cleared the receptor
+  by abandoning the motif and the original rigid gate was right about it.
+
+  by cell:
+                               both  loose  tight   none
+  apj_i1/short/loop7             67      6      7     41
+  apj_i1/short/omega             19      0      1     17
+  uor_i1/short/loop7             20      3      0     15
+
+  motif drift after relax (motif_rmsd_relaxed, pinned residues):
+    loose  med 0.253  p90 0.373  max 0.535 A
+    tight  med 0.032  p90 0.051  max 0.087 A
+
+==============================================================================
+2. RING DAMAGE -- the cost of relaxing, measured on the relaxed pose
+==============================================================================
+arm            n  geom ok   closure  omega>30  both bad
+loose        196    73.5%         0         0         0
+tight        196    73.5%         0         0         0
+  Input structures all PASSED these gates -- every failure here is relax damage.
+
+==============================================================================
+3. SELECTION -- clean in both arms, ranked on ddG and torsion energy
+==============================================================================
+71 of 196 basins survive geometry AND receptor gates in BOTH arms
+   (= 413 designs by cluster weight, of 1276)
+
+  by cell: apj_i1/short/loop7 42,  apj_i1/short/omega 17,  uor_i1/short/loop7 12
+
+  Pareto front on (ddg, torsion) -- nothing beats these on both: 3
+    short__amide__DGLN-GLY__short_0026           size 2    ddg   -43.0  torsion  13.4
+    short__amide__DGLN-GLY__short_0034           size 39   ddg   -42.0  torsion   9.4
+    short__amide__DALA-GLY__short_0025           size 2    ddg   -40.9  torsion   2.9
+
+design                                         size    ddg_t    ddg_l  torsion   omega   clash  driftdG_vs_nat
+--------------------------------------------------------------------------------------------------------------
+short__amide__DGLN-GLY__short_0026                2    -43.0    -39.7     13.4     7.4    2.57  0.039      2.7
+short__amide__DGLN-GLY__short_0034               39    -42.0    -44.8      9.4     8.8    2.52  0.037      0.8
+short__amide__DALA-GLY__short_0025                2    -40.9    -41.1      2.9     9.1    2.55  0.017      2.1
+short__amide__DLEU-GLY__short_0044                2    -40.8    -43.2      3.1     9.1    2.53  0.019      2.3
+short__amide__DMET-GLY__short_0037               31    -39.0    -41.1      4.0     8.3    2.55  0.020      2.3
+short__amide__DASN-GLY__short_0041                1    -38.7    -40.8     14.0    16.4    2.58  0.029      4.0
+short__amide__DGLN-GLY__short_0048               11    -38.4    -44.5     12.6     6.6    2.48  0.030      5.0
+short__amide__DSER-GLY__short_0014                3    -37.3    -29.8      9.7    10.0    2.60  0.037      7.5
+short__amide__DARG-GLY__short_0046                1    -36.5    -37.5     16.4    12.2    2.51  0.021      7.3
+short__amide__SER-GLY__short_0024                26    -36.2    -39.5      7.1    10.0    2.54  0.033      6.4
+short__amide__DTHR-GLY__short_0006               13    -36.1    -38.9      4.9    11.7    2.62  0.022      8.4
+short__amide__DASN-GLY__short_0043               34    -36.1    -37.7      5.7    10.0    2.57  0.024      6.9
+short__amide__ASN-GLY__short_0034                19    -34.7    -31.1     12.2     9.9    2.56  0.022      8.2
+short__amide__ASN-GLY__short_0029                 1    -34.5    -34.5      5.5     9.9    2.55  0.024      8.1
+short__amide__DMET-GLY__short_0034                1    -34.4    -38.1     23.1    12.6    2.75  0.028      8.3
+short__amide__HIS-GLY__short_0015                 1    -33.9    -40.2     14.6    12.7    2.44  0.039      9.0
+short__amide__HIS-GLY__short_0036                 1    -33.5    -33.7     34.4    18.5    2.46  0.020     11.2
+short__amide__HIS-GLY__short_0019                 1    -33.3    -36.7     13.0    10.3    2.64  0.025     14.7
+short__amide__DGLU-GLY__short_0023                3    -32.8    -36.0     15.9    19.5    2.55  0.054     10.2
+short__amide__DILE-GLY__short_0016               27    -32.7    -35.5      6.9     9.2    2.55  0.022     10.4
+short__amide__SER-GLY__short_0048                 1    -32.2    -33.8      9.8    14.0    2.56  0.023     11.7
+short__amide__DTHR-GLY__short_0003                1    -31.9    -38.4     15.4     8.8    2.49  0.048     10.8
+short__amide__HIS-GLY__short_0020                10    -31.7    -33.7     10.5    10.6    2.55  0.030     11.1
+short__amide__DSER-GLY__short_0007               37    -31.6    -34.5      7.4    18.8    2.55  0.031     11.6
+short__amide__DVAL-GLY__short_0008                1    -30.9    -33.5     24.4    17.5    2.69  0.022     11.9
+
+  ddg_t / ddg_l  Rosetta ddg, tight and loose arm. Ranked on TIGHT.
+  torsion        peptide-only omega + rama_prepro, ref2015 (lower = less strained)
+  omega          worst peptide-bond deviation from planar, deg (gate 30)
+  clash          closest motif-receptor approach, A (gate 2.2)
+  drift          motif RMSD after relax over pinned residues, A (gate 1.0)
+  size           designs in the basin this row represents
+  dG_vs_nat      dG_separated minus the NATIVE motif scored in the same receptor
+                 under the same arm; negative = better than the excised fragment.
+                 Reported, never ranked on -- see the comment above the header.
+
+wrote runs/4-results/2026-12-18_i1-short-ring-restrained.FINAL/selected.csv (71 rows)

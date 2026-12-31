@@ -1,0 +1,24 @@
+stage:  validation of the RING-RESTRAINED relax (interface.ring_cst_lines, --ring-cst).
+        20 i+1 representatives, both arms, re-relaxed with omega and the closure carbonyl held.
+        A paired control, not a new cohort: every structure here was already relaxed unrestrained
+        in runs/4-results/2026-12-16_i1-unrestrained.SUPERSEDED/, so the two runs differ in the protocol and in nothing
+        else, and the comparison is per structure rather than between distributions.
+subset: 12 structures from apj_i1/medium/loop7 whose closure COLLAPSED in the unrestrained relax
+        (post_closure_ON < 2.05 in the tight arm) + 8 from apj_i1/short/loop7 that came through
+        clean. The clean half is the control that matters: the restraint must not cost ddG or
+        move the motif on structures that never needed it.
+in:     builds   runs/2-builds/2026-11-13_i1-sweep              (array 52281659)
+        rows     runs/4-results/2026-12-16_i1-unrestrained.SUPERSEDED/representatives.csv, filtered to the 20 above
+        against  runs/4-results/2026-12-16_i1-unrestrained.SUPERSEDED/relaxed.csv (the unrestrained result for the same 20)
+cmd:    python3 scripts/relax_rescore.py --plan --per-chunk 20 \
+            --rescore runs/smoke-tests/2026-12-18_ring-restraint-validation.SUPERSEDED/representatives.csv \
+            --geom-test runs/2-builds/2026-11-13_i1-sweep --out runs/smoke-tests/2026-12-18_ring-restraint-validation.SUPERSEDED
+        sbatch --array=0-3 --export=ALL,WORK=.../smoke-tests/2026-12-18_ring-restraint-validation.SUPERSEDED,\
+            GEOM_TEST=.../2-builds/2026-11-13_i1-sweep,RING_CST=1 scripts/relax_rescore.sbatch
+why:    the unrestrained relax left 66 of 336 tight-arm representatives below the 2.05 A closure
+        gate, down to 0.14 A, from inputs that all passed it. Diagnosed on the collapsed set: C-N
+        holds at 1.33 A and omega at 180 deg, while the O=C-N angle collapses to a median 78 deg
+        (low 4.7) -- psi of the last residue swings the carbonyl oxygen onto the nitrogen it is
+        bonded through, and countpair excludes that 1-3 pair so fa_rep never sees it.
+job:    56334186  (array 0-3)
+status: submitted 2026-12-18.

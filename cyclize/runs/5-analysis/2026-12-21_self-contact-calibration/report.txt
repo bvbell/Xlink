@@ -1,0 +1,73 @@
+self-contact gate calibration
+gate: INTRA_MIN = 3.0 A (non-polar), INTRA_MIN_POLAR = 2.6 A (N/O to N/O), from validate.py
+run:  /scratch/users/bvbell/xlink/cyclize/runs/4-results/2026-12-16_i1-unrestrained.SUPERSEDED   arm: tight
+
+1. WHERE THE DESIGNS SIT  (tight arm, n=336)
+  post-relax, non-polar              n=336   min 2.54  p10 2.79  median 3.05  p90 3.21   under 3.0: 130 (39%)
+  post-relax, polar                  n=336   min 2.23  p10 2.55  median 2.82  p90 3.12   under 2.6: 51 (15%)
+  pre-relax (same structures)        n=336   min 3.00  p10 3.03  median 3.14  p90 3.22   under 3.0: 0 (0%)
+  paired median delta (post - pre): -0.073 A over n=336
+
+  how far below the line the failures fall:
+    pass                              206  (61%)
+    fail by < 0.1 A                    53  (16%)
+    fail by 0.1-0.2                    39  (12%)
+    fail by 0.2-0.5                    38  (11%)
+
+2. WHAT IS TOUCHING WHAT  (recomputed from the relaxed PDBs)
+  131 failing structure-scorings examined
+  element pair of the offending contact:
+    C-O        96  (73%)
+    C-N        35  (27%)
+  residues apart along the chain:
+     2      74
+     3      14
+     4      11
+     5       4
+     6      10
+     7       7
+     8       6
+    10       5
+  the ten worst:
+    2.54 A  C-O      sep 2  medium__amide__DMET-GLY__medium_0020 F7.O - E9.CD  [apj_i1/loop7]
+    2.59 A  C-O      sep 2  medium__amide__DTYR-GLY__medium_0003 K1.CE - L3.O  [apj_i1/loop7]
+    2.60 A  C-N      sep 2  medium__amide__DLYS-GLY__medium_0021 L3.CD1 - F5.N  [apj_i1/loop7]
+    2.63 A  C-O      sep 2  medium__amide__SER-GLY__medium_0019 F7.O - E9.CD  [apj_i1/loop7]
+    2.63 A  C-O      sep 2  medium__amide__DASN-GLY__medium_0035 F7.O - E9.CG  [apj_i1/loop7]
+    2.67 A  C-O      sep 2  medium__amide__DSER-GLY__medium_0031 F7.O - E9.CG  [apj_i1/loop7]
+    2.67 A  C-O      sep 2  medium__amide__DLEU-GLY__medium_0007 F7.O - E9.CG  [apj_i1/loop7]
+    2.68 A  C-O      sep 2  medium__amide__DVAL-GLY__medium_0045 F7.O - E9.CG  [apj_i1/loop7]
+    2.68 A  C-O      sep 2  medium__amide__ASP-GLY__medium_0045 F7.O - E9.CG  [apj_i1/loop7]
+    2.68 A  C-O      sep 2  medium__amide__DGLN-GLY__medium_0012 F7.O - E9.CD  [apj_i1/loop7]
+
+3. WHAT THE SAME FUNCTION READS ON REAL PROTEIN  (10-residue sliding windows)
+  9v32 Fab H                         n=198   min 2.96  p10 3.00  median 3.19  p90 3.66   under 3.0: 16 (8%)
+  9v32 Fab L                         n=206   min 2.90  p10 3.08  median 3.23  p90 3.51   under 3.0: 9 (4%)
+  9v32 antigen A                     n=162   min 2.97  p10 2.98  median 3.13  p90 3.26   under 3.0: 28 (17%)
+  apj nanobody                       n=114   min 3.10  p10 3.11  median 3.21  p90 3.49   under 3.0: 0 (0%)
+  apj receptor                       n=342   min 2.66  p10 3.01  median 3.15  p90 3.27   under 3.0: 34 (10%)
+  apj nanobody relaxed               n=114   min 3.04  p10 3.05  median 3.26  p90 3.57   under 3.0: 0 (0%)
+
+  and the designs' own starting points, whole:
+    apj scaffold short (relaxed)       8 res   non-polar 3.26   polar 2.81   PASSES
+    apj scaffold medium (relaxed)      10 res   non-polar 3.25   polar 2.77   PASSES
+    uOR scaffold short (relaxed)       8 res   non-polar 3.05   polar 2.76   PASSES
+4. A CLASS-AWARE GATE, CALIBRATED ON THE CONTROLS
+  class      experimental protein (n=1136 windows) designs (n=336)
+             p1    p5    median                 p1    p5    median
+  C-C         3.22  3.39    3.77             3.02  3.15    3.53
+  C-polar     2.81  2.97    3.18             2.63  2.75    3.05
+  polar-polar  2.30  2.51    2.88             2.30  2.47    2.82
+
+  thresholds set at the 1st percentile of experimental protein: C-C 3.22, C-polar 2.81, polar-polar 2.30
+  rejection rate            current gate      class-aware gate
+    designs                  148/336 (44%)      61/336 (18%)
+    experimental protein     171/1136 (15%)      39/1136 (3%)  <- must be near zero
+
+  per cell, current gate vs class-aware:
+    apj_i1/medium/loop7          n=117  current  87 fail (74%)   class-aware  42 fail (36%)
+    apj_i1/short/loop7           n=121  current  28 fail (23%)   class-aware   7 fail ( 6%)
+    apj_i1/short/omega           n=37   current   9 fail (24%)   class-aware   1 fail ( 3%)
+    uor_i1/medium/loop7          n=23   current  11 fail (48%)   class-aware   7 fail (30%)
+    uor_i1/short/loop7           n=38   current  13 fail (34%)   class-aware   4 fail (11%)
+

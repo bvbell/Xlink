@@ -1,0 +1,19 @@
+the synthesis picks under the ring-restrained relax
+before: /scratch/users/bvbell/xlink/cyclize/runs/4-results/2026-12-16_i1-unrestrained.SUPERSEDED
+after:  /scratch/users/bvbell/xlink/cyclize/runs/4-results/2026-12-18_i1-short-ring-restrained.FINAL   (arm shown: tight)
+
+pick                               tier       ddg b     ddg a    tors b  tors a   clean b/a   rank b->a  
+---------------------------------------------------------------------------------------------------------
+short__amide__DMET-GLY__short_0037 1          -41.1     -39.0     4.790   4.010   yes/yes     3->5
+short__amide__DLEU-GLY__short_0044 1          -42.9     -40.8     3.677   3.143   yes/yes     1->4
+short__amide__DASN-GLY__short_0043 1          -36.5     -36.1     6.280   5.706   yes/yes     9->12
+short__amide__SER-GLY__short_0024  1          -38.3     -36.2     7.731   7.138   yes/yes     6->10
+short__amide__DALA-GLY__short_0025 2          -40.8     -40.9     3.367   2.891   yes/yes     4->3
+short__amide__DGLN-GLY__short_0048 2          -39.4     -38.4    12.611  12.649   yes/yes     5->7
+short__amide__DTHR-GLY__short_0006 2          -35.9     -36.1     5.419   4.859   yes/yes     11->11
+short__amide__DSER-GLY__short_0007 3          -32.6     -31.6     9.131   7.423   yes/yes     23->24
+
+8 of 8 picks still clean in both arms under the restrained relax.
+
+Reminder: a pick is a BASIN representative, and cluster_size is in recommended.csv.
+A deep basin at slightly worse ddG still beats a singleton for synthesis.

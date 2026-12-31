@@ -1,0 +1,4 @@
+relax_arm,target,scaffold,route,build_arm,structure,motif_rmsd,motif_rmsd_relaxed,motif_rmsd_relaxed_all,pep_shift,post_min_receptor_dist,post_min_motif_receptor_dist,post_min_added_receptor_dist,post_omega_max_dev,post_n_cis,post_closure_ON,post_ss_dist,post_ss_chi3,post_n_bad_chirality,post_intra_min,post_intra_min_polar,dG_separated,dSASA_int,ddg,total_score,post_error
+tight,uor_i1,medium,amide,loop7,medium__amide__DTYR-GLY__medium_0042,0.002,0.031,5.327,0.147,2.73,2.77,2.73,14.4,0,2.2,,,0,2.99,2.59,-21.685,1983.534,-22.193,-722.489,
+tight,uor_i1,medium,amide,loop7,medium__amide__DVAL-GLY__medium_0021,0.001,0.026,4.952,0.068,2.67,2.67,2.72,23.19,0,2.246,,,0,3.12,2.72,-13.018,1866.289,-12.968,-704.611,
+tight,uor_i1,medium,amide,loop7,medium__amide__DVAL-GLY__medium_0041,0.002,0.033,5.607,0.125,2.47,2.47,3.88,13.56,0,2.181,,,0,3.12,2.56,4.813,1837.180,3.912,-700.326,

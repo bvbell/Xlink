@@ -1,0 +1,9 @@
+tier,target,build_arm,structure,sequence,i1_residue,cluster_size,ddg_tight,torsion_tight,rationale
+1,apj_i1,omega,short__amide__DMET-GLY__short_0037,VLGFIFPEmG,DME,31,-41.089,4.79,"best all-round: top-3 ddG, near-lowest strain, 31-design basin"
+1,apj_i1,omega,short__amide__DLEU-GLY__short_0044,VLGFIFPElG,DLE,2,-42.860,3.677,best binder and lowest strain; Pareto-optimal
+1,apj_i1,omega,short__amide__DASN-GLY__short_0043,VLGFIFPEnG,DAN,34,-36.531,6.28,deepest basin among strong binders (34 designs)
+1,apj_i1,omega,short__amide__SER-GLY__short_0024,VLGFIFPESG,SER,26,-38.251,7.731,best L-residue at i+1; 26-design basin
+2,apj_i1,omega,short__amide__DALA-GLY__short_0025,VLGFIFPEaG,DAL,2,-40.752,3.367,second Pareto point; smallest i+1 sidechain
+2,apj_i1,loop7,short__amide__DGLN-GLY__short_0048,VLGFIFPEqG,DGN,11,-39.406,12.611,best loop7 binder with a real basin
+2,apj_i1,loop7,short__amide__DTHR-GLY__short_0006,VLGFIFPEtG,DTH,13,-35.886,5.419,best loop7 strain with a real basin
+3,apj_i1,omega,short__amide__DSER-GLY__short_0007,VLGFIFPEsG,DSE,37,-32.643,9.131,"reproducibility control: deepest basin (37), mid score"

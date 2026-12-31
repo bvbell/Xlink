@@ -1,0 +1,337 @@
+target,scaffold,arm,route,variant,cluster,size,representative,max_rmsd_to_rep,motif_rmsd,members
+apj_i1,medium,loop7,amide,medium__amide__ASN-GLY,0,1,medium_0035.pdb,0.0,0.0036645115674525646,medium_0035.pdb
+apj_i1,medium,loop7,amide,medium__amide__ASP-GLY,0,1,medium_0037.pdb,0.0,0.0038216987613702994,medium_0037.pdb
+apj_i1,medium,loop7,amide,medium__amide__ASP-GLY,1,1,medium_0044.pdb,0.0,0.0038995898961457875,medium_0044.pdb
+apj_i1,medium,loop7,amide,medium__amide__ASP-GLY,2,1,medium_0045.pdb,0.0,0.00399544269455962,medium_0045.pdb
+apj_i1,medium,loop7,amide,medium__amide__DALA-GLY,0,2,medium_0026.pdb,0.97,0.003695948635047038,medium_0026.pdb medium_0044.pdb
+apj_i1,medium,loop7,amide,medium__amide__DALA-GLY,1,1,medium_0002.pdb,0.0,0.0038773283338304756,medium_0002.pdb
+apj_i1,medium,loop7,amide,medium__amide__DALA-GLY,2,1,medium_0010.pdb,0.0,0.0036782651924507684,medium_0010.pdb
+apj_i1,medium,loop7,amide,medium__amide__DALA-GLY,3,1,medium_0020.pdb,0.0,0.0038687707516327063,medium_0020.pdb
+apj_i1,medium,loop7,amide,medium__amide__DALA-GLY,4,1,medium_0038.pdb,0.0,0.00386650046394777,medium_0038.pdb
+apj_i1,medium,loop7,amide,medium__amide__DALA-GLY,5,1,medium_0040.pdb,0.0,0.0035993538925234007,medium_0040.pdb
+apj_i1,medium,loop7,amide,medium__amide__DALA-GLY,6,1,medium_0047.pdb,0.0,0.00399544269455962,medium_0047.pdb
+apj_i1,medium,loop7,amide,medium__amide__DARG-GLY,0,3,medium_0006.pdb,1.045,0.003636443857165356,medium_0006.pdb medium_0008.pdb medium_0047.pdb
+apj_i1,medium,loop7,amide,medium__amide__DARG-GLY,1,2,medium_0022.pdb,0.656,0.0035376162544944107,medium_0022.pdb medium_0045.pdb
+apj_i1,medium,loop7,amide,medium__amide__DARG-GLY,2,1,medium_0009.pdb,0.0,0.003819380761247048,medium_0009.pdb
+apj_i1,medium,loop7,amide,medium__amide__DARG-GLY,3,1,medium_0011.pdb,0.0,0.004000474745025642,medium_0011.pdb
+apj_i1,medium,loop7,amide,medium__amide__DARG-GLY,4,1,medium_0026.pdb,0.0,0.0036492081057887,medium_0026.pdb
+apj_i1,medium,loop7,amide,medium__amide__DARG-GLY,5,1,medium_0031.pdb,0.0,0.00399544269455962,medium_0031.pdb
+apj_i1,medium,loop7,amide,medium__amide__DASN-GLY,0,1,medium_0001.pdb,0.0,0.0037382933982162943,medium_0001.pdb
+apj_i1,medium,loop7,amide,medium__amide__DASN-GLY,1,1,medium_0010.pdb,0.0,0.0035993538925234007,medium_0010.pdb
+apj_i1,medium,loop7,amide,medium__amide__DASN-GLY,2,1,medium_0035.pdb,0.0,0.003964341870513669,medium_0035.pdb
+apj_i1,medium,loop7,amide,medium__amide__DASN-GLY,3,1,medium_0050.pdb,0.0,0.0037728911917596112,medium_0050.pdb
+apj_i1,medium,loop7,amide,medium__amide__DASP-GLY,0,4,medium_0019.pdb,0.795,0.0035993538925234007,medium_0019.pdb medium_0038.pdb medium_0043.pdb medium_0045.pdb
+apj_i1,medium,loop7,amide,medium__amide__DASP-GLY,1,2,medium_0048.pdb,0.93,0.00376502120836508,medium_0014.pdb medium_0048.pdb
+apj_i1,medium,loop7,amide,medium__amide__DASP-GLY,2,1,medium_0009.pdb,0.0,0.0037400337682217456,medium_0009.pdb
+apj_i1,medium,loop7,amide,medium__amide__DASP-GLY,3,1,medium_0015.pdb,0.0,0.0036746485545470055,medium_0015.pdb
+apj_i1,medium,loop7,amide,medium__amide__DASP-GLY,4,1,medium_0027.pdb,0.0,0.0038106112345076878,medium_0027.pdb
+apj_i1,medium,loop7,amide,medium__amide__DGLN-GLY,0,3,medium_0050.pdb,0.922,0.0036370249154234627,medium_0027.pdb medium_0048.pdb medium_0050.pdb
+apj_i1,medium,loop7,amide,medium__amide__DGLN-GLY,1,2,medium_0011.pdb,0.932,0.0038313313660254533,medium_0011.pdb medium_0026.pdb
+apj_i1,medium,loop7,amide,medium__amide__DGLN-GLY,2,1,medium_0006.pdb,0.0,0.003818612782286466,medium_0006.pdb
+apj_i1,medium,loop7,amide,medium__amide__DGLN-GLY,3,1,medium_0008.pdb,0.0,0.003946486917666126,medium_0008.pdb
+apj_i1,medium,loop7,amide,medium__amide__DGLN-GLY,4,1,medium_0012.pdb,0.0,0.003967450820940247,medium_0012.pdb
+apj_i1,medium,loop7,amide,medium__amide__DGLN-GLY,5,1,medium_0022.pdb,0.0,0.003862625644162406,medium_0022.pdb
+apj_i1,medium,loop7,amide,medium__amide__DGLN-GLY,6,1,medium_0030.pdb,0.0,0.00374302051807546,medium_0030.pdb
+apj_i1,medium,loop7,amide,medium__amide__DGLN-GLY,7,1,medium_0037.pdb,0.0,0.00391194884203559,medium_0037.pdb
+apj_i1,medium,loop7,amide,medium__amide__DGLU-GLY,0,5,medium_0037.pdb,1.153,0.0036544084063558414,medium_0033.pdb medium_0037.pdb medium_0038.pdb medium_0046.pdb medium_0049.pdb
+apj_i1,medium,loop7,amide,medium__amide__DGLU-GLY,1,3,medium_0030.pdb,0.796,0.0035908139725645723,medium_0005.pdb medium_0030.pdb medium_0031.pdb
+apj_i1,medium,loop7,amide,medium__amide__DGLU-GLY,2,1,medium_0035.pdb,0.0,0.0038252365694572197,medium_0035.pdb
+apj_i1,medium,loop7,amide,medium__amide__DHIS-GLY,0,1,medium_0006.pdb,0.0,0.0037913872855720745,medium_0006.pdb
+apj_i1,medium,loop7,amide,medium__amide__DHIS-GLY,1,1,medium_0009.pdb,0.0,0.0037152915069666365,medium_0009.pdb
+apj_i1,medium,loop7,amide,medium__amide__DHIS-GLY,2,1,medium_0011.pdb,0.0,0.0037632768550311642,medium_0011.pdb
+apj_i1,medium,loop7,amide,medium__amide__DHIS-GLY,3,1,medium_0020.pdb,0.0,0.0038869581351070356,medium_0020.pdb
+apj_i1,medium,loop7,amide,medium__amide__DHIS-GLY,4,1,medium_0021.pdb,0.0,0.003875974849876003,medium_0021.pdb
+apj_i1,medium,loop7,amide,medium__amide__DHIS-GLY,5,1,medium_0043.pdb,0.0,0.00399544269455962,medium_0043.pdb
+apj_i1,medium,loop7,amide,medium__amide__DHIS-GLY,6,1,medium_0047.pdb,0.0,0.00399544269455962,medium_0047.pdb
+apj_i1,medium,loop7,amide,medium__amide__DILE-GLY,0,7,medium_0009.pdb,0.979,0.0035586289360253647,medium_0002.pdb medium_0007.pdb medium_0008.pdb medium_0009.pdb medium_0023.pdb medium_0031.pdb medium_0034.pdb
+apj_i1,medium,loop7,amide,medium__amide__DILE-GLY,1,2,medium_0047.pdb,0.771,0.0036985061347215493,medium_0033.pdb medium_0047.pdb
+apj_i1,medium,loop7,amide,medium__amide__DILE-GLY,2,1,medium_0015.pdb,0.0,0.0037227341261819123,medium_0015.pdb
+apj_i1,medium,loop7,amide,medium__amide__DILE-GLY,3,1,medium_0016.pdb,0.0,0.003997410094462262,medium_0016.pdb
+apj_i1,medium,loop7,amide,medium__amide__DILE-GLY,4,1,medium_0026.pdb,0.0,0.0037018519679296092,medium_0026.pdb
+apj_i1,medium,loop7,amide,medium__amide__DILE-GLY,5,1,medium_0035.pdb,0.0,0.0035847934469760076,medium_0035.pdb
+apj_i1,medium,loop7,amide,medium__amide__DILE-GLY,6,1,medium_0050.pdb,0.0,0.0035993538925234007,medium_0050.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLEU-GLY,0,5,medium_0011.pdb,1.262,0.0035993538925234007,medium_0011.pdb medium_0029.pdb medium_0031.pdb medium_0034.pdb medium_0036.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLEU-GLY,1,2,medium_0017.pdb,0.988,0.00362783772152904,medium_0003.pdb medium_0017.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLEU-GLY,2,2,medium_0038.pdb,0.794,0.003693553637005892,medium_0038.pdb medium_0041.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLEU-GLY,3,1,medium_0007.pdb,0.0,0.003952510945164785,medium_0007.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLEU-GLY,4,1,medium_0027.pdb,0.0,0.0037135794660677923,medium_0027.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLEU-GLY,5,1,medium_0042.pdb,0.0,0.003906224532761844,medium_0042.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLYS-GLY,0,4,medium_0022.pdb,1.1,0.003740301146450851,medium_0009.pdb medium_0022.pdb medium_0029.pdb medium_0031.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLYS-GLY,1,2,medium_0024.pdb,0.945,0.003697759065431498,medium_0024.pdb medium_0042.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLYS-GLY,2,1,medium_0002.pdb,0.0,0.00360135407172593,medium_0002.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLYS-GLY,3,1,medium_0006.pdb,0.0,0.003834063996997359,medium_0006.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLYS-GLY,4,1,medium_0021.pdb,0.0,0.0037974426797116136,medium_0021.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLYS-GLY,5,1,medium_0038.pdb,0.0,0.0039007858752872805,medium_0038.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLYS-GLY,6,1,medium_0039.pdb,0.0,0.004009415670154526,medium_0039.pdb
+apj_i1,medium,loop7,amide,medium__amide__DLYS-GLY,7,1,medium_0041.pdb,0.0,0.0037199056897957374,medium_0041.pdb
+apj_i1,medium,loop7,amide,medium__amide__DMET-GLY,0,3,medium_0037.pdb,1.038,0.003687058474727447,medium_0008.pdb medium_0025.pdb medium_0037.pdb
+apj_i1,medium,loop7,amide,medium__amide__DMET-GLY,1,2,medium_0034.pdb,0.882,0.0035253562523640735,medium_0009.pdb medium_0034.pdb
+apj_i1,medium,loop7,amide,medium__amide__DMET-GLY,2,2,medium_0020.pdb,0.362,0.0037161287260226695,medium_0020.pdb medium_0028.pdb
+apj_i1,medium,loop7,amide,medium__amide__DMET-GLY,3,1,medium_0001.pdb,0.0,0.003932323832320268,medium_0001.pdb
+apj_i1,medium,loop7,amide,medium__amide__DMET-GLY,4,1,medium_0021.pdb,0.0,0.003960182043048816,medium_0021.pdb
+apj_i1,medium,loop7,amide,medium__amide__DMET-GLY,5,1,medium_0026.pdb,0.0,0.0038819187924470544,medium_0026.pdb
+apj_i1,medium,loop7,amide,medium__amide__DMET-GLY,6,1,medium_0027.pdb,0.0,0.00399544269455962,medium_0027.pdb
+apj_i1,medium,loop7,amide,medium__amide__DMET-GLY,7,1,medium_0035.pdb,0.0,0.004016838507839117,medium_0035.pdb
+apj_i1,medium,loop7,amide,medium__amide__DMET-GLY,8,1,medium_0039.pdb,0.0,0.0038285284838653825,medium_0039.pdb
+apj_i1,medium,loop7,amide,medium__amide__DMET-GLY,9,1,medium_0045.pdb,0.0,0.0038320423167178845,medium_0045.pdb
+apj_i1,medium,loop7,amide,medium__amide__DPHE-GLY,0,3,medium_0043.pdb,1.021,0.0036485183247861167,medium_0012.pdb medium_0031.pdb medium_0043.pdb
+apj_i1,medium,loop7,amide,medium__amide__DPHE-GLY,1,2,medium_0010.pdb,0.885,0.003943679465038233,medium_0010.pdb medium_0014.pdb
+apj_i1,medium,loop7,amide,medium__amide__DPHE-GLY,2,1,medium_0001.pdb,0.0,0.0037784274722316444,medium_0001.pdb
+apj_i1,medium,loop7,amide,medium__amide__DPHE-GLY,3,1,medium_0002.pdb,0.0,0.0036835406262739887,medium_0002.pdb
+apj_i1,medium,loop7,amide,medium__amide__DPHE-GLY,4,1,medium_0030.pdb,0.0,0.004088648956262061,medium_0030.pdb
+apj_i1,medium,loop7,amide,medium__amide__DPHE-GLY,5,1,medium_0038.pdb,0.0,0.004009484599816911,medium_0038.pdb
+apj_i1,medium,loop7,amide,medium__amide__DPHE-GLY,6,1,medium_0039.pdb,0.0,0.003740228329307319,medium_0039.pdb
+apj_i1,medium,loop7,amide,medium__amide__DPHE-GLY,7,1,medium_0050.pdb,0.0,0.0038710229957577384,medium_0050.pdb
+apj_i1,medium,loop7,amide,medium__amide__DSER-GLY,0,1,medium_0030.pdb,0.0,0.00399544269455962,medium_0030.pdb
+apj_i1,medium,loop7,amide,medium__amide__DSER-GLY,1,1,medium_0031.pdb,0.0,0.003576430929633667,medium_0031.pdb
+apj_i1,medium,loop7,amide,medium__amide__DSER-GLY,2,1,medium_0035.pdb,0.0,0.00399544269455962,medium_0035.pdb
+apj_i1,medium,loop7,amide,medium__amide__DSER-GLY,3,1,medium_0040.pdb,0.0,0.003965674802157808,medium_0040.pdb
+apj_i1,medium,loop7,amide,medium__amide__DSER-GLY,4,1,medium_0041.pdb,0.0,0.003606541659351055,medium_0041.pdb
+apj_i1,medium,loop7,amide,medium__amide__DTHR-GLY,0,2,medium_0030.pdb,0.901,0.00399544269455962,medium_0030.pdb medium_0050.pdb
+apj_i1,medium,loop7,amide,medium__amide__DTHR-GLY,1,1,medium_0006.pdb,0.0,0.0035933224282991023,medium_0006.pdb
+apj_i1,medium,loop7,amide,medium__amide__DTHR-GLY,2,1,medium_0025.pdb,0.0,0.0035993538925234007,medium_0025.pdb
+apj_i1,medium,loop7,amide,medium__amide__DTHR-GLY,3,1,medium_0026.pdb,0.0,0.0036732458277763287,medium_0026.pdb
+apj_i1,medium,loop7,amide,medium__amide__DTHR-GLY,4,1,medium_0036.pdb,0.0,0.00399544269455962,medium_0036.pdb
+apj_i1,medium,loop7,amide,medium__amide__DTRP-GLY,0,3,medium_0002.pdb,1.19,0.0037115518632414987,medium_0002.pdb medium_0007.pdb medium_0022.pdb
+apj_i1,medium,loop7,amide,medium__amide__DTRP-GLY,1,2,medium_0028.pdb,0.924,0.00399544269455962,medium_0010.pdb medium_0028.pdb
+apj_i1,medium,loop7,amide,medium__amide__DTRP-GLY,2,1,medium_0018.pdb,0.0,0.003785808319728368,medium_0018.pdb
+apj_i1,medium,loop7,amide,medium__amide__DTRP-GLY,3,1,medium_0040.pdb,0.0,0.003964540403196566,medium_0040.pdb
+apj_i1,medium,loop7,amide,medium__amide__DTYR-GLY,0,1,medium_0003.pdb,0.0,0.0037096004551101136,medium_0003.pdb
+apj_i1,medium,loop7,amide,medium__amide__DTYR-GLY,1,1,medium_0011.pdb,0.0,0.0038260347876115154,medium_0011.pdb
+apj_i1,medium,loop7,amide,medium__amide__DTYR-GLY,2,1,medium_0032.pdb,0.0,0.00371099308533733,medium_0032.pdb
+apj_i1,medium,loop7,amide,medium__amide__DTYR-GLY,3,1,medium_0045.pdb,0.0,0.004009816189866537,medium_0045.pdb
+apj_i1,medium,loop7,amide,medium__amide__DVAL-GLY,0,2,medium_0033.pdb,0.892,0.003872547978552653,medium_0033.pdb medium_0037.pdb
+apj_i1,medium,loop7,amide,medium__amide__DVAL-GLY,1,1,medium_0004.pdb,0.0,0.0035993538925234007,medium_0004.pdb
+apj_i1,medium,loop7,amide,medium__amide__DVAL-GLY,2,1,medium_0022.pdb,0.0,0.003945833754166804,medium_0022.pdb
+apj_i1,medium,loop7,amide,medium__amide__DVAL-GLY,3,1,medium_0034.pdb,0.0,0.003813837701786806,medium_0034.pdb
+apj_i1,medium,loop7,amide,medium__amide__DVAL-GLY,4,1,medium_0042.pdb,0.0,0.00398020192114207,medium_0042.pdb
+apj_i1,medium,loop7,amide,medium__amide__DVAL-GLY,5,1,medium_0045.pdb,0.0,0.00399544269455962,medium_0045.pdb
+apj_i1,medium,loop7,amide,medium__amide__DVAL-GLY,6,1,medium_0046.pdb,0.0,0.0037503327468024687,medium_0046.pdb
+apj_i1,medium,loop7,amide,medium__amide__HIS-GLY,0,2,medium_0025.pdb,0.919,0.003671526466519517,medium_0014.pdb medium_0025.pdb
+apj_i1,medium,loop7,amide,medium__amide__HIS-GLY,1,1,medium_0050.pdb,0.0,0.0039466263020171395,medium_0050.pdb
+apj_i1,medium,loop7,amide,medium__amide__SER-GLY,0,3,medium_0024.pdb,1.102,0.0037965411370841353,medium_0012.pdb medium_0024.pdb medium_0025.pdb
+apj_i1,medium,loop7,amide,medium__amide__SER-GLY,1,2,medium_0021.pdb,0.637,0.0036362634259900378,medium_0014.pdb medium_0021.pdb
+apj_i1,medium,loop7,amide,medium__amide__SER-GLY,2,2,medium_0042.pdb,0.648,0.0037139604462776196,medium_0018.pdb medium_0042.pdb
+apj_i1,medium,loop7,amide,medium__amide__SER-GLY,3,1,medium_0005.pdb,0.0,0.003768260622525339,medium_0005.pdb
+apj_i1,medium,loop7,amide,medium__amide__SER-GLY,4,1,medium_0019.pdb,0.0,0.003744932776725779,medium_0019.pdb
+apj_i1,medium,loop7,amide,medium__amide__SER-GLY,5,1,medium_0032.pdb,0.0,0.0037240569177890643,medium_0032.pdb
+apj_i1,medium,loop7,amide,medium__amide__SER-GLY,6,1,medium_0048.pdb,0.0,0.0038049832036577053,medium_0048.pdb
+apj_i1,short,loop7,amide,short__amide__ASN-GLY,0,13,short_0034.pdb,1.058,0.0003702916855143484,short_0002.pdb short_0004.pdb short_0008.pdb short_0011.pdb short_0015.pdb short_0017.pdb short_0020.pdb short_0023.pdb short_0025.pdb short_0030.pdb short_0032.pdb short_0034.pdb short_0039.pdb
+apj_i1,short,loop7,amide,short__amide__ASN-GLY,1,1,short_0012.pdb,0.0,0.0008984851927215347,short_0012.pdb
+apj_i1,short,loop7,amide,short__amide__ASN-GLY,2,1,short_0013.pdb,0.0,0.000937003522662929,short_0013.pdb
+apj_i1,short,loop7,amide,short__amide__ASN-GLY,3,1,short_0026.pdb,0.0,0.0007338217495562607,short_0026.pdb
+apj_i1,short,loop7,amide,short__amide__ASP-GLY,0,7,short_0017.pdb,1.26,0.0005033648060062553,short_0010.pdb short_0017.pdb short_0032.pdb short_0034.pdb short_0037.pdb short_0044.pdb short_0049.pdb
+apj_i1,short,loop7,amide,short__amide__ASP-GLY,1,2,short_0038.pdb,0.526,0.0006865727586576471,short_0038.pdb short_0050.pdb
+apj_i1,short,loop7,amide,short__amide__ASP-GLY,2,1,short_0001.pdb,0.0,0.0005770852924312577,short_0001.pdb
+apj_i1,short,loop7,amide,short__amide__ASP-GLY,3,1,short_0008.pdb,0.0,0.0005812402547187937,short_0008.pdb
+apj_i1,short,loop7,amide,short__amide__ASP-GLY,4,1,short_0036.pdb,0.0,0.000857222891447271,short_0036.pdb
+apj_i1,short,loop7,amide,short__amide__ASP-GLY,5,1,short_0047.pdb,0.0,0.0008534980457286388,short_0047.pdb
+apj_i1,short,loop7,amide,short__amide__DALA-GLY,0,9,short_0027.pdb,1.247,0.0005182902378379054,short_0001.pdb short_0005.pdb short_0009.pdb short_0024.pdb short_0026.pdb short_0027.pdb short_0028.pdb short_0036.pdb short_0040.pdb
+apj_i1,short,loop7,amide,short__amide__DALA-GLY,1,8,short_0006.pdb,1.328,0.0004864866802150065,short_0004.pdb short_0006.pdb short_0008.pdb short_0018.pdb short_0019.pdb short_0020.pdb short_0023.pdb short_0033.pdb
+apj_i1,short,loop7,amide,short__amide__DALA-GLY,2,6,short_0046.pdb,1.307,0.000673871759670835,short_0011.pdb short_0030.pdb short_0032.pdb short_0045.pdb short_0046.pdb short_0047.pdb
+apj_i1,short,loop7,amide,short__amide__DALA-GLY,3,2,short_0021.pdb,0.891,0.0009096690247186344,short_0014.pdb short_0021.pdb
+apj_i1,short,loop7,amide,short__amide__DALA-GLY,4,1,short_0022.pdb,0.0,0.0006521252355887842,short_0022.pdb
+apj_i1,short,loop7,amide,short__amide__DALA-GLY,5,1,short_0034.pdb,0.0,0.0008549103757968819,short_0034.pdb
+apj_i1,short,loop7,amide,short__amide__DARG-GLY,0,14,short_0034.pdb,1.464,0.0005979463331889103,short_0004.pdb short_0009.pdb short_0011.pdb short_0012.pdb short_0019.pdb short_0026.pdb short_0031.pdb short_0034.pdb short_0037.pdb short_0038.pdb short_0039.pdb short_0040.pdb short_0043.pdb short_0048.pdb
+apj_i1,short,loop7,amide,short__amide__DARG-GLY,1,6,short_0029.pdb,0.957,0.0006163665083355697,short_0005.pdb short_0024.pdb short_0025.pdb short_0029.pdb short_0030.pdb short_0050.pdb
+apj_i1,short,loop7,amide,short__amide__DARG-GLY,2,4,short_0045.pdb,1.015,0.0006110528185377382,short_0008.pdb short_0016.pdb short_0027.pdb short_0045.pdb
+apj_i1,short,loop7,amide,short__amide__DARG-GLY,3,2,short_0006.pdb,0.254,0.0005418547368821905,short_0006.pdb short_0044.pdb
+apj_i1,short,loop7,amide,short__amide__DARG-GLY,4,1,short_0002.pdb,0.0,0.0008545269009192122,short_0002.pdb
+apj_i1,short,loop7,amide,short__amide__DARG-GLY,5,1,short_0046.pdb,0.0,0.0008740924269528741,short_0046.pdb
+apj_i1,short,loop7,amide,short__amide__DASN-GLY,0,14,short_0019.pdb,1.525,0.0006265573856987361,short_0008.pdb short_0012.pdb short_0019.pdb short_0024.pdb short_0025.pdb short_0028.pdb short_0032.pdb short_0033.pdb short_0036.pdb short_0040.pdb short_0042.pdb short_0044.pdb short_0045.pdb short_0047.pdb
+apj_i1,short,loop7,amide,short__amide__DASN-GLY,1,6,short_0020.pdb,1.182,0.0005792471022277666,short_0013.pdb short_0017.pdb short_0020.pdb short_0022.pdb short_0026.pdb short_0037.pdb
+apj_i1,short,loop7,amide,short__amide__DASN-GLY,2,5,short_0015.pdb,1.185,0.0005501067244202667,short_0015.pdb short_0023.pdb short_0027.pdb short_0031.pdb short_0034.pdb
+apj_i1,short,loop7,amide,short__amide__DASN-GLY,3,2,short_0049.pdb,0.789,0.0007506791824200132,short_0029.pdb short_0049.pdb
+apj_i1,short,loop7,amide,short__amide__DASN-GLY,4,2,short_0030.pdb,0.701,0.0005749174328139756,short_0030.pdb short_0046.pdb
+apj_i1,short,loop7,amide,short__amide__DASN-GLY,5,1,short_0014.pdb,0.0,0.0008512715725150768,short_0014.pdb
+apj_i1,short,loop7,amide,short__amide__DASP-GLY,0,16,short_0022.pdb,1.448,0.0005926254555644591,short_0007.pdb short_0009.pdb short_0012.pdb short_0014.pdb short_0018.pdb short_0020.pdb short_0022.pdb short_0026.pdb short_0032.pdb short_0033.pdb short_0037.pdb short_0039.pdb short_0040.pdb short_0042.pdb short_0046.pdb short_0049.pdb
+apj_i1,short,loop7,amide,short__amide__DASP-GLY,1,6,short_0004.pdb,1.144,0.0005268065631078144,short_0004.pdb short_0011.pdb short_0013.pdb short_0015.pdb short_0016.pdb short_0028.pdb
+apj_i1,short,loop7,amide,short__amide__DASP-GLY,2,5,short_0038.pdb,0.84,0.0006381854435236642,short_0006.pdb short_0019.pdb short_0038.pdb short_0041.pdb short_0048.pdb
+apj_i1,short,loop7,amide,short__amide__DASP-GLY,3,3,short_0001.pdb,1.003,0.000710680822385491,short_0001.pdb short_0031.pdb short_0050.pdb
+apj_i1,short,loop7,amide,short__amide__DASP-GLY,4,1,short_0035.pdb,0.0,0.0005776588242084539,short_0035.pdb
+apj_i1,short,loop7,amide,short__amide__DGLN-GLY,0,11,short_0048.pdb,1.549,0.0003618788576268962,short_0006.pdb short_0007.pdb short_0008.pdb short_0012.pdb short_0019.pdb short_0028.pdb short_0031.pdb short_0034.pdb short_0040.pdb short_0048.pdb short_0050.pdb
+apj_i1,short,loop7,amide,short__amide__DGLN-GLY,1,8,short_0046.pdb,1.288,0.0005797472498532962,short_0004.pdb short_0022.pdb short_0030.pdb short_0032.pdb short_0033.pdb short_0041.pdb short_0045.pdb short_0046.pdb
+apj_i1,short,loop7,amide,short__amide__DGLN-GLY,2,3,short_0036.pdb,0.808,0.0005564936845711483,short_0011.pdb short_0036.pdb short_0039.pdb
+apj_i1,short,loop7,amide,short__amide__DGLN-GLY,3,2,short_0001.pdb,0.946,0.0009338836586000501,short_0001.pdb short_0035.pdb
+apj_i1,short,loop7,amide,short__amide__DGLN-GLY,4,2,short_0026.pdb,0.98,0.0007506791824200132,short_0026.pdb short_0047.pdb
+apj_i1,short,loop7,amide,short__amide__DGLN-GLY,5,2,short_0043.pdb,0.524,0.0007512682009434004,short_0027.pdb short_0043.pdb
+apj_i1,short,loop7,amide,short__amide__DGLU-GLY,0,15,short_0011.pdb,1.646,0.0005501407470003527,short_0006.pdb short_0010.pdb short_0011.pdb short_0013.pdb short_0018.pdb short_0019.pdb short_0021.pdb short_0024.pdb short_0028.pdb short_0034.pdb short_0035.pdb short_0039.pdb short_0042.pdb short_0044.pdb short_0047.pdb
+apj_i1,short,loop7,amide,short__amide__DGLU-GLY,1,7,short_0038.pdb,1.233,0.0003811949362554342,short_0001.pdb short_0007.pdb short_0012.pdb short_0025.pdb short_0037.pdb short_0038.pdb short_0043.pdb
+apj_i1,short,loop7,amide,short__amide__DGLU-GLY,2,3,short_0023.pdb,1.091,0.0008022035496705221,short_0023.pdb short_0027.pdb short_0046.pdb
+apj_i1,short,loop7,amide,short__amide__DGLU-GLY,3,1,short_0026.pdb,0.0,0.0007604751655086316,short_0026.pdb
+apj_i1,short,loop7,amide,short__amide__DGLU-GLY,4,1,short_0041.pdb,0.0,0.0007387995124700715,short_0041.pdb
+apj_i1,short,loop7,amide,short__amide__DGLU-GLY,5,1,short_0048.pdb,0.0,0.0008799968523867206,short_0048.pdb
+apj_i1,short,loop7,amide,short__amide__DHIS-GLY,0,12,short_0018.pdb,1.301,0.0005560778052046808,short_0002.pdb short_0003.pdb short_0009.pdb short_0018.pdb short_0022.pdb short_0030.pdb short_0035.pdb short_0037.pdb short_0041.pdb short_0043.pdb short_0045.pdb short_0047.pdb
+apj_i1,short,loop7,amide,short__amide__DHIS-GLY,1,8,short_0013.pdb,1.285,0.000609070942027748,short_0001.pdb short_0006.pdb short_0007.pdb short_0008.pdb short_0013.pdb short_0021.pdb short_0023.pdb short_0024.pdb
+apj_i1,short,loop7,amide,short__amide__DHIS-GLY,2,6,short_0027.pdb,0.997,0.0005536655925787858,short_0011.pdb short_0014.pdb short_0027.pdb short_0028.pdb short_0033.pdb short_0042.pdb
+apj_i1,short,loop7,amide,short__amide__DHIS-GLY,3,2,short_0012.pdb,0.891,0.0006065083944640124,short_0004.pdb short_0012.pdb
+apj_i1,short,loop7,amide,short__amide__DHIS-GLY,4,1,short_0026.pdb,0.0,0.0007506791824200132,short_0026.pdb
+apj_i1,short,loop7,amide,short__amide__DHIS-GLY,5,1,short_0031.pdb,0.0,0.0007506791824200132,short_0031.pdb
+apj_i1,short,loop7,amide,short__amide__DHIS-GLY,6,1,short_0034.pdb,0.0,0.0007543897521086649,short_0034.pdb
+apj_i1,short,loop7,amide,short__amide__DILE-GLY,0,15,short_0022.pdb,1.538,0.0003907645253050905,short_0001.pdb short_0003.pdb short_0010.pdb short_0019.pdb short_0021.pdb short_0022.pdb short_0024.pdb short_0026.pdb short_0031.pdb short_0032.pdb short_0033.pdb short_0036.pdb short_0047.pdb short_0048.pdb short_0049.pdb
+apj_i1,short,loop7,amide,short__amide__DILE-GLY,1,5,short_0045.pdb,1.023,0.00046387390125249105,short_0009.pdb short_0029.pdb short_0034.pdb short_0039.pdb short_0045.pdb
+apj_i1,short,loop7,amide,short__amide__DILE-GLY,2,3,short_0016.pdb,1.114,0.0006370935763252727,short_0014.pdb short_0016.pdb short_0017.pdb
+apj_i1,short,loop7,amide,short__amide__DILE-GLY,3,2,short_0037.pdb,0.715,0.000706007044584961,short_0002.pdb short_0037.pdb
+apj_i1,short,loop7,amide,short__amide__DILE-GLY,4,1,short_0044.pdb,0.0,0.0010128242643671938,short_0044.pdb
+apj_i1,short,loop7,amide,short__amide__DLEU-GLY,0,11,short_0006.pdb,1.19,0.0004591285352326476,short_0002.pdb short_0006.pdb short_0011.pdb short_0017.pdb short_0019.pdb short_0022.pdb short_0026.pdb short_0027.pdb short_0032.pdb short_0034.pdb short_0048.pdb
+apj_i1,short,loop7,amide,short__amide__DLEU-GLY,1,5,short_0036.pdb,1.0,0.0004086129864459126,short_0030.pdb short_0033.pdb short_0036.pdb short_0040.pdb short_0041.pdb
+apj_i1,short,loop7,amide,short__amide__DLEU-GLY,2,2,short_0015.pdb,0.912,0.0005324411276367208,short_0015.pdb short_0018.pdb
+apj_i1,short,loop7,amide,short__amide__DLEU-GLY,3,1,short_0010.pdb,0.0,0.0007101211142126354,short_0010.pdb
+apj_i1,short,loop7,amide,short__amide__DLEU-GLY,4,1,short_0016.pdb,0.0,0.000590679356129744,short_0016.pdb
+apj_i1,short,loop7,amide,short__amide__DLEU-GLY,5,1,short_0021.pdb,0.0,0.0008252909725949001,short_0021.pdb
+apj_i1,short,loop7,amide,short__amide__DLEU-GLY,6,1,short_0035.pdb,0.0,0.0009538194767758092,short_0035.pdb
+apj_i1,short,loop7,amide,short__amide__DLYS-GLY,0,13,short_0007.pdb,1.429,0.0004649524649664155,short_0003.pdb short_0006.pdb short_0007.pdb short_0008.pdb short_0009.pdb short_0027.pdb short_0030.pdb short_0033.pdb short_0039.pdb short_0040.pdb short_0044.pdb short_0045.pdb short_0048.pdb
+apj_i1,short,loop7,amide,short__amide__DLYS-GLY,1,8,short_0005.pdb,0.975,0.0006422172270942534,short_0001.pdb short_0004.pdb short_0005.pdb short_0018.pdb short_0026.pdb short_0036.pdb short_0043.pdb short_0050.pdb
+apj_i1,short,loop7,amide,short__amide__DLYS-GLY,2,6,short_0028.pdb,1.032,0.0008125380108318751,short_0011.pdb short_0013.pdb short_0016.pdb short_0019.pdb short_0028.pdb short_0046.pdb
+apj_i1,short,loop7,amide,short__amide__DLYS-GLY,3,3,short_0002.pdb,1.11,0.0010094389004943745,short_0002.pdb short_0014.pdb short_0037.pdb
+apj_i1,short,loop7,amide,short__amide__DLYS-GLY,4,2,short_0023.pdb,0.501,0.0005882321812216334,short_0023.pdb short_0034.pdb
+apj_i1,short,loop7,amide,short__amide__DLYS-GLY,5,1,short_0010.pdb,0.0,0.0005378608191773864,short_0010.pdb
+apj_i1,short,loop7,amide,short__amide__DLYS-GLY,6,1,short_0017.pdb,0.0,0.0007841848873265104,short_0017.pdb
+apj_i1,short,loop7,amide,short__amide__DMET-GLY,0,8,short_0030.pdb,0.993,0.0004302213613638238,short_0004.pdb short_0006.pdb short_0015.pdb short_0030.pdb short_0033.pdb short_0042.pdb short_0045.pdb short_0049.pdb
+apj_i1,short,loop7,amide,short__amide__DMET-GLY,1,7,short_0046.pdb,1.221,0.0005492917371959546,short_0002.pdb short_0007.pdb short_0023.pdb short_0039.pdb short_0041.pdb short_0044.pdb short_0046.pdb
+apj_i1,short,loop7,amide,short__amide__DMET-GLY,2,4,short_0019.pdb,1.015,0.0007751109106336484,short_0009.pdb short_0012.pdb short_0019.pdb short_0040.pdb
+apj_i1,short,loop7,amide,short__amide__DMET-GLY,3,1,short_0010.pdb,0.0,0.0008053500017505996,short_0010.pdb
+apj_i1,short,loop7,amide,short__amide__DMET-GLY,4,1,short_0034.pdb,0.0,0.0007650566404338924,short_0034.pdb
+apj_i1,short,loop7,amide,short__amide__DPHE-GLY,0,12,short_0042.pdb,1.067,0.0005688892166377142,short_0001.pdb short_0002.pdb short_0016.pdb short_0022.pdb short_0023.pdb short_0024.pdb short_0026.pdb short_0027.pdb short_0032.pdb short_0041.pdb short_0042.pdb short_0044.pdb
+apj_i1,short,loop7,amide,short__amide__DPHE-GLY,1,7,short_0040.pdb,1.225,0.0006366204216577931,short_0009.pdb short_0013.pdb short_0034.pdb short_0035.pdb short_0040.pdb short_0046.pdb short_0049.pdb
+apj_i1,short,loop7,amide,short__amide__DPHE-GLY,2,3,short_0014.pdb,1.059,0.0006010120269702217,short_0007.pdb short_0014.pdb short_0050.pdb
+apj_i1,short,loop7,amide,short__amide__DPHE-GLY,3,2,short_0017.pdb,0.751,0.0004344734725786899,short_0017.pdb short_0031.pdb
+apj_i1,short,loop7,amide,short__amide__DSER-GLY,0,9,short_0020.pdb,0.948,0.0005464663050622168,short_0003.pdb short_0007.pdb short_0020.pdb short_0029.pdb short_0037.pdb short_0040.pdb short_0044.pdb short_0048.pdb short_0049.pdb
+apj_i1,short,loop7,amide,short__amide__DSER-GLY,1,6,short_0035.pdb,1.253,0.0005925494919439793,short_0010.pdb short_0019.pdb short_0027.pdb short_0034.pdb short_0035.pdb short_0050.pdb
+apj_i1,short,loop7,amide,short__amide__DSER-GLY,2,3,short_0008.pdb,0.821,0.0008496571070775882,short_0008.pdb short_0036.pdb short_0043.pdb
+apj_i1,short,loop7,amide,short__amide__DSER-GLY,3,3,short_0014.pdb,1.064,0.0005147251235556765,short_0011.pdb short_0014.pdb short_0033.pdb
+apj_i1,short,loop7,amide,short__amide__DSER-GLY,4,2,short_0015.pdb,0.756,0.0004955000323867201,short_0015.pdb short_0023.pdb
+apj_i1,short,loop7,amide,short__amide__DSER-GLY,5,1,short_0001.pdb,0.0,0.0009974804524569756,short_0001.pdb
+apj_i1,short,loop7,amide,short__amide__DSER-GLY,6,1,short_0025.pdb,0.0,0.0007506791824200132,short_0025.pdb
+apj_i1,short,loop7,amide,short__amide__DSER-GLY,7,1,short_0042.pdb,0.0,0.0007517697522323824,short_0042.pdb
+apj_i1,short,loop7,amide,short__amide__DTHR-GLY,0,13,short_0006.pdb,1.198,0.0006179871478662432,short_0001.pdb short_0006.pdb short_0011.pdb short_0014.pdb short_0021.pdb short_0022.pdb short_0023.pdb short_0027.pdb short_0030.pdb short_0036.pdb short_0037.pdb short_0042.pdb short_0046.pdb
+apj_i1,short,loop7,amide,short__amide__DTHR-GLY,1,6,short_0048.pdb,1.08,0.0005739635099613716,short_0005.pdb short_0009.pdb short_0025.pdb short_0031.pdb short_0032.pdb short_0048.pdb
+apj_i1,short,loop7,amide,short__amide__DTHR-GLY,2,4,short_0002.pdb,0.96,0.0007096438089105658,short_0002.pdb short_0012.pdb short_0013.pdb short_0015.pdb
+apj_i1,short,loop7,amide,short__amide__DTHR-GLY,3,1,short_0003.pdb,0.0,0.001077636272598532,short_0003.pdb
+apj_i1,short,loop7,amide,short__amide__DTRP-GLY,0,12,short_0023.pdb,1.576,0.0005057687266575686,short_0007.pdb short_0010.pdb short_0014.pdb short_0022.pdb short_0023.pdb short_0028.pdb short_0029.pdb short_0032.pdb short_0038.pdb short_0042.pdb short_0043.pdb short_0046.pdb
+apj_i1,short,loop7,amide,short__amide__DTRP-GLY,1,6,short_0034.pdb,1.267,0.0006228639749966038,short_0002.pdb short_0016.pdb short_0024.pdb short_0031.pdb short_0034.pdb short_0044.pdb
+apj_i1,short,loop7,amide,short__amide__DTRP-GLY,2,2,short_0003.pdb,0.913,0.0004310822367997321,short_0003.pdb short_0041.pdb
+apj_i1,short,loop7,amide,short__amide__DTRP-GLY,3,2,short_0030.pdb,0.979,0.0006987973225888605,short_0009.pdb short_0030.pdb
+apj_i1,short,loop7,amide,short__amide__DTRP-GLY,4,1,short_0036.pdb,0.0,0.0007118564318196024,short_0036.pdb
+apj_i1,short,loop7,amide,short__amide__DTYR-GLY,0,11,short_0020.pdb,1.367,0.0006135187671840751,short_0001.pdb short_0003.pdb short_0006.pdb short_0014.pdb short_0020.pdb short_0025.pdb short_0027.pdb short_0032.pdb short_0036.pdb short_0038.pdb short_0040.pdb
+apj_i1,short,loop7,amide,short__amide__DTYR-GLY,1,7,short_0046.pdb,1.226,0.0007170146989839757,short_0008.pdb short_0012.pdb short_0013.pdb short_0017.pdb short_0028.pdb short_0044.pdb short_0046.pdb
+apj_i1,short,loop7,amide,short__amide__DTYR-GLY,2,7,short_0049.pdb,1.264,0.0005771292194573003,short_0002.pdb short_0007.pdb short_0015.pdb short_0021.pdb short_0033.pdb short_0035.pdb short_0049.pdb
+apj_i1,short,loop7,amide,short__amide__DTYR-GLY,3,2,short_0005.pdb,0.884,0.0009140422452951052,short_0005.pdb short_0022.pdb
+apj_i1,short,loop7,amide,short__amide__DTYR-GLY,4,1,short_0041.pdb,0.0,0.0008302809637859306,short_0041.pdb
+apj_i1,short,loop7,amide,short__amide__DTYR-GLY,5,1,short_0045.pdb,0.0,0.0011114462379289314,short_0045.pdb
+apj_i1,short,loop7,amide,short__amide__DTYR-GLY,6,1,short_0048.pdb,0.0,0.0009006420674847396,short_0048.pdb
+apj_i1,short,loop7,amide,short__amide__DVAL-GLY,0,9,short_0004.pdb,1.414,0.00042139230089865623,short_0001.pdb short_0003.pdb short_0004.pdb short_0012.pdb short_0017.pdb short_0020.pdb short_0025.pdb short_0028.pdb short_0046.pdb
+apj_i1,short,loop7,amide,short__amide__DVAL-GLY,1,8,short_0041.pdb,1.204,0.0005781992559484909,short_0009.pdb short_0013.pdb short_0021.pdb short_0022.pdb short_0024.pdb short_0034.pdb short_0041.pdb short_0047.pdb
+apj_i1,short,loop7,amide,short__amide__DVAL-GLY,2,1,short_0002.pdb,0.0,0.0007744695065048893,short_0002.pdb
+apj_i1,short,loop7,amide,short__amide__DVAL-GLY,3,1,short_0008.pdb,0.0,0.0006754224923569481,short_0008.pdb
+apj_i1,short,loop7,amide,short__amide__DVAL-GLY,4,1,short_0015.pdb,0.0,0.00091980389812165,short_0015.pdb
+apj_i1,short,loop7,amide,short__amide__DVAL-GLY,5,1,short_0030.pdb,0.0,0.0009701319011921809,short_0030.pdb
+apj_i1,short,loop7,amide,short__amide__DVAL-GLY,6,1,short_0032.pdb,0.0,0.0007270877848819942,short_0032.pdb
+apj_i1,short,loop7,amide,short__amide__DVAL-GLY,7,1,short_0045.pdb,0.0,0.0005015556568042983,short_0045.pdb
+apj_i1,short,loop7,amide,short__amide__HIS-GLY,0,10,short_0044.pdb,0.966,0.0006698979568116264,short_0004.pdb short_0011.pdb short_0014.pdb short_0016.pdb short_0026.pdb short_0042.pdb short_0044.pdb short_0045.pdb short_0047.pdb short_0050.pdb
+apj_i1,short,loop7,amide,short__amide__HIS-GLY,1,1,short_0015.pdb,0.0,0.0008256632663765844,short_0015.pdb
+apj_i1,short,loop7,amide,short__amide__HIS-GLY,2,1,short_0019.pdb,0.0,0.0005598568658108572,short_0019.pdb
+apj_i1,short,loop7,amide,short__amide__HIS-GLY,3,1,short_0036.pdb,0.0,0.0008420059551627275,short_0036.pdb
+apj_i1,short,loop7,amide,short__amide__SER-GLY,0,8,short_0039.pdb,1.484,0.0004674133347938714,short_0021.pdb short_0024.pdb short_0027.pdb short_0028.pdb short_0032.pdb short_0039.pdb short_0043.pdb short_0046.pdb
+apj_i1,short,loop7,amide,short__amide__SER-GLY,1,5,short_0049.pdb,0.895,0.0006147420215127429,short_0004.pdb short_0010.pdb short_0031.pdb short_0034.pdb short_0049.pdb
+apj_i1,short,loop7,amide,short__amide__SER-GLY,2,1,short_0013.pdb,0.0,0.0005471842010397967,short_0013.pdb
+apj_i1,short,loop7,amide,short__amide__SER-GLY,3,1,short_0029.pdb,0.0,0.0007454113432231265,short_0029.pdb
+apj_i1,short,loop7,amide,short__amide__SER-GLY,4,1,short_0048.pdb,0.0,0.0007114572934657817,short_0048.pdb
+apj_i1,short,omega,amide,short__amide__ASN-GLY,0,19,short_0034.pdb,1.432,0.0005550897466487627,short_0001.pdb short_0003.pdb short_0004.pdb short_0009.pdb short_0011.pdb short_0012.pdb short_0018.pdb short_0020.pdb short_0021.pdb short_0025.pdb short_0026.pdb short_0027.pdb short_0030.pdb short_0031.pdb short_0034.pdb short_0039.pdb short_0045.pdb short_0047.pdb short_0049.pdb
+apj_i1,short,omega,amide,short__amide__ASN-GLY,1,1,short_0029.pdb,0.0,0.0005878314694877239,short_0029.pdb
+apj_i1,short,omega,amide,short__amide__ASN-GLY,2,1,short_0040.pdb,0.0,0.0009764113848939345,short_0040.pdb
+apj_i1,short,omega,amide,short__amide__ASN-GLY,3,1,short_0042.pdb,0.0,0.0007539202100468003,short_0042.pdb
+apj_i1,short,omega,amide,short__amide__ASP-GLY,0,11,short_0036.pdb,1.258,0.00034386521949137224,short_0001.pdb short_0007.pdb short_0009.pdb short_0021.pdb short_0028.pdb short_0029.pdb short_0032.pdb short_0036.pdb short_0038.pdb short_0045.pdb short_0048.pdb
+apj_i1,short,omega,amide,short__amide__DALA-GLY,0,39,short_0016.pdb,1.158,0.00047368018326693784,short_0001.pdb short_0003.pdb short_0004.pdb short_0005.pdb short_0006.pdb short_0007.pdb short_0008.pdb short_0010.pdb short_0012.pdb short_0015.pdb short_0016.pdb short_0017.pdb short_0018.pdb short_0019.pdb short_0020.pdb short_0021.pdb short_0022.pdb short_0026.pdb short_0027.pdb short_0028.pdb short_0029.pdb short_0030.pdb short_0032.pdb short_0033.pdb short_0034.pdb short_0035.pdb short_0036.pdb short_0037.pdb short_0038.pdb short_0039.pdb short_0041.pdb short_0042.pdb short_0043.pdb short_0044.pdb short_0046.pdb short_0047.pdb short_0048.pdb short_0049.pdb short_0050.pdb
+apj_i1,short,omega,amide,short__amide__DALA-GLY,1,2,short_0025.pdb,0.917,0.0006274232716561133,short_0024.pdb short_0025.pdb
+apj_i1,short,omega,amide,short__amide__DALA-GLY,2,1,short_0009.pdb,0.0,0.0005878314694877239,short_0009.pdb
+apj_i1,short,omega,amide,short__amide__DALA-GLY,3,1,short_0013.pdb,0.0,0.0008143472581921474,short_0013.pdb
+apj_i1,short,omega,amide,short__amide__DARG-GLY,0,32,short_0009.pdb,1.161,0.0005648273641723171,short_0001.pdb short_0002.pdb short_0003.pdb short_0004.pdb short_0005.pdb short_0006.pdb short_0007.pdb short_0009.pdb short_0011.pdb short_0012.pdb short_0013.pdb short_0014.pdb short_0015.pdb short_0019.pdb short_0020.pdb short_0021.pdb short_0022.pdb short_0024.pdb short_0025.pdb short_0026.pdb short_0028.pdb short_0029.pdb short_0030.pdb short_0031.pdb short_0034.pdb short_0037.pdb short_0038.pdb short_0039.pdb short_0044.pdb short_0045.pdb short_0047.pdb short_0050.pdb
+apj_i1,short,omega,amide,short__amide__DARG-GLY,1,1,short_0046.pdb,0.0,0.00045034271876596434,short_0046.pdb
+apj_i1,short,omega,amide,short__amide__DASN-GLY,0,34,short_0043.pdb,1.256,0.0004575439958592889,short_0002.pdb short_0003.pdb short_0006.pdb short_0007.pdb short_0008.pdb short_0009.pdb short_0010.pdb short_0011.pdb short_0012.pdb short_0014.pdb short_0019.pdb short_0020.pdb short_0021.pdb short_0024.pdb short_0026.pdb short_0027.pdb short_0031.pdb short_0032.pdb short_0033.pdb short_0034.pdb short_0035.pdb short_0037.pdb short_0038.pdb short_0039.pdb short_0040.pdb short_0042.pdb short_0043.pdb short_0044.pdb short_0045.pdb short_0046.pdb short_0047.pdb short_0048.pdb short_0049.pdb short_0050.pdb
+apj_i1,short,omega,amide,short__amide__DASN-GLY,1,1,short_0041.pdb,0.0,0.0008152709918630339,short_0041.pdb
+apj_i1,short,omega,amide,short__amide__DASP-GLY,0,37,short_0040.pdb,1.015,0.0004801399272059588,short_0001.pdb short_0002.pdb short_0003.pdb short_0004.pdb short_0005.pdb short_0006.pdb short_0007.pdb short_0009.pdb short_0010.pdb short_0011.pdb short_0014.pdb short_0015.pdb short_0017.pdb short_0018.pdb short_0020.pdb short_0021.pdb short_0022.pdb short_0023.pdb short_0024.pdb short_0025.pdb short_0026.pdb short_0027.pdb short_0030.pdb short_0031.pdb short_0032.pdb short_0035.pdb short_0036.pdb short_0038.pdb short_0040.pdb short_0041.pdb short_0042.pdb short_0044.pdb short_0045.pdb short_0047.pdb short_0048.pdb short_0049.pdb short_0050.pdb
+apj_i1,short,omega,amide,short__amide__DGLN-GLY,0,39,short_0034.pdb,1.013,0.0004595457482950946,short_0001.pdb short_0002.pdb short_0003.pdb short_0006.pdb short_0007.pdb short_0008.pdb short_0009.pdb short_0010.pdb short_0011.pdb short_0012.pdb short_0013.pdb short_0014.pdb short_0015.pdb short_0016.pdb short_0018.pdb short_0019.pdb short_0022.pdb short_0023.pdb short_0024.pdb short_0026.pdb short_0027.pdb short_0028.pdb short_0029.pdb short_0030.pdb short_0031.pdb short_0032.pdb short_0033.pdb short_0034.pdb short_0035.pdb short_0037.pdb short_0039.pdb short_0040.pdb short_0041.pdb short_0042.pdb short_0043.pdb short_0045.pdb short_0047.pdb short_0048.pdb short_0049.pdb
+apj_i1,short,omega,amide,short__amide__DGLU-GLY,0,34,short_0010.pdb,1.224,0.0005078406894343777,short_0001.pdb short_0002.pdb short_0004.pdb short_0005.pdb short_0007.pdb short_0008.pdb short_0009.pdb short_0010.pdb short_0011.pdb short_0012.pdb short_0013.pdb short_0014.pdb short_0015.pdb short_0016.pdb short_0017.pdb short_0018.pdb short_0020.pdb short_0021.pdb short_0022.pdb short_0023.pdb short_0024.pdb short_0025.pdb short_0026.pdb short_0028.pdb short_0030.pdb short_0031.pdb short_0032.pdb short_0035.pdb short_0037.pdb short_0039.pdb short_0042.pdb short_0043.pdb short_0045.pdb short_0050.pdb
+apj_i1,short,omega,amide,short__amide__DGLU-GLY,1,1,short_0003.pdb,0.0,0.0005878314694877239,short_0003.pdb
+apj_i1,short,omega,amide,short__amide__DGLU-GLY,2,1,short_0033.pdb,0.0,0.0005878314694877239,short_0033.pdb
+apj_i1,short,omega,amide,short__amide__DHIS-GLY,0,34,short_0021.pdb,1.069,0.00047502052002679966,short_0001.pdb short_0002.pdb short_0003.pdb short_0004.pdb short_0006.pdb short_0008.pdb short_0010.pdb short_0011.pdb short_0012.pdb short_0013.pdb short_0015.pdb short_0016.pdb short_0018.pdb short_0020.pdb short_0021.pdb short_0022.pdb short_0023.pdb short_0024.pdb short_0025.pdb short_0026.pdb short_0028.pdb short_0029.pdb short_0031.pdb short_0032.pdb short_0033.pdb short_0034.pdb short_0036.pdb short_0037.pdb short_0039.pdb short_0040.pdb short_0041.pdb short_0045.pdb short_0047.pdb short_0048.pdb
+apj_i1,short,omega,amide,short__amide__DHIS-GLY,1,1,short_0017.pdb,0.0,0.0007946396479743721,short_0017.pdb
+apj_i1,short,omega,amide,short__amide__DILE-GLY,0,27,short_0016.pdb,1.139,0.00039207146229667275,short_0001.pdb short_0002.pdb short_0003.pdb short_0006.pdb short_0007.pdb short_0008.pdb short_0009.pdb short_0011.pdb short_0015.pdb short_0016.pdb short_0018.pdb short_0023.pdb short_0024.pdb short_0025.pdb short_0027.pdb short_0029.pdb short_0031.pdb short_0034.pdb short_0035.pdb short_0037.pdb short_0038.pdb short_0039.pdb short_0041.pdb short_0042.pdb short_0044.pdb short_0046.pdb short_0047.pdb
+apj_i1,short,omega,amide,short__amide__DLEU-GLY,0,33,short_0019.pdb,1.256,0.0003929710367244502,short_0001.pdb short_0002.pdb short_0004.pdb short_0005.pdb short_0008.pdb short_0009.pdb short_0010.pdb short_0012.pdb short_0013.pdb short_0014.pdb short_0016.pdb short_0018.pdb short_0019.pdb short_0020.pdb short_0023.pdb short_0024.pdb short_0026.pdb short_0028.pdb short_0029.pdb short_0030.pdb short_0032.pdb short_0035.pdb short_0036.pdb short_0037.pdb short_0038.pdb short_0039.pdb short_0040.pdb short_0041.pdb short_0042.pdb short_0045.pdb short_0046.pdb short_0047.pdb short_0048.pdb
+apj_i1,short,omega,amide,short__amide__DLEU-GLY,1,2,short_0044.pdb,0.142,0.0005706285250796451,short_0033.pdb short_0044.pdb
+apj_i1,short,omega,amide,short__amide__DLYS-GLY,0,30,short_0012.pdb,1.385,0.0005385532581927292,short_0002.pdb short_0003.pdb short_0005.pdb short_0006.pdb short_0007.pdb short_0010.pdb short_0012.pdb short_0013.pdb short_0014.pdb short_0015.pdb short_0017.pdb short_0018.pdb short_0020.pdb short_0023.pdb short_0024.pdb short_0026.pdb short_0027.pdb short_0030.pdb short_0031.pdb short_0033.pdb short_0034.pdb short_0035.pdb short_0036.pdb short_0037.pdb short_0039.pdb short_0040.pdb short_0042.pdb short_0043.pdb short_0045.pdb short_0046.pdb
+apj_i1,short,omega,amide,short__amide__DLYS-GLY,1,1,short_0038.pdb,0.0,0.0005878314694877239,short_0038.pdb
+apj_i1,short,omega,amide,short__amide__DMET-GLY,0,31,short_0037.pdb,1.593,0.000444886939842848,short_0001.pdb short_0005.pdb short_0006.pdb short_0007.pdb short_0008.pdb short_0009.pdb short_0013.pdb short_0014.pdb short_0015.pdb short_0016.pdb short_0017.pdb short_0019.pdb short_0021.pdb short_0022.pdb short_0023.pdb short_0025.pdb short_0026.pdb short_0029.pdb short_0030.pdb short_0032.pdb short_0033.pdb short_0034.pdb short_0035.pdb short_0037.pdb short_0038.pdb short_0039.pdb short_0043.pdb short_0047.pdb short_0048.pdb short_0049.pdb short_0050.pdb
+apj_i1,short,omega,amide,short__amide__DPHE-GLY,0,42,short_0008.pdb,1.134,0.0005817000948168652,short_0001.pdb short_0002.pdb short_0003.pdb short_0004.pdb short_0005.pdb short_0007.pdb short_0008.pdb short_0009.pdb short_0010.pdb short_0011.pdb short_0012.pdb short_0013.pdb short_0014.pdb short_0015.pdb short_0016.pdb short_0017.pdb short_0018.pdb short_0019.pdb short_0020.pdb short_0021.pdb short_0022.pdb short_0023.pdb short_0024.pdb short_0025.pdb short_0026.pdb short_0027.pdb short_0028.pdb short_0029.pdb short_0030.pdb short_0031.pdb short_0032.pdb short_0033.pdb short_0034.pdb short_0035.pdb short_0036.pdb short_0038.pdb short_0039.pdb short_0040.pdb short_0041.pdb short_0043.pdb short_0044.pdb short_0046.pdb
+apj_i1,short,omega,amide,short__amide__DSER-GLY,0,37,short_0007.pdb,1.3,0.0005196143449140763,short_0001.pdb short_0002.pdb short_0003.pdb short_0004.pdb short_0005.pdb short_0006.pdb short_0007.pdb short_0008.pdb short_0009.pdb short_0011.pdb short_0012.pdb short_0013.pdb short_0014.pdb short_0015.pdb short_0016.pdb short_0018.pdb short_0020.pdb short_0021.pdb short_0022.pdb short_0023.pdb short_0024.pdb short_0027.pdb short_0028.pdb short_0029.pdb short_0032.pdb short_0033.pdb short_0035.pdb short_0037.pdb short_0038.pdb short_0040.pdb short_0041.pdb short_0042.pdb short_0043.pdb short_0045.pdb short_0047.pdb short_0048.pdb short_0049.pdb
+apj_i1,short,omega,amide,short__amide__DTHR-GLY,0,37,short_0012.pdb,1.121,0.0005710551367121395,short_0002.pdb short_0003.pdb short_0004.pdb short_0005.pdb short_0007.pdb short_0008.pdb short_0009.pdb short_0010.pdb short_0011.pdb short_0012.pdb short_0013.pdb short_0014.pdb short_0015.pdb short_0016.pdb short_0017.pdb short_0024.pdb short_0025.pdb short_0026.pdb short_0027.pdb short_0028.pdb short_0029.pdb short_0030.pdb short_0032.pdb short_0033.pdb short_0035.pdb short_0037.pdb short_0039.pdb short_0040.pdb short_0041.pdb short_0042.pdb short_0043.pdb short_0045.pdb short_0046.pdb short_0047.pdb short_0048.pdb short_0049.pdb short_0050.pdb
+apj_i1,short,omega,amide,short__amide__DTRP-GLY,0,41,short_0035.pdb,1.173,0.00048307043487473035,short_0001.pdb short_0002.pdb short_0003.pdb short_0004.pdb short_0005.pdb short_0006.pdb short_0007.pdb short_0008.pdb short_0009.pdb short_0010.pdb short_0011.pdb short_0012.pdb short_0013.pdb short_0014.pdb short_0017.pdb short_0019.pdb short_0020.pdb short_0021.pdb short_0022.pdb short_0023.pdb short_0024.pdb short_0025.pdb short_0026.pdb short_0027.pdb short_0028.pdb short_0029.pdb short_0031.pdb short_0034.pdb short_0035.pdb short_0036.pdb short_0038.pdb short_0039.pdb short_0040.pdb short_0041.pdb short_0043.pdb short_0044.pdb short_0045.pdb short_0046.pdb short_0047.pdb short_0048.pdb short_0049.pdb
+apj_i1,short,omega,amide,short__amide__DTRP-GLY,1,1,short_0030.pdb,0.0,0.000854430342563607,short_0030.pdb
+apj_i1,short,omega,amide,short__amide__DTYR-GLY,0,37,short_0023.pdb,1.314,0.0004825913123418123,short_0001.pdb short_0002.pdb short_0003.pdb short_0004.pdb short_0005.pdb short_0007.pdb short_0008.pdb short_0010.pdb short_0011.pdb short_0014.pdb short_0015.pdb short_0017.pdb short_0018.pdb short_0019.pdb short_0020.pdb short_0021.pdb short_0022.pdb short_0023.pdb short_0024.pdb short_0025.pdb short_0026.pdb short_0027.pdb short_0028.pdb short_0029.pdb short_0032.pdb short_0033.pdb short_0035.pdb short_0038.pdb short_0041.pdb short_0042.pdb short_0043.pdb short_0044.pdb short_0045.pdb short_0046.pdb short_0047.pdb short_0048.pdb short_0049.pdb
+apj_i1,short,omega,amide,short__amide__DVAL-GLY,0,35,short_0016.pdb,1.333,0.00040613555066628163,short_0001.pdb short_0002.pdb short_0004.pdb short_0005.pdb short_0006.pdb short_0009.pdb short_0010.pdb short_0011.pdb short_0012.pdb short_0013.pdb short_0014.pdb short_0015.pdb short_0016.pdb short_0017.pdb short_0018.pdb short_0019.pdb short_0020.pdb short_0021.pdb short_0023.pdb short_0025.pdb short_0027.pdb short_0028.pdb short_0029.pdb short_0030.pdb short_0033.pdb short_0034.pdb short_0036.pdb short_0038.pdb short_0040.pdb short_0043.pdb short_0044.pdb short_0046.pdb short_0047.pdb short_0049.pdb short_0050.pdb
+apj_i1,short,omega,amide,short__amide__HIS-GLY,0,10,short_0020.pdb,0.884,0.0005878314694877239,short_0010.pdb short_0012.pdb short_0016.pdb short_0017.pdb short_0020.pdb short_0027.pdb short_0041.pdb short_0046.pdb short_0048.pdb short_0050.pdb
+apj_i1,short,omega,amide,short__amide__HIS-GLY,1,1,short_0040.pdb,0.0,0.0005878314694877239,short_0040.pdb
+apj_i1,short,omega,amide,short__amide__HIS-GLY,2,1,short_0047.pdb,0.0,0.0003771028279347422,short_0047.pdb
+apj_i1,short,omega,amide,short__amide__SER-GLY,0,26,short_0024.pdb,1.434,0.0005510783697495087,short_0001.pdb short_0002.pdb short_0004.pdb short_0005.pdb short_0006.pdb short_0008.pdb short_0009.pdb short_0016.pdb short_0021.pdb short_0023.pdb short_0024.pdb short_0025.pdb short_0030.pdb short_0031.pdb short_0033.pdb short_0035.pdb short_0036.pdb short_0037.pdb short_0039.pdb short_0041.pdb short_0042.pdb short_0043.pdb short_0044.pdb short_0045.pdb short_0046.pdb short_0050.pdb
+uor_i1,medium,loop7,amide,medium__amide__ASN-GLY,0,1,medium_0021.pdb,0.0,0.0016165052880410197,medium_0021.pdb
+uor_i1,medium,loop7,amide,medium__amide__ASP-GLY,0,1,medium_0010.pdb,0.0,0.0013948985035363152,medium_0010.pdb
+uor_i1,medium,loop7,amide,medium__amide__DARG-GLY,0,1,medium_0021.pdb,0.0,0.0013607978372221594,medium_0021.pdb
+uor_i1,medium,loop7,amide,medium__amide__DARG-GLY,1,1,medium_0047.pdb,0.0,0.0017387481980775377,medium_0047.pdb
+uor_i1,medium,loop7,amide,medium__amide__DASN-GLY,0,1,medium_0021.pdb,0.0,0.0015057384517137326,medium_0021.pdb
+uor_i1,medium,loop7,amide,medium__amide__DASN-GLY,1,1,medium_0022.pdb,0.0,0.0015525027592593532,medium_0022.pdb
+uor_i1,medium,loop7,amide,medium__amide__DASP-GLY,0,2,medium_0050.pdb,0.985,0.001391841704417245,medium_0009.pdb medium_0050.pdb
+uor_i1,medium,loop7,amide,medium__amide__DASP-GLY,1,1,medium_0020.pdb,0.0,0.0012911842808463608,medium_0020.pdb
+uor_i1,medium,loop7,amide,medium__amide__DGLN-GLY,0,1,medium_0013.pdb,0.0,0.0013406502264204972,medium_0013.pdb
+uor_i1,medium,loop7,amide,medium__amide__DGLN-GLY,1,1,medium_0021.pdb,0.0,0.0015451944447995416,medium_0021.pdb
+uor_i1,medium,loop7,amide,medium__amide__DHIS-GLY,0,1,medium_0016.pdb,0.0,0.001332334852577184,medium_0016.pdb
+uor_i1,medium,loop7,amide,medium__amide__DILE-GLY,0,2,medium_0035.pdb,0.344,0.001455058648037949,medium_0029.pdb medium_0035.pdb
+uor_i1,medium,loop7,amide,medium__amide__DLEU-GLY,0,2,medium_0042.pdb,0.822,0.0012996557942214972,medium_0040.pdb medium_0042.pdb
+uor_i1,medium,loop7,amide,medium__amide__DLYS-GLY,0,2,medium_0037.pdb,0.294,0.0013649102887846759,medium_0019.pdb medium_0037.pdb
+uor_i1,medium,loop7,amide,medium__amide__DLYS-GLY,1,1,medium_0038.pdb,0.0,0.0013970176248224112,medium_0038.pdb
+uor_i1,medium,loop7,amide,medium__amide__DMET-GLY,0,1,medium_0002.pdb,0.0,0.0012895000018311137,medium_0002.pdb
+uor_i1,medium,loop7,amide,medium__amide__DPHE-GLY,0,1,medium_0037.pdb,0.0,0.0016165052880410197,medium_0037.pdb
+uor_i1,medium,loop7,amide,medium__amide__DSER-GLY,0,1,medium_0018.pdb,0.0,0.0013909529070573236,medium_0018.pdb
+uor_i1,medium,loop7,amide,medium__amide__DTRP-GLY,0,1,medium_0027.pdb,0.0,0.0014125028087382998,medium_0027.pdb
+uor_i1,medium,loop7,amide,medium__amide__DTYR-GLY,0,2,medium_0013.pdb,0.595,0.0014357440597615686,medium_0013.pdb medium_0040.pdb
+uor_i1,medium,loop7,amide,medium__amide__DTYR-GLY,1,1,medium_0042.pdb,0.0,0.0016288661863595854,medium_0042.pdb
+uor_i1,medium,loop7,amide,medium__amide__DVAL-GLY,0,1,medium_0021.pdb,0.0,0.001494043231408518,medium_0021.pdb
+uor_i1,medium,loop7,amide,medium__amide__DVAL-GLY,1,1,medium_0041.pdb,0.0,0.0015409938715603968,medium_0041.pdb
+uor_i1,short,loop7,amide,short__amide__ASP-GLY,0,2,short_0014.pdb,0.929,0.0013232661683303718,short_0014.pdb short_0018.pdb
+uor_i1,short,loop7,amide,short__amide__DALA-GLY,0,3,short_0020.pdb,1.025,0.0009401404528003122,short_0020.pdb short_0022.pdb short_0027.pdb
+uor_i1,short,loop7,amide,short__amide__DALA-GLY,1,1,short_0049.pdb,0.0,0.0009880229736538224,short_0049.pdb
+uor_i1,short,loop7,amide,short__amide__DARG-GLY,0,4,short_0040.pdb,0.996,0.0008364781218111194,short_0004.pdb short_0021.pdb short_0029.pdb short_0040.pdb
+uor_i1,short,loop7,amide,short__amide__DARG-GLY,1,1,short_0009.pdb,0.0,0.0012578599350065315,short_0009.pdb
+uor_i1,short,loop7,amide,short__amide__DASN-GLY,0,2,short_0030.pdb,0.711,0.0010215208779768908,short_0012.pdb short_0030.pdb
+uor_i1,short,loop7,amide,short__amide__DASP-GLY,0,6,short_0035.pdb,1.097,0.0010213496852214884,short_0008.pdb short_0009.pdb short_0014.pdb short_0035.pdb short_0044.pdb short_0047.pdb
+uor_i1,short,loop7,amide,short__amide__DGLN-GLY,0,1,short_0038.pdb,0.0,0.0010381517512979676,short_0038.pdb
+uor_i1,short,loop7,amide,short__amide__DGLU-GLY,0,4,short_0032.pdb,1.03,0.0009357695594704355,short_0008.pdb short_0011.pdb short_0032.pdb short_0048.pdb
+uor_i1,short,loop7,amide,short__amide__DGLU-GLY,1,1,short_0013.pdb,0.0,0.0013734603700466647,short_0013.pdb
+uor_i1,short,loop7,amide,short__amide__DHIS-GLY,0,3,short_0050.pdb,0.465,0.0009119792181355186,short_0021.pdb short_0045.pdb short_0050.pdb
+uor_i1,short,loop7,amide,short__amide__DHIS-GLY,1,1,short_0014.pdb,0.0,0.0009196975351390232,short_0014.pdb
+uor_i1,short,loop7,amide,short__amide__DILE-GLY,0,3,short_0013.pdb,1.082,0.0007619381288229387,short_0013.pdb short_0031.pdb short_0042.pdb
+uor_i1,short,loop7,amide,short__amide__DLEU-GLY,0,4,short_0043.pdb,0.977,0.0010468866459785702,short_0010.pdb short_0017.pdb short_0034.pdb short_0043.pdb
+uor_i1,short,loop7,amide,short__amide__DLYS-GLY,0,1,short_0010.pdb,0.0,0.0013543754106198522,short_0010.pdb
+uor_i1,short,loop7,amide,short__amide__DLYS-GLY,1,1,short_0028.pdb,0.0,0.0009553762739633603,short_0028.pdb
+uor_i1,short,loop7,amide,short__amide__DLYS-GLY,2,1,short_0033.pdb,0.0,0.0011213078587719973,short_0033.pdb
+uor_i1,short,loop7,amide,short__amide__DMET-GLY,0,1,short_0001.pdb,0.0,0.00110374724411554,short_0001.pdb
+uor_i1,short,loop7,amide,short__amide__DMET-GLY,1,1,short_0023.pdb,0.0,0.00123174881767642,short_0023.pdb
+uor_i1,short,loop7,amide,short__amide__DMET-GLY,2,1,short_0048.pdb,0.0,0.0012125658157035456,short_0048.pdb
+uor_i1,short,loop7,amide,short__amide__DPHE-GLY,0,2,short_0009.pdb,0.342,0.0011816397688975606,short_0009.pdb short_0023.pdb
+uor_i1,short,loop7,amide,short__amide__DPHE-GLY,1,2,short_0010.pdb,0.914,0.0011810553279791804,short_0010.pdb short_0030.pdb
+uor_i1,short,loop7,amide,short__amide__DSER-GLY,0,4,short_0050.pdb,1.171,0.0008665016433734753,short_0009.pdb short_0030.pdb short_0039.pdb short_0050.pdb
+uor_i1,short,loop7,amide,short__amide__DSER-GLY,1,3,short_0010.pdb,0.855,0.001060733416088349,short_0008.pdb short_0010.pdb short_0026.pdb
+uor_i1,short,loop7,amide,short__amide__DSER-GLY,2,1,short_0031.pdb,0.0,0.0012192508780413645,short_0031.pdb
+uor_i1,short,loop7,amide,short__amide__DTHR-GLY,0,3,short_0030.pdb,1.2,0.0009707088537851126,short_0030.pdb short_0041.pdb short_0042.pdb
+uor_i1,short,loop7,amide,short__amide__DTRP-GLY,0,2,short_0032.pdb,0.651,0.0010242023787004036,short_0018.pdb short_0032.pdb
+uor_i1,short,loop7,amide,short__amide__DTRP-GLY,1,1,short_0023.pdb,0.0,0.0010982375011615953,short_0023.pdb
+uor_i1,short,loop7,amide,short__amide__DTRP-GLY,2,1,short_0024.pdb,0.0,0.0011636205500322784,short_0024.pdb
+uor_i1,short,loop7,amide,short__amide__DTRP-GLY,3,1,short_0029.pdb,0.0,0.0011051110927245867,short_0029.pdb
+uor_i1,short,loop7,amide,short__amide__DTYR-GLY,0,5,short_0044.pdb,1.078,0.0009090705561728211,short_0003.pdb short_0010.pdb short_0021.pdb short_0029.pdb short_0044.pdb
+uor_i1,short,loop7,amide,short__amide__DTYR-GLY,1,1,short_0008.pdb,0.0,0.0010842916974008663,short_0008.pdb
+uor_i1,short,loop7,amide,short__amide__DTYR-GLY,2,1,short_0014.pdb,0.0,0.0011213149437507596,short_0014.pdb
+uor_i1,short,loop7,amide,short__amide__DVAL-GLY,0,5,short_0008.pdb,0.933,0.0007525353867848948,short_0002.pdb short_0005.pdb short_0008.pdb short_0034.pdb short_0040.pdb
+uor_i1,short,loop7,amide,short__amide__DVAL-GLY,1,1,short_0007.pdb,0.0,0.0013045359114204035,short_0007.pdb
+uor_i1,short,loop7,amide,short__amide__DVAL-GLY,2,1,short_0045.pdb,0.0,0.0010793790017556539,short_0045.pdb
+uor_i1,short,loop7,amide,short__amide__HIS-GLY,0,2,short_0025.pdb,0.872,0.0008618825042944577,short_0025.pdb short_0048.pdb
+uor_i1,short,loop7,amide,short__amide__SER-GLY,0,1,short_0013.pdb,0.0,0.001142406309640385,short_0013.pdb

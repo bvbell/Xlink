@@ -1,0 +1,57 @@
+stage:  CALIBRATION of the self-contact gate (validate.INTRA_MIN = 3.0 A / INTRA_MIN_POLAR = 2.6).
+        Analysis only -- nothing was built, relaxed or rescored. No number in the cohort changes
+        because of this run; what changes is whether the gate's rejections mean anything.
+
+question: the gate was added because the archived set passed through itself (worst contact 0.64 A,
+        invisible to every score term). It did that job. But on the i+1 cohort the INPUTS sit at a
+        median 3.14 A against the 3.0 A line, the relax shifts the median 0.073 A, and that flips
+        a third of the cohort; the ring-restraint smoke left the self-contact count at 18 before
+        and 18 after. So: is this gate measuring a defect, or slicing a distribution?
+
+in:     runs/4-results/2026-12-16_i1-unrestrained.SUPERSEDED/relaxed.csv + representatives.csv (tight arm, n=336)
+        the relaxed PDBs under runs/4-results/2026-12-16_i1-unrestrained.SUPERSEDED/<label>/relaxed/
+        controls  9v32_complex.pdb chains H/L/A (experimental, the project's chirality reference),
+                  apj_complex.pdb chains A/B, apj_complex_relaxed.pdb chain A,
+                  {apj,uOR}_scaffolds_relaxed/*.pdb
+        1136 sliding 10-residue windows of experimental/input protein, measured by the SAME
+        function as the designs.
+
+cmd:    /home/groups/possu/miniconda/bin/python3 scripts/selfcontact_calibration.py \
+            --out runs/5-analysis/2026-12-21_self-contact-calibration
+
+out:    report.txt, failing_contacts.csv (the offending atom pair for each failing scoring)
+
+findings:
+  1. The failures are not overlaps. 92 of 130 fall within 0.2 A of the line and the worst in the
+     whole cohort is 2.54 A; nothing resembles the 0.64-1.9 A contacts the gate was written for.
+     Pre-relax the same 336 structures read min 3.00, median 3.14 -- i.e. every one passed, and
+     61% still pass after a median shift of -0.073 A.
+  2. Every failure is C-O (96) or C-N (35). ZERO are C-C. 74 of 131 are between residues two
+     apart, i.e. local backbone/sidechain packing, not the ring folding back on itself. The
+     single most common contact is a backbone carbonyl O against a Glu sidechain carbon at i+2.
+  3. The same function rejects 15% of EXPERIMENTAL protein windows at the current thresholds
+     (9v32 Fab H 8%, antigen A 17%, apj receptor 10%, min 2.66 A). A gate that rejects real,
+     correctly-refined protein at that rate is not a quality measurement at this margin.
+  4. Cause: validate splits pairs as N/O-to-N/O vs EVERYTHING ELSE, so C-O and C-N are gated at
+     the C-C threshold. They do not pack like C-C. Measured on the controls, 1st percentile:
+     C-C 3.22, C-polar 2.81, polar-polar 2.30.
+
+proposal (NOT APPLIED -- a change to validate.py's constants reshuffles every selection in the
+        project and is the user's call):  a three-way split with each threshold at the 1st
+        percentile of experimental protein. On the i+1 tight arm that takes design rejection from
+        148/336 (44%) to 61/336 (18%) while taking the false rejection of real protein from
+        171/1136 (15%) to 39/1136 (3%) -- it rejects FEWER real structures and still rejects
+        every genuine overlap, since no C-C contact in the cohort is below 3.02 A.
+        Per cell: apj_i1/short/loop7 23% -> 6%, apj_i1/short/omega 24% -> 3%,
+        apj_i1/medium/loop7 74% -> 36% (medium is dropped regardless).
+
+note:   this is re-analysable at zero compute cost. The gate is applied by analyze_relax.py to the
+        post_* columns already on disk, not during the relax, so changing the thresholds means
+        re-running the analysis, never re-running Rosetta.
+
+caveat: the controls are windows of FOLDED protein, whose cores pack tighter than a 10-residue
+        macrocycle need to. That makes them a sound floor ("this is physically normal") and not a
+        target. The C-C bucket also contains sulfur; this cohort is amide-only so no SG appears,
+        but a disulfide route needs its own class before these thresholds are used on it.
+
+status: COMPLETE 2026-12-21. Finding stands; the threshold change is open for decision.

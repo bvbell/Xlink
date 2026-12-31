@@ -1,0 +1,5 @@
+stage: geometry test, post-fix (anchor-junction SetTorsion + omega_trans)
+job:    array 50395153 (24/24 COMPLETED, 3750 structures)
+in:     1-inputs/2026-10-30_relaxed-complexes-and-scaffolds (via *_relaxed.pdb at repo root)
+out:    scored by 3-gates/2026-11-06_main-cohort; structures read by every relax run
+status: LIVE -- this is the build output the relax reads from

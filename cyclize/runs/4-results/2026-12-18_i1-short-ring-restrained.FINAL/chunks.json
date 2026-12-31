@@ -1,0 +1,1768 @@
+[
+ {
+  "relax_arm": "loose",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0021.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0034.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0004.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0011.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0018.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0031.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0037.pdb"
+   },
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0044.pdb"
+   },
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0015.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0021.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0007.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0042.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__amide__DTHR-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__DTHR-GLY",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__amide__DTHR-GLY",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__amide__DTHR-GLY",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0041.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0004.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0044.pdb"
+   },
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0048.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0049.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0033.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0021.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0044.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0037.pdb"
+   },
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0007.pdb"
+   },
+   {
+    "variant": "short__amide__DTHR-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0024.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "uor_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0050.pdb"
+   },
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0033.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0048.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "uor_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0031.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0050.pdb"
+   },
+   {
+    "variant": "short__amide__DTHR-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0044.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0007.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0013.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0021.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0034.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0004.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0011.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0018.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0026.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0027.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0031.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0022.pdb"
+   },
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0037.pdb"
+   },
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0044.pdb"
+   },
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0015.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0021.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0007.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0042.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__amide__DTHR-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__DTHR-GLY",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__amide__DTHR-GLY",
+    "structure": "short_0006.pdb"
+   },
+   {
+    "variant": "short__amide__DTHR-GLY",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0005.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0041.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0048.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0002.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0004.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0015.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0044.pdb"
+   },
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0039.pdb"
+   },
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0048.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0049.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__amide__ASN-GLY",
+    "structure": "short_0042.pdb"
+   },
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0036.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0046.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0041.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0034.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0003.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0033.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0017.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0021.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "omega",
+  "items": [
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0019.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0044.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0037.pdb"
+   },
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0007.pdb"
+   },
+   {
+    "variant": "short__amide__DTHR-GLY",
+    "structure": "short_0012.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0016.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0047.pdb"
+   },
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0024.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "uor_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__ASP-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0020.pdb"
+   },
+   {
+    "variant": "short__amide__DALA-GLY",
+    "structure": "short_0049.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__amide__DARG-GLY",
+    "structure": "short_0040.pdb"
+   },
+   {
+    "variant": "short__amide__DASN-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DASP-GLY",
+    "structure": "short_0035.pdb"
+   },
+   {
+    "variant": "short__amide__DGLN-GLY",
+    "structure": "short_0038.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__DGLU-GLY",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__DHIS-GLY",
+    "structure": "short_0050.pdb"
+   },
+   {
+    "variant": "short__amide__DILE-GLY",
+    "structure": "short_0013.pdb"
+   },
+   {
+    "variant": "short__amide__DLEU-GLY",
+    "structure": "short_0043.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0028.pdb"
+   },
+   {
+    "variant": "short__amide__DLYS-GLY",
+    "structure": "short_0033.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0001.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__DMET-GLY",
+    "structure": "short_0048.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "uor_i1",
+  "scaffold": "short",
+  "route": "amide",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0009.pdb"
+   },
+   {
+    "variant": "short__amide__DPHE-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0010.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0031.pdb"
+   },
+   {
+    "variant": "short__amide__DSER-GLY",
+    "structure": "short_0050.pdb"
+   },
+   {
+    "variant": "short__amide__DTHR-GLY",
+    "structure": "short_0030.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0023.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0024.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0029.pdb"
+   },
+   {
+    "variant": "short__amide__DTRP-GLY",
+    "structure": "short_0032.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0014.pdb"
+   },
+   {
+    "variant": "short__amide__DTYR-GLY",
+    "structure": "short_0044.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0007.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0008.pdb"
+   },
+   {
+    "variant": "short__amide__DVAL-GLY",
+    "structure": "short_0045.pdb"
+   },
+   {
+    "variant": "short__amide__HIS-GLY",
+    "structure": "short_0025.pdb"
+   },
+   {
+    "variant": "short__amide__SER-GLY",
+    "structure": "short_0013.pdb"
+   }
+  ]
+ }
+]

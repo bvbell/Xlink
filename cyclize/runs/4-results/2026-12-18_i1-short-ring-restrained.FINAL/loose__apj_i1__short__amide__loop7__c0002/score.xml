@@ -1,0 +1,42 @@
+<ROSETTASCRIPTS>
+  <SCOREFXNS>
+    <ScoreFunction name="sfxn" weights="ref2015"/>
+    <ScoreFunction name="sfxn_cst" weights="ref2015">
+      <Reweight scoretype="coordinate_constraint" weight="1.0"/>
+      <Reweight scoretype="atom_pair_constraint" weight="1.0"/>
+      <Reweight scoretype="angle_constraint" weight="1.0"/>
+      <Reweight scoretype="dihedral_constraint" weight="1.0"/>
+    </ScoreFunction>
+  </SCOREFXNS>
+  <RESIDUE_SELECTORS><Chain name="pep" chains="P"/></RESIDUE_SELECTORS>
+  <MOVERS>
+    <PeptideCyclizeMover name="cyc" residue_selector="pep"/>
+    <VirtualRoot name="vroot" removable="true"/>
+    <AddConstraints name="addcst">
+      <CoordinateConstraintGenerator name="coordgen" sd="0.5" ca_only="true"/>
+    </AddConstraints>
+    <ConstraintSetMover name="ringcst" add_constraints="true" cst_file="/scratch/users/bvbell/xlink/cyclize/runs/20261218_relaxcst_i1_short/loose__apj_i1__short__amide__loop7__c0002/score.cst"/>
+    <FastRelax name="relax" scorefxn="sfxn_cst" repeats="1"/>
+    <RemoveConstraints name="rmcst" constraint_generators="coordgen"/>
+    <ClearConstraintsMover name="clearcst"/>
+    <InterfaceAnalyzerMover name="ia" scorefxn="sfxn" interface="P_B"
+                            pack_separated="true" pack_input="true"
+                            packstat="false" interface_sc="true"
+                            scorefile_reporting_prefix="if"/>
+  </MOVERS>
+  <FILTERS>
+    <Ddg name="ddg" scorefxn="sfxn" jump="1" repeats="1" repack="1" confidence="0"/>
+  </FILTERS>
+  <PROTOCOLS>
+    <Add mover="cyc"/>
+    <Add mover="vroot"/>
+    <Add mover="addcst"/>
+    <Add mover="ringcst"/>
+    <Add mover="relax"/>
+    <Add mover="rmcst"/>
+    <Add mover="clearcst"/>
+    <Add mover="ia"/>
+    <Add filter="ddg"/>
+  </PROTOCOLS>
+  <OUTPUT scorefxn="sfxn"/>
+</ROSETTASCRIPTS>
