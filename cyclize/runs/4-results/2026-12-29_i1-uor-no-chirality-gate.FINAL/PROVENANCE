@@ -1,0 +1,95 @@
+stage:  RING-RESTRAINED relax + rescore of the uor_i1 `short` representatives, both arms,
+        selected with the UNEXPECTED-D-RESIDUE GATE EXEMPT (--no-chirality-gate).
+
+        This is the uOR cohort the chirality gate had been suppressing. Protocol is identical
+        to runs/4-results/2026-12-18_i1-short-ring-restrained.FINAL (interface.ring_cst_lines, RING_CST=1): omega held
+        on every peptide bond and the closure carbonyl restrained through FastRelax. The ONLY
+        difference from that run is which structures were selected.
+
+why:    the gate costs uOR 107 selected against 715 and zeroes uor_i1/short/omega outright
+        (0 -> 521); apj is unchanged at 1365 either way. Decision by the user, 2026-12-29:
+        drop it as a GATE, keep it as a MEASUREMENT.
+
+        The gate is not malfunctioning. apj flags 0 of 4200 despite 3400 of those carrying a
+        D residue at i+1, so `expect_d` is not miscounting designed residues; uOR flags exactly
+        one residue per structure, reported as PHE6 in `short` and PHE7 in `medium`, which are
+        the same physical residue -- D-PHE106 -- at two pose offsets (the uOR motif is
+        S1 Y2 N3 F4 F5 F6 R7 S8 and `medium` starts one residue earlier).
+
+        What is wrong is using it to reject DESIGNS. PHE106 is inherited from the relaxed input
+        scaffold; no design choice affects it. And it fires unevenly across build arms --
+        uor_i1/short/omega 995 of 1050 against short/loop7 466 of 1050 -- purely because loop7
+        releases more of the motif to GenKIC and so rebuilds PHE106 as L more often. Gating on
+        it measures the target and silently biases the arm comparison.
+
+        THE CAVEAT THAT SURVIVES: these designs were built by superimposing L-designed peptides
+        onto a target whose residue 106 is inverted, so the local geometry there is still
+        suspect. Scores from this run say how uOR designs compare WITH EACH OTHER under one
+        consistent protocol. They are not a repair of the model and they do not make uOR
+        numbers comparable to apj's.
+
+subset: all uor_i1/short representatives. 2100 rows scored -> 687 pass the placement-independent
+        gates with chirality exempt (166 loop7 + 521 omega) -> 92 representatives at 1.0 A
+        backbone RMSD (34 singletons, 7.5x reduction; loop7 166->57, omega 521->35) -> x2 arms
+        = 184 structure-scorings in 20 chunks of 10.
+
+        `medium` deliberately EXCLUDED, same as the parent run: it cleared both arms in 2 of
+        117 basins and is dropped from all further i1 work.
+
+        NOT a superset of runs/4-results/2026-12-18_i1-short-ring-restrained.FINAL's 38 uOR representatives. The input
+        set changed from 107 to 687 structures, so the clustering is different and the old
+        representatives are not a subset of these. Do not merge the two uOR tables; this run
+        replaces the uOR half.
+
+in:     builds   runs/2-builds/2026-11-13_i1-sweep                       (array 52281659)
+        rows     runs/3-gates/2026-12-16_i1-sweep/rescore.csv, filtered to
+                 target == uor_i1 and scaffold == short  -> rescore_uor_short.csv
+        against  runs/4-results/2026-12-18_i1-short-ring-restrained.FINAL         (apj half, same protocol)
+
+cmd:    python3 scripts/representatives_rescore.py --no-chirality-gate \
+            --rescore <this dir>/rescore_uor_short.csv \
+            --geom-test runs/2-builds/2026-11-13_i1-sweep --out <this dir>/representatives.csv
+        python3 scripts/relax_rescore.py --plan --per-chunk 10 --no-chirality-gate \
+            --rescore <this dir>/representatives.csv \
+            --geom-test runs/2-builds/2026-11-13_i1-sweep --out <this dir>
+        sbatch --array=0-9  --export=ALL,WORK=<this dir>,GEOM_TEST=<geomtest_i1>,RING_CST=1 \
+            scripts/relax_rescore.sbatch
+        sbatch --array=10-19 --export=ALL,WORK=<this dir>,GEOM_TEST=<geomtest_i1>,RING_CST=1 \
+            scripts/relax_rescore.sbatch
+
+        --no-chirality-gate is needed at BOTH the representatives step and the --plan step.
+        plan_chunks re-applies selected() to its input, so planning without it silently cut
+        the 92 representatives back to 30 on the first attempt.
+
+collect: python3 scripts/relax_rescore.py --collect --out <this dir>
+
+jobs:   see JOBS file written at submit time.
+
+status: COMPLETE 2026-12-29 -- 20/20 tasks COMPLETED, 184/184 rows, 0 post_error.
+        Collected, torsion-scored and analysed the same day. Dir renamed .RUNNING -> .FINAL.
+
+        READ IT WITH THE FLAG: analyze_relax.py --run <this dir> --no-chirality-gate.
+        Without it every one of the 92 basins is rejected on inherited D-PHE106 -- the gate
+        this run exists to drop. The flag was added to analyze_relax.py on 2026-12-29
+        (module-level CHIRALITY_GATE); it did not exist when this run was submitted.
+
+result: the cohort the chirality gate was suppressing is real and it is mostly clean.
+        * 28 of 92 basins clean in BOTH arms (30%), = 184 designs by cluster weight of 687,
+          against the 12 uOR basins the gated run produced. By cell: short/loop7 18,
+          short/omega 10 -- and omega is the arm the gate had zeroed outright.
+        * 110 of 184 rows carry the D residue, not all of them: loop7 releases more of the
+          motif to GenKIC and rebuilds PHE106 as L more often. That unevenness across arms is
+          exactly why gating on it biased the arm comparison.
+        * RING GEOMETRY IS FINE -- 0 closure failures, 1 omega>30 in 184 rows. The ring
+          restraints did their job on uOR as they did on apj.
+        * EVERY OTHER REJECTION IS A CONTACT GATE, overwhelmingly self-contact, the gate
+          measured as miscalibrated in runs/5-analysis/2026-12-21_self-contact-calibration/.
+          These counts will move when that decision lands.
+        * Best tight-arm ddG -31.5 (DLEU-GLY__short_0008, basin 24 -- the largest basin at the
+          top of the table). Pareto front on (ddg, torsion) is 2 designs.
+        * NOT COMPARABLE TO APJ. The caveat in `why:` stands unchanged: these designs were
+          built onto a target whose residue 106 is inverted, so they say how uOR designs
+          compare WITH EACH OTHER under one protocol, nothing more.
+
+next:   no uOR design from this run has been proposed for synthesis. The 8 picks are apj, from
+        runs/4-results/2026-12-18_i1-short-ring-restrained.FINAL, and are untouched by this run.

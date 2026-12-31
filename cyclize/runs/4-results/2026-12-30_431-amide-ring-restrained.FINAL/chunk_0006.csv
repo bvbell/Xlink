@@ -1,0 +1,10 @@
+relax_arm,target,scaffold,route,build_arm,structure,motif_rmsd,motif_rmsd_relaxed,motif_rmsd_relaxed_all,pep_shift,post_min_receptor_dist,post_min_motif_receptor_dist,post_min_added_receptor_dist,post_omega_max_dev,post_n_cis,post_closure_ON,post_ss_dist,post_ss_chi3,post_n_bad_chirality,post_intra_min,post_intra_min_polar,dG_separated,dSASA_int,ddg,total_score,post_error
+loose,apj,short,amide,omega,short__amide__GLY-GLY__short_0039,0.001,0.225,1.421,0.259,2.21,2.21,3.52,6.57,0,2.249,,,0,3.27,2.95,-33.040,1634.482,-33.432,-925.549,
+loose,apj,short,amide,omega,short__amide__GLY-GLY__short_0041,0.001,0.219,1.446,0.306,2.38,2.61,2.38,9.23,0,2.25,,,0,3.12,3.07,-37.209,1560.678,-37.629,-932.342,
+loose,apj,short,amide,omega,short__amide__GLY-GLY__short_0042,0.001,0.222,2.521,0.285,2.52,2.52,3.2,10.91,0,2.25,,,0,2.95,2.58,-29.779,1519.312,-29.759,-899.605,
+loose,apj,short,amide,omega,short__amide__GLY-GLY__short_0045,0.001,0.201,1.15,0.246,2.59,2.59,3.09,10.69,0,2.25,,,0,3.23,3.02,-37.731,1611.807,-37.731,-923.706,
+loose,apj,short,amide,omega,short__amide__GLY-GLY__short_0046,0.001,0.214,1.154,0.245,2.28,2.28,3.1,8.47,0,2.249,,,0,3.17,3.02,-38.202,1639.158,-38.238,-931.580,
+loose,apj,short,amide,omega,short__amide__GLY-GLY__short_0047,0.001,0.187,1.147,0.223,2.57,2.57,2.6,7.96,0,2.25,,,0,3.21,3.04,-42.868,1611.503,-42.622,-935.337,
+loose,apj,short,amide,omega,short__amide__GLY-GLY__short_0048,0.001,0.168,0.954,0.213,2.58,2.58,3.42,8.73,0,2.251,,,0,3.1,2.93,-39.899,1602.508,-40.010,-931.873,
+loose,apj,short,amide,omega,short__amide__GLY-GLY__short_0049,0.001,0.205,0.485,0.193,2.53,2.55,2.53,7.67,0,2.25,,,0,3.04,2.9,-45.128,1582.631,-44.838,-943.123,
+loose,apj,short,amide,omega,short__amide__GLY-GLY__short_0050,0.001,0.253,1.932,0.245,2.58,2.58,4.16,7.56,0,2.25,,,0,3.28,3.09,-33.219,1515.255,-33.209,-919.934,

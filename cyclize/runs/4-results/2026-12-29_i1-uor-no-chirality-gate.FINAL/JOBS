@@ -1,0 +1,5 @@
+uor_i1 short, chirality gate exempt, ring-restrained relax
+array A (chunks 0-9):   57440287
+array B (chunks 10-19): 57440288
+submitted 2026-12-29T16:26:58-0800
+chunk 7 re-run after the 2026-12-29 reorg race: 57441542

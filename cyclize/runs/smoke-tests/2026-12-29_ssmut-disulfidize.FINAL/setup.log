@@ -1,0 +1,11 @@
+=== short ===
+S101-S108  n=8  SYNFFFRS
+  register K=209 (2/2 H-bonds agree)
+    101 N...O 108  2.89 A
+  termini S101+S108 = 209 (on register)
+    Ca-Ca 5.1  Cb-Cb 4.2  -> mutate-to-Cys staple viable
+    terminal ddG: S101=0.28  S108=0.74
+  1 variants, loop 0 residues, releasing N[] C[]
+
+variant                                      route  added  note
+short__ssmut__CYS-CYS                        ssmut      0  native terminal pair stapled, Cb-Cb 4.2 A

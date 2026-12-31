@@ -1,0 +1,103 @@
+stage:  relax + score, the 431 cohort's uOR half, BOTH routes, ring-restrained, with the
+        unexpected-D-residue gate EXEMPT. 250 structures x 2 restraint arms = 500
+        structure-scorings in 130 chunks (--per-chunk 4).
+
+cmd:    python3 scripts/relax_rescore.py --plan \
+            --rescore runs/3-gates/2026-11-06_main-cohort/rescore.csv \
+            --per-chunk 4 --out <this dir>
+        # chunks.json then FILTERED to target == uor (see scope below), 314 -> 130 chunks
+        sbatch --array=0-129 --time=01:30:00 --mem=4G \
+            --export=ALL,WORK=<this dir>,GEOM_TEST=<...>/2-builds/2026-10-30_main-cohort,\
+RING_CST=1,RING_SS_CHI3_K=16.0 scripts/relax_rescore.sbatch
+
+why:    STANDING DECISION 9 was not applied here. "Chirality is a measurement, not a gate"
+        (user, 2026-12-29) was implemented as an OPT-IN flag with the gate on by default, so it
+        reached exactly one run -- 2026-12-29_i1-uor-no-chirality-gate.FINAL -- and did NOT
+        reach the 431 cohort, which was re-relaxed ring-held on 2026-12-30 with the gate still
+        on. Measured 2026-12-31 by running relax_rescore.selected() both ways over the same
+        build gate:
+
+            route   cell         gate ON   exempt
+            amide   uor/loop7          6       12
+            amide   uor/omega          0       42     <- zeroed outright
+            ssapp   uor/loop7         68       84
+            ssapp   uor/omega          0      112     <- zeroed outright
+            apj, both routes:   IDENTICAL either way
+
+        176 uOR structures were never relaxed and BOTH uOR omega cells vanished. Omega is the
+        arm that yields the best design in every set that has both (apj-disulfide omega +1.4 /
+        loop7 +8.9; apj-amide +0.6 / +2.7; uor-amide -2.0 / +9.5), so "uOR disulfides score
+        badly" was an artifact of a flag default. The defaults were flipped the same day; the
+        gate is now opt-IN behind --chirality-gate.
+
+scope:  uOR ONLY, and the plan is FILTERED to it. plan_chunks now selects 607 structures where
+        the pre-flip default selected 431, but the 431 apj structures are unchanged by the flip
+        and are already relaxed in the two runs below. Re-relaxing them would burn ~43 CPU-hours
+        to reproduce bytes that exist. The apj halves stay where they are:
+            apj amide  -> 4-results/2026-12-30_431-amide-ring-restrained.FINAL
+            apj ssapp  -> 4-results/2026-12-30_431-ssapp-ring-restrained.FINAL
+
+        250 structures = amide 54 (loop7 12 + omega 42) + ssapp 196 (loop7 84 + omega 112).
+
+        NOT A SUPERSET, AND NEVER MERGE. This is the same relationship the i+1 pair has: the
+        uOR rows in the two 431 .FINAL runs were selected with the gate ON and these were
+        selected with it exempt, so the two tables answer different questions and must not be
+        concatenated. When this run is FINAL it REPLACES the uOR half of both 431 runs for
+        every downstream reader; choose_winners.COHORTS is the place that decides that.
+
+protocol: IDENTICAL to the two 2026-12-30 ring-held runs, so the geometry is comparable --
+        RING_CST=1, RING_SS_CHI3_K=16.0 (interface.py default, measured at k=16 in array
+        57460758), two restraint arms (loose: every CA at 0.5 A; tight: motif CA at 0.1 A).
+        The ONLY difference from those runs is which structures were eligible to be relaxed.
+        GEOM_TEST is the 431 build tree, 2-builds/2026-10-30_main-cohort -- NOT the sbatch
+        script's default, which points at the i+1 sweep and would match no path here.
+
+sizing: --per-chunk 4 against the usual 20, to spend the available width on wall clock: 130
+        tasks instead of 32. Measured rates from the 2026-11-10 run are ~4.4 min/structure
+        (ssapp) and ~7 min (amide), so the longest chunk is ~28 min against a 1.5 h limit. The
+        floor on chunk size is Sherlock's own guidance that a task should last >= 10 min, and
+        the ceiling on task count is the normal QOS cpu=512 cap; 130 single-core tasks sit
+        inside both. Chunks are keyed on (relax_arm, target, scaffold, route, build_arm)
+        because one Rosetta XML serves a whole chunk.
+
+status: FINAL 2026-12-31. Array 57582182: 130/130 COMPLETED, every exit 0:0, 500 of 500
+        scorings written, and every chunk CSV matches its planned item count (0 mismatches).
+        Collected, native-referenced, torsion-scored, analysed.
+
+        ran:  relax_rescore.py --collect        -> relaxed.csv  (500 rows)
+              dg_vs_native.py --natives 5-analysis/2026-12-29_native-reference/natives.csv
+                                                 -> dg_vs_native.csv (500 of 500 referenced)
+              peptide_torsion.py                 -> torsion.csv (500; 0 needed the ring
+                                                    re-declared, i.e. every LINK survived)
+              analyze_relax.py                   -> selected.csv (34 rows, all with torsion)
+
+result: uOR selection 11 -> 34 clean (amide 3 -> 19, disulfide 8 -> 15), and in BOTH sets the
+        best design is an OMEGA one -- the arm the chirality gate had zeroed.
+
+            WITHIN THIS RUN (one protocol, one stochastic draw -- the clean comparison)
+                              loop7            omega
+            uor-disulfide     n=8  +10.03      n=7  +1.31
+            uor-amide         n=5   +8.97      n=14 -0.66
+
+        uor-disulfide's +1.31 is level with apj-disulfide's +1.45, so "uOR disulfides are a
+        dead route" was an artifact of the gate default and is withdrawn.
+
+        READ THE ARM GAP, NOT A BEFORE/AFTER. The headline "+16.48 -> +1.31" is NOT available:
+        FastRelax is unseeded, so this run is a fresh stochastic sample rather than a
+        re-measurement of the old one. Control on the 136 rows both runs share, same
+        structures and same ring-held protocol:
+
+            dG_separated delta (new - old): median +0.245, p05 -6.82, p95 +10.37, max |29.44|
+            identical to 3 dp: 0 of 136
+
+        The same loop7 cell reads +16.48 in the old run and +10.03 here, which is draw noise
+        plus the 16 extra loop7 structures the gate also unlocked. Only the within-run arm gap
+        above (~8.7 REU disulfide, ~9.6 REU amide) is attributable to the omega arm.
+
+        OPEN, and it bears on every uOR number here: a +/-10 REU draw-to-draw spread is wide
+        against the gaps being read. Seed FastRelax or score replicates before any of these
+        go in front of people.
+
+next:   uor-disulfide now has a real candidate -- short__ssapp__CYD-DCYD__short_0035, +1.31,
+        omega -- where it had none. Adding it is a judgement call for the user and belongs in
+        collect_picks.PICKS, not in a slide.

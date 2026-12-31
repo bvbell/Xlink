@@ -1,0 +1,50 @@
+##############################################################################################################
+#
+# Rosetta crash log. Please submit the contents of this file to http://crash.rosettacommons.org/
+# or use the script Rosetta/main/source/scripts/python/public/report_crashes.py
+#
+
+[START_CRASH_REPORT]
+[ROSETTA_VERSION]: 2024.09+release.06b3cf8
+[COMMIT_DATE]: 2024-03-07T14:59:22.624665
+[APPLICATION]: rosetta_scripts.default.linuxgccrelease
+[MODE]: Release
+[EXTRAS]: mpi (OpenMPI 4.1.6) 
+[OS]: GNU/Linux
+[COMPILER]: GCC version "12.1.0"
+[STDLIB]: libstdc++ version 20220506
+[START_OPTIONS]
+ -in:file:l=/scratch/users/bvbell/xlink/cyclize/runs/20261229_relaxcst_uor_nochir/loose__uor_i1__short__amide__omega__c0007/score.list -out:overwrite -out:no_nstruct_label -out:mute=all -out:file:scorefile=score.sc -out:path:pdb=/scratch/users/bvbell/xlink/cyclize/runs/20261229_relaxcst_uor_nochir/loose__uor_i1__short__amide__omega__c0007/relaxed/ -parser:protocol=score.xml -packing:ex1 -packing:ex2
+
+[END_OPTIONS]
+
+[START_BACKTRACE]: RAW_LIBC
+/share/software/user/open/rosetta/3.14/bin/../lib/libutility.so(backtrace_string[abi:cxx11](int)+0x44) [0x7f215d524224]
+/share/software/user/open/rosetta/3.14/bin/../lib/libutility.so(utility::excn::Exception::Exception(char const*, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)+0xc0) [0x7f215d477ac0]
+/share/software/user/open/rosetta/3.14/bin/../lib/libutility.so(utility::UtilityExitException::UtilityExitException(char const*, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)+0x11a) [0x7f215d5292fa]
+/share/software/user/open/rosetta/3.14/bin/../lib/libutility.so(utility::exit(char const*, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)+0x34) [0x7f215d5290c4]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::jd2::wwPDBJobOutputter::final_pose(std::shared_ptr<protocols::jd2::Job>, core::pose::Pose const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)+0x1d73) [0x7f2164187ce3]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::jd2::JobDistributor::job_succeeded(core::pose::Pose&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)+0xd8) [0x7f21640dadb8]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::jd2::FileSystemJobDistributor::job_succeeded(core::pose::Pose&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)+0x9) [0x7f21640cd679]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::jd2::JobDistributor::write_output_from_job(core::pose::Pose&, std::shared_ptr<protocols::moves::Mover>, protocols::moves::MoverStatus, unsigned long, unsigned long&)+0x4f4) [0x7f21640ddca4]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::jd2::JobDistributor::run_one_job(std::shared_ptr<protocols::moves::Mover>&, long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, unsigned long&, unsigned long&, bool)+0x22cf) [0x7f21640e10bf]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::jd2::JobDistributor::go_main(std::shared_ptr<protocols::moves::Mover>)+0x20d) [0x7f21640e1eed]
+/share/software/user/open/rosetta/3.14/bin/../lib/libprotocols.1.so(protocols::jd2::FileSystemJobDistributor::go(std::shared_ptr<protocols::moves::Mover>)+0x44) [0x7f21640c8284]
+rosetta_scripts.default.linuxgccrelease() [0x4043cb]
+/lib64/libc.so.6(__libc_start_main+0xf5) [0x7f2159b8f555]
+rosetta_scripts.default.linuxgccrelease() [0x4045cd]
+
+[END_BACKTRACE]
+
+[FILE]: src/protocols/jd2/wwPDBJobOutputter.cc
+[LINE]: 79
+[START_MESSAGE]
+[ ERROR ] UtilityExitException
+ERROR: Unable to open file: /scratch/users/bvbell/xlink/cyclize/runs/20261229_relaxcst_uor_nochir/loose__uor_i1__short__amide__omega__c0007/relaxed/short__amide__DASP-GLY__short_0034.pdb
+
+
+
+
+[END_MESSAGE]
+[END_CRASH_REPORT]
+

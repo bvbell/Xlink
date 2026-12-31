@@ -1,0 +1,63 @@
+stage:  SMOKE TEST of the ssmut route under Disulfidize (protocol.ssmut_disulfidize, on since
+        1262845). 1 variant x 10 structures. The first time ssmut has been built since the
+        mover was swapped, and the first time it has been built against the RELAXED inputs.
+
+why:    STATUS listed ssmut as "validates its disulfide now (Disulfidize); expect honest
+        rejections, not designs", and config.py predicted the same. Neither had been run.
+        ForceDisulfides DECLARED a bond across a gap that could not hold one (S-S 1.56 A,
+        0 of 50 valid); Disulfidize was supposed to SEARCH and validate against native
+        disulfide 6D geometry and therefore refuse.
+
+scope:  ssmut is offered only where the terminal Cb-Cb already sits in the natural disulfide
+        window, hairpin.SS_CB_MIN..SS_CB_MAX = 3.4-4.6 A (variants.py:174, term['staple_ok']).
+        Measured on every relaxed scaffold in the project:
+
+          apj  long   A99-K110   Ca 5.35  Cb 5.58   staple_ok False
+          apj  medium K100-L109  Ca 4.70  Cb 6.20   staple_ok False
+          apj  short  V101-E108  Ca 5.38  Cb 5.66   staple_ok False
+          uOR  long   V98-E111   Ca 4.59  Cb 5.57   staple_ok False
+          uOR  medium V100-Y109  Ca 4.75  Cb 5.87   staple_ok False
+          uOR  short  S101-S108  Ca 5.11  Cb 4.25   staple_ok TRUE
+
+        So THE WHOLE ROUTE IS ONE VARIANT ON ONE SCAFFOLD, and it is on uOR, the parked
+        target. apj never offered ssmut and never will at this register -- which also explains
+        the 3750-row gate table: amide 1800, ssapp 1800, ssmut 150, all 150 of them uor/short.
+        "Run ssmut for the current generation" is therefore a 10-structure question, not a
+        cohort.
+
+result: THE PREDICTION WAS WRONG. Disulfidize does not reject; it accepts and declares.
+
+          * 10/10 "closed" by the build's own report, 0/10 valid disulfides.
+          * SG-SG 2.584 A against validate.SS_DIST (1.90, 2.20); chi3 21.4 deg against
+            validate.SS_CHI3 (60, 120).
+          * The Rosetta log reads "DisulfidizeMover: DISULF 1x8" and both residues come out
+            typed CYS:disulfide, so the bond is DECLARED and scored at the default
+            match_rt_limit=2.0. The filter is too loose to catch this pair.
+          * So the defect is the same class as ForceDisulfides' -- a bond asserted where the
+            backbone cannot support one -- with the sign flipped: 2.58 A instead of 1.56 A.
+            validate.py catches it either way, which is the gate working.
+          * ALL 10 STRUCTURES ARE IDENTICAL TO THREE DECIMALS. ssmut samples nothing and
+            relaxes with bb="0", so nstruct > 1 buys exactly nothing and no amount of
+            sampling will form this bond.
+
+        Cb-Cb 4.25 A is genuinely inside the window, so the eligibility test is not at fault.
+        Reaching a real bond from there needs the SG atoms moved, i.e. chi1/chi2 freedom at
+        both termini AND some backbone give -- which config.py already names as the separate
+        change this route needs.
+
+verdict: ssmut is a DEAD ROUTE as implemented. Do not build it into any cohort. Reopen only
+        if the termini are given backbone freedom, and re-measure match_rt_limit when doing so.
+
+in:     complex   ../../../../uor_complex_relaxed.pdb
+        scaffold  ../../../../uOR_scaffolds_relaxed/short.pdb   (short only; see scope)
+        config    copied from runs/archive/2026-10-29_designs-uor.VOID/cyclize.json, then
+                  repointed at the RELAXED inputs (standing decision 1 -- the archived config
+                  still named the unrelaxed ones) and cut to routes=['ssmut'], nstruct=10.
+
+cmd:    ./bin/cyclize setup  <this dir>
+        ./bin/cyclize smoke  <this dir> short__ssmut__CYS-CYS --nstruct 10
+        structures land in /scratch/users/bvbell/cyclize_smoke/<dir name>/output/ (smoke writes
+        to a scratch dir by design, so they are NOT under this run dir and WILL be purged).
+
+read it: cyclize/validate.closure_geometry(residues, 'ssmut') per structure; the two gates are
+        validate.SS_DIST and validate.SS_CHI3.

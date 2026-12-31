@@ -1,0 +1,198 @@
+[
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0004.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0005.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0008.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0013.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0015.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0019.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0020.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0021.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "loose",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0023.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0029.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0033.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0034.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0035.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0036.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0041.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0042.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0043.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0004.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0005.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0008.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0011.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0012.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0013.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0015.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0019.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0020.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0021.pdb"
+   }
+  ]
+ },
+ {
+  "relax_arm": "tight",
+  "target": "apj",
+  "scaffold": "medium",
+  "route": "ssapp",
+  "build_arm": "loop7",
+  "items": [
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0023.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0026.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0029.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0033.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0034.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0035.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0036.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0041.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0042.pdb"
+   },
+   {
+    "variant": "medium__ssapp__CYD-CYD",
+    "structure": "medium_0043.pdb"
+   }
+  ]
+ }
+]

@@ -1,0 +1,142 @@
+stage:  relax + score, AMIDE half of the 431 cohort, RING-RESTRAINED -- 116 structures x 2
+        restraint arms = 232 structure-scorings in 16 chunks (--per-chunk 20).
+
+job:    array 57516297, submitted 2026-12-30. RING_CST=1. --time 04:00:00 (the sbatch default;
+        amide relaxes at ~2.4 min/structure against ssapp's ~4.4, so a 20-structure chunk is
+        ~50 min and 4 h is ample -- contrast the ssapp run, which needed 6 h).
+
+why:    AFTER 2026-12-30 THIS WAS THE LAST COHORT STILL RELAXED WITHOUT THE RING HELD. The i+1
+        amide run was re-relaxed on 12-18 and the 431 ssapp half on 12-30; this half was still
+        the unrestrained 2026-11-13 relax, which made it the one row in the cohort-winners table
+        produced by a different protocol, and made section 6 of the cohort comparison a protocol
+        comparison rather than a cohort comparison.
+
+        Its remaining geometry failures are exactly the kind the restraint has twice been shown
+        to remove. Over its 231 scored rows: closure out of range 28, omega > 30 deg 16,
+        self-contact 70. The restraint took closure 18 -> 0 and omega 4 -> 0 on the i+1 amide
+        run, and S-S 56 -> 0 / chi3 103 -> 0 on the ssapp half. The 70 self-contact failures will
+        NOT move -- that gate is miscalibrated (runs/5-analysis/2026-12-21_self-contact-
+        calibration/) and is a separate open decision.
+
+expect: the 41 clean-in-both-arms designs this cohort currently has are an undercount on the same
+        evidence that moved ssapp 51 -> 62 and the i+1 cohort 64 -> 71. A rise of similar size is
+        the hypothesis; a FALL would be the interesting result and would mean the amide ring
+        restraint behaves differently here than it did on the i+1 branch, which shares its
+        chemistry.
+
+        DO NOT expect the binding verdict to move. On ssapp the restraint bought chemical
+        validity and nothing else: best vs native +0.95 -> +1.45, still 0 of 62 beating native.
+        The reason to run this is protocol parity across the four cohorts, not a better score.
+
+cost:   ~9 CPU-hours total, 16 chunks. Cheap -- this is the smallest of the four cohorts.
+
+paired: VERIFIED BEFORE SUBMISSION. The 232 planned (relax_arm, target, scaffold, build_arm,
+        variant__structure) keys are IDENTICAL AS A SET to the 232 rows of
+        runs/4-results/2026-11-13_431-amide.FINAL/relaxed.csv, so compare_relax_protocols.py
+        pairs 232/232 and drops nothing. This is the check the project's before/after rule exists
+        for; do not skip it on a re-run. See STATUS.md, "A paired 'before' needs the WHOLE key".
+
+in:     builds   runs/2-builds/2026-10-30_main-cohort                 (array 50395153)
+        gate     runs/3-gates/2026-11-06_main-cohort/rescore.csv, filtered to route == amide
+                 and written here as rescore_amide.csv (3750 -> 1800 rows), then planned from
+                 that file. Filtering the INPUT rather than the chunk list keeps chunks.json
+                 natively correct and the array indices contiguous (0-15) -- the same approach
+                 the ssapp re-relax used. NOTE this differs from the 2026-11-13 run, which shared
+                 51808648's chunks.json and used only its 16 amide chunk indices
+                 (0,8-13,23,26,34-39,49); chunk INDICES therefore do NOT correspond between the
+                 two runs. The structure keys do, which is what the pairing uses.
+        against  runs/4-results/2026-11-13_431-amide.FINAL            (same structures, no ring cst)
+
+cmd:    python3 scripts/relax_rescore.py --plan --per-chunk 20 \
+            --rescore <this dir>/rescore_amide.csv \
+            --geom-test runs/2-builds/2026-10-30_main-cohort --out <this dir>
+        sbatch --array=0-15 --time=04:00:00 \
+            --export=ALL,WORK=<this dir>,GEOM_TEST=<build>,RING_CST=1 \
+            scripts/relax_rescore.sbatch
+
+read it: NOT plain `bash scripts/finish_relaxcst.sh` -- steps 3-5 of that script assume a BASIN
+        run (clusters manifest, compare_picks) and the 431 cohort has neither; it relaxed every
+        passer, so there are no basins. Its run-specific values are env overrides as of
+        2026-12-30, but for this cohort run the chain directly:
+
+        python3 scripts/relax_rescore.py --collect --out <this dir>        # expect 232 rows
+        python3 scripts/compare_relax_protocols.py \
+            --before runs/4-results/2026-11-13_431-amide.FINAL --after <this dir>
+        python3 scripts/dg_vs_native.py --run <this dir> \
+            --natives runs/5-analysis/2026-12-29_native-reference/natives.csv
+        python3 scripts/peptide_torsion.py --run <this dir>                # ~8 min
+        python3 scripts/analyze_relax.py --run <this dir>
+        python3 scripts/selected_sequences.py --run <this dir>
+
+then:   re-run the two cross-cohort reads against THIS dir instead of the 11-13 one, because both
+        currently cite the unrestrained amide half:
+        python3 scripts/compare_cohorts.py --out runs/5-analysis/<new dated dir> \
+            --ssapp runs/4-results/2026-12-30_431-ssapp-ring-restrained.FINAL \
+            --amide <this dir> \
+            --i1    runs/4-results/2026-12-18_i1-short-ring-restrained.FINAL
+        python3 scripts/choose_winners.py --top 5     # edit COHORTS[] to point 431-amide here
+        python3 scripts/make_deck_both.py             # the deck reads winners.csv
+
+status: >>> FINAL <<< 16/16 COMPLETED, no requeue, no preemption. --collect reported 232 rows,
+        0 with post_error. Analysed 2026-12-30. Chain run exactly as listed above.
+
+ran:    wall clock 14:43 submit -> 17:36 last chunk. The ~2.4 min/structure figure in the `job:`
+        note above is WRONG and was the basis for the 4 h request -- correct it before sizing any
+        re-run. Real rates: ~5 min/structure on `short`, ~9.5 on `medium`, and the TIGHT arm costs
+        more than the loose one on the same structures. The two medium chunks are the pair that
+        shows it: chunk 0 (loose, 17 structures) 1:42:54, chunk 8 (tight, the SAME 17) 2:44:46.
+        4 h held, but with 1:15 of margin, not the 3 h the old figure implied.
+
+result: SELECTION 41 -> 51 of 232. The hypothesis held: the 41 was an undercount, and the rise is
+        the same size as ssapp's 51 -> 62 and the i+1 cohort's 64 -> 71.
+
+        AS-IS CONTROL, and it passed: the "before" 41 is not the published number taken on trust.
+        analyze_relax.py was re-run on the 11-13 dir with TODAY's code (the one carrying the
+        2026-12-30 S-S/chi3 gate addition) to /tmp, and returned 41 rows, identical to its
+        published selected.csv. So 41 -> 51 is one function on two structure sets, not two
+        functions. Amide rows leave the S-S columns empty, so the new gate cannot touch them --
+        this confirms that rather than assuming it.
+
+        What the restraint repaired, paired per structure over all 232:
+          closure out of range   28 -> 2        omega > 30 deg      16 -> 8
+          self-contact           49 -> 52       self-contact polar  21 -> 14
+          geometry  FAIL->pass 30, pass->FAIL 8
+          receptor  FAIL->pass 10, pass->FAIL 7
+        NOTE this is NOT the clean sweep the i+1 amide run got (closure 18 -> 0, omega 4 -> 0).
+        2 closure and 8 omega failures survive the restraint here. Do not restate the i+1 result
+        as though it generalised; it did not, quite.
+
+        Cost, median ddg +0.64 REU, in line with ssapp's +0.60. The as-is control block is the
+        number that matters: of the 149 already-clean rows, 141 stayed clean and paid a median
+        +0.453 ddg, worst -29.731 (i.e. one row IMPROVED hugely; the restraint is not uniformly
+        a tax). Motif drift and receptor clearance did not move at all (median delta +0.001 and
+        +0.000).
+
+        BINDING VERDICT UNMOVED, as predicted: best dG_vs_native in the selection is +0.55, and
+        0 of 51 beat the excised native motif.
+
+open:   BUT 10 of the 232 rows DO beat native, best -2.14, and none are in the selection.
+        (NOT a project first -- the i1-uor cohort already has one SELECTED design at -1.97
+        against the uOR native. It is a first for the 431 apj branch, which is the claim worth
+        making, and unlike the uOR one these are invisible in the deliverable.) Every one
+        of the 10 is excluded by the SAME gate: added-residue receptor clearance, CLASH_ADDED,
+        a flat 3.0 A heavy-atom cutoff. Their values are 2.32-2.98, i.e. just inside it. Four
+        structures (ASN-GLY short_0003, _0006, _0031 and GLY-GLY short_0049) are below native in
+        BOTH arms, so this is not single-arm noise.
+
+        The mechanism is not subtle and should be read before anyone calls it a bug: these
+        designs beat native BECAUSE their added segment contacts the receptor, and contact at
+        2.3-3.0 A is what the gate is written to reject. The question is whether a flat 3.0 A is
+        the right line. CLASH_ADDED has no polar carve-out, while the intra-peptide gate next to
+        it does (INTRA_MIN 3.0 with INTRA_MIN_POLAR 2.6 for N/O pairs, because those may hydrogen
+        bond). A 2.8 A N-O contact to the receptor is a hydrogen bond by the project's own
+        reasoning everywhere else, and a clash only here.
+
+        Scope: 56 structure-scorings are rejected by CLASH_ADDED and are clean on every other
+        gate -- MORE than the 51 that were selected. So this is not a tail, and it is the same
+        class of open decision as runs/5-analysis/2026-12-21_self-contact-calibration/. It is
+        NOT settled here and nothing downstream was re-gated on it.
+
+        Also note CLASH_ADDED/CLASH_MOTIF are literals in analyze_relax.py, not imports from
+        validate.py like INTRA_MIN is. That is the shape of the 2026-11-06 gate-parity defect
+        even though no second copy has drifted yet.

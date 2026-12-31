@@ -1,0 +1,8 @@
+relax_arm,target,scaffold,route,build_arm,structure,motif_rmsd,motif_rmsd_relaxed,motif_rmsd_relaxed_all,pep_shift,post_min_receptor_dist,post_min_motif_receptor_dist,post_min_added_receptor_dist,post_omega_max_dev,post_n_cis,post_closure_ON,post_ss_dist,post_ss_chi3,post_n_bad_chirality,post_intra_min,post_intra_min_polar,dG_separated,dSASA_int,ddg,total_score,post_error
+loose,uor_i1,short,amide,loop7,short__amide__DTYR-GLY__short_0014,0.001,0.187,3.3,0.37,2.44,2.44,3.44,10.52,0,2.244,,,0,3.09,2.84,-8.735,1636.906,-8.525,-713.903,
+loose,uor_i1,short,amide,loop7,short__amide__DTYR-GLY__short_0044,0.001,0.236,4.374,0.304,2.59,2.59,3.33,7.05,0,2.25,,,0,3.08,2.9,-12.762,1477.975,-10.763,-720.727,
+loose,uor_i1,short,amide,loop7,short__amide__DVAL-GLY__short_0007,0.001,0.392,3.877,0.364,2.63,2.63,3.49,8.27,0,2.249,,,0,3.0,2.67,-10.382,1482.880,-9.320,-727.866,
+loose,uor_i1,short,amide,loop7,short__amide__DVAL-GLY__short_0008,0.001,0.344,3.394,0.478,2.44,2.58,2.44,9.84,0,2.25,,,0,2.97,2.78,-17.089,1648.180,-17.157,-731.003,
+loose,uor_i1,short,amide,loop7,short__amide__DVAL-GLY__short_0045,0.001,0.294,5.009,0.305,2.76,2.76,3.62,7.17,0,2.251,,,0,3.14,3.18,-8.783,1563.491,-10.262,-722.958,
+loose,uor_i1,short,amide,loop7,short__amide__HIS-GLY__short_0025,0.001,0.296,4.352,0.472,2.85,2.85,2.86,11.84,0,2.246,,,0,3.01,2.77,-22.114,1505.987,-22.612,-730.062,
+loose,uor_i1,short,amide,loop7,short__amide__SER-GLY__short_0013,0.001,0.289,4.592,0.37,2.56,2.56,3.76,7.33,0,2.25,,,0,3.04,3.13,-18.731,1474.428,-19.117,-727.853,

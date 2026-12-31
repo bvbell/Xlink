@@ -1,0 +1,88 @@
+stage:  THE NATIVE REFERENCE. The excised CDR3 motif scored in its own receptor, under
+        relax_rescore's exact protocol, for both targets x both restraint arms. 4 scorings.
+        This is what `dG_vs_native` is measured against, and it did not exist before today.
+
+why:    Standing decision 3 says to read `dG_vs_native`, not raw `dG_separated`, because
+        dG_separated has no reference state. THAT COLUMN DID NOT EXIST ANYWHERE IN THE REPO:
+        relax_rescore.py -- the pipeline both finished cohorts ran -- never scores natives, and
+        grep found no `native__` row and no `dG_vs_native` in any CSV on disk. So every
+        interface number in STATUS.md was an unreferenced absolute, and the apj-vs-uOR gap
+        (-1.71 against -0.93 REU per 100 A^2, at interfaces within 2% of the same size) could
+        not be attributed to design quality rather than to uOR's known defects.
+
+result: | arm   | target | scaffold | n_res | dG_separated | ddg     | dSASA | consistent |
+        | loose | apj    | short    |  8    | -44.214      | -45.297 | 1535  | yes        |
+        | tight | apj    | short    |  8    | -42.698      | -43.826 | 1552  | yes        |
+        | loose | apj    | medium   | 10    | -52.349      | -53.530 | 1870  | yes        |
+        | tight | apj    | medium   | 10    | -51.790      | -52.935 | 1931  | yes        |
+        | loose | uor    | short    |  8    | -32.117      | -32.064 | 1560  | yes        |
+        | tight | uor    | short    |  8    | -29.528      | -29.528 | 1594  | yes        |
+        | loose | uor    | medium   | 10    | -35.736      | -35.557 | 1762  | yes        |
+        | tight | uor    | medium   | 10    | -32.505      | -32.505 | 1747  | yes        |
+
+        `consistent` is the built-in check, and it is not decorative: for a native,
+        motif_rmsd_relaxed and pep_shift measure the SAME quantity and must agree to three
+        decimals. All eight do. motif_rmsd is 0.000 on all eight, as it must be -- the native IS
+        the motif, so the superposition is the identity.
+
+        WHY `medium` HAD TO BE SCORED SEPARATELY, measured rather than assumed: the 10-residue
+        apj fragment beats the 8-residue one by **9.1 REU** (tight ddg -52.9 against -43.8) over
+        380 A^2 more buried surface. Referencing a `medium` design against the `short` native
+        would therefore have flattered it by about 9 REU -- roughly two thirds of the apj-vs-uOR
+        gap this run exists to explain. The 431 ssapp cohort is 40% `medium` (apj 244 of 494
+        rows, uOR 68 of 136), so that error would have been systematic, not marginal.
+
+        TWO CONCLUSIONS, and they change how every number in this project reads.
+
+        1. NO DESIGN BEATS ITS NATIVE, AND THE BEST ONES TIE IT. Over the clean selected sets,
+           tight arm: apj best +0.8 REU against native (0 of 59 basins beat it, median +15.0,
+           worst +32.5); uOR best -2.0 (1 of 28 beat it, median +16.5, worst +37.6). "Roughly
+           native-equivalent at best" is the honest summary of this cohort.
+
+        2. THE apj-vs-uOR GAP IS MOSTLY THE TARGET, NOT THE DESIGNS. The uOR native epitope
+           itself scores 14 REU worse than apj's (-29.5 against -43.8, tight ddg) at an
+           interface 3% LARGER. Referenced, the two design populations are nearly identical
+           (median +15.0 against +16.5). The raw gap was the reference state.
+
+        This does NOT repair uOR's other defects: its hotspots were selected by a scan of the
+        D model and D-PHE106 is still inherited. Interface SCORES are now comparable across
+        targets; the motif DEFINITIONS are not. Narrow the standing caveat accordingly instead
+        of repeating "uOR is uninterpretable".
+
+in:     complexes  ../../../{apj,uor}_complex_relaxed.pdb
+        scaffolds  ../../../{apj,uOR}_scaffolds_relaxed/short.pdb
+        protocol   scripts/relax_rescore.py's own context()/ARM_SD/RECEPTOR_CHAIN, imported
+                   rather than restated, so the reference cannot drift from the cohort.
+
+cmd:    python3 scripts/native_reference.py --out <this dir> --targets apj uor --scaffolds short
+        then, per cohort:
+        python3 scripts/dg_vs_native.py --run <run> --natives <this dir>/natives.csv
+
+differences from a design scoring, both forced by what a native is:
+        cyclic=False   a native is a LINEAR peptide and never gets PeptideCyclizeMover
+        n_pep=None     no ring restraints; there is no ring
+
+scope:  `short` + `medium`, which is every scaffold any live cohort uses. `medium` was added
+        the same day, in parallel with the chi3 k pilot, because the ssapp cohort queued behind
+        that pilot is 40% `medium`; natives depend on the inputs only, not on the relax protocol
+        or on k, so there was no reason to wait. `long` is NOT scored and no live cohort uses it
+        (`--scaffolds long` if one ever does).
+
+        ALL FOUR COHORTS ARE NOW REFERENCED, and they agree:
+
+          cohort                         clean tight  best    median  beat native
+          i+1 apj (ring-restrained)           59       +0.8    +15.0      0
+          i+1 uOR (gate exempt)               28       -2.0    +16.5      1
+          431 ssapp                           84       +1.0    +14.9      0
+          431 amide                           54       +2.5    +13.6      0
+
+        Four independent cohorts, two routes, two targets: these macrocycles reach
+        native-equivalent at best and never better. That is the headline result of the project
+        as it stands, and it was invisible until today.
+
+cost:   ~6 min per scoring on one core, 8 scorings in two invocations (short, then medium),
+        run inside an interactive allocation. natives.csv MERGES on (arm, target, scaffold),
+        so the second invocation added `medium` without deleting `short` -- it was write-mode
+        until 2026-12-29 and would have clobbered it.
+
+jobs:   none -- run in an sh_dev-class allocation, not submitted.

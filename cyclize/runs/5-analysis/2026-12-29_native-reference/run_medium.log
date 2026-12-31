@@ -1,0 +1,10 @@
+apj medium loose
+apj medium tight
+uor medium loose
+uor medium tight
+
+wrote /scratch/users/bvbell/xlink/cyclize/runs/5-analysis/2026-12-29_native-reference/natives.csv (8 rows: 4 new/updated, 4 carried over)
+  loose  apj      medium  dG  -52.349  motif_rmsd 0.133  consistent yes
+  tight  apj      medium  dG  -51.790  motif_rmsd 0.015  consistent yes
+  loose  uor      medium  dG  -35.736  motif_rmsd 0.17  consistent yes
+  tight  uor      medium  dG  -32.505  motif_rmsd 0.015  consistent yes

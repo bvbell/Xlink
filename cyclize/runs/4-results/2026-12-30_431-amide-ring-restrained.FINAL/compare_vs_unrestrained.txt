@@ -1,0 +1,28 @@
+232 paired structure-scorings (232 in before, 232 in after)
+
+                                    before     after    median     worse
+metric (gate)                       median    median     delta     count
+------------------------------------------------------------------------
+closure_ON (2.05-2.45 A)              2.24      2.25     +0.01         -
+omega_max_dev (<= 30 deg)            12.81      9.84     -2.65        12
+intra_min (>= 3.0 A)                  3.10      3.09     -0.01       118
+intra_min_polar (>= 2.6 A)            2.89      2.91     +0.00       108
+motif_rmsd_relaxed (<= 1.0 A)         0.14      0.13     +0.00       142
+min_motif_receptor_dist (>= 2.2 A)      2.57      2.56     +0.00        99
+ddg (lower is better)               -32.04    -31.29     +0.64       147
+total_score (lower is better)      -911.18   -911.98     -0.02       115
+
+gate transitions, per structure-scoring:
+  geometry  pass->pass  141   FAIL->pass   30   pass->FAIL    8   fail->fail   53
+  receptor  pass->pass  134   FAIL->pass   10   pass->FAIL    7   fail->fail   81
+  FAIL->pass is what the change bought; pass->FAIL is what it cost.
+
+  geometry failures by cause:
+    before   {'closure': 28, 'omega': 16, 'self-contact': 49, 'self-contact polar': 21}
+    after    {'closure': 2, 'omega': 8, 'self-contact': 52, 'self-contact polar': 14}
+
+the control -- structures that were already clean before:
+  149 of 232 were clean; 141 of those are still clean
+    ddg                            median delta +0.453  (worst -29.731)
+    motif_rmsd_relaxed             median delta +0.001  (worst +0.118)
+    post_min_motif_receptor_dist   median delta +0.000  (worst +0.450)

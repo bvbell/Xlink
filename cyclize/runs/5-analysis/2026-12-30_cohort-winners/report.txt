@@ -1,0 +1,82 @@
+==============================================================================================
+431-amide   51 clean  ->  top 5
+  Ring-held as of 2026-12-30, so all four cohorts now share one relax protocol.
+==============================================================================================
+    design                                          size     ddg torsion   vs_nat  sequence
+  1 short__amide__GLY-GLY__short_0009                  1   -41.7     2.4     +0.6  VLGFIFPEGG
+  2 short__amide__GLY-GLY__short_0005                  1   -39.9    11.0     +2.9  VLGFIFPEGG
+  3 short__amide__GLY-GLY__short_0027                  1   -39.1    16.9     +3.7  VLGFIFPEGG
+  4 short__amide__GLY-GLY__short_0048                  1   -38.2     8.5     +4.8  VLGFIFPEGG
+  5 short__amide__GLY-GLY__short_0002                  1   -38.0     5.8     +4.7  VLGFIFPEGG
+  NOTE: ranking by the REFERENCED score gives a different top 5.
+        ddg (ranked above) is the Ddg filter at repeats=1, single-shot and
+        noisy; dG_vs_native is dG_separated minus this cell's native. They
+        disagree even within one cell -- and this cohort spans 2.
+        ACROSS 2 cells the raw ddG column is comparing different
+        reference states, so PREFER the list below for this cohort:
+    1 short__amide__GLY-GLY__short_0009               vs_nat    +0.6   ddg   -41.7
+    2 short__amide__GLY-GLY__short_0005               vs_nat    +2.9   ddg   -39.9
+    3 short__amide__GLY-GLY__short_0027               vs_nat    +3.7   ddg   -39.1
+    4 short__amide__GLY-GLY__short_0002               vs_nat    +4.7   ddg   -38.0
+    5 short__amide__GLY-GLY__short_0048               vs_nat    +4.8   ddg   -38.2
+
+==============================================================================================
+431-ssapp   62 clean  ->  top 5
+  Disulfide. Ring-held at k=16, chemically sound, but 0 of 62 beat native. KEPT (user, 2026-12-31).
+==============================================================================================
+    design                                          size     ddg torsion   vs_nat  sequence
+  1 medium__ssapp__CYD-CYD__medium_0045                1   -43.3    24.2     +9.5  CKVLGFIFPELC
+  2 medium__ssapp__CYD-CYD__medium_0037                1   -42.6     3.7    +10.1  CKVLGFIFPELC
+  3 short__ssapp__CYD-DCYD__short_0019                 1   -41.9     8.7     +2.1  cVLGFIFPEC
+  4 short__ssapp__CYD-CYD__short_0043                  1   -41.6    12.5     +1.4  CVLGFIFPEC
+  5 medium__ssapp__CYD-CYD__medium_0043                1   -40.7    26.7    +11.5  CKVLGFIFPELC
+  NOTE: ranking by the REFERENCED score gives a different top 5.
+        ddg (ranked above) is the Ddg filter at repeats=1, single-shot and
+        noisy; dG_vs_native is dG_separated minus this cell's native. They
+        disagree even within one cell -- and this cohort spans 4.
+        ACROSS 4 cells the raw ddG column is comparing different
+        reference states, so PREFER the list below for this cohort:
+    1 short__ssapp__CYD-CYD__short_0043               vs_nat    +1.4   ddg   -41.6
+    2 short__ssapp__CYD-DCYD__short_0019              vs_nat    +2.1   ddg   -41.9
+    3 short__ssapp__CYD-DCYD__short_0001              vs_nat    +3.2   ddg   -39.1
+    4 short__ssapp__CYD-DCYD__short_0048              vs_nat    +3.5   ddg   -39.9
+    5 short__ssapp__CYD-DCYD__short_0026              vs_nat    +3.8   ddg   -40.0
+
+==============================================================================================
+i1-apj   59 clean  ->  top 5
+  The lead branch. Ring-held, `short` only; rows are BASINS, so read cluster size.
+==============================================================================================
+    design                                          size     ddg torsion   vs_nat  sequence
+  1 short__amide__DGLN-GLY__short_0026                 2   -43.0    13.4     +2.7  VLGFIFPEqG
+  2 short__amide__DGLN-GLY__short_0034                39   -42.0     9.4     +0.8  VLGFIFPEqG
+  3 short__amide__DALA-GLY__short_0025                 2   -40.9     2.9     +2.1  VLGFIFPEaG
+  4 short__amide__DLEU-GLY__short_0044                 2   -40.8     3.1     +2.3  VLGFIFPElG
+  5 short__amide__DMET-GLY__short_0037                31   -39.0     4.0     +2.3  VLGFIFPEmG
+  NOTE: ranking by the REFERENCED score gives a different top 5.
+        ddg (ranked above) is the Ddg filter at repeats=1, single-shot and
+        noisy; dG_vs_native is dG_separated minus this cell's native. They
+        disagree even within one cell -- and this cohort spans 1.
+    1 short__amide__DGLN-GLY__short_0034              vs_nat    +0.8   ddg   -42.0
+    2 short__amide__DALA-GLY__short_0025              vs_nat    +2.1   ddg   -40.9
+    3 short__amide__DLEU-GLY__short_0044              vs_nat    +2.3   ddg   -40.8
+    4 short__amide__DMET-GLY__short_0037              vs_nat    +2.3   ddg   -39.0
+    5 short__amide__DGLN-GLY__short_0026              vs_nat    +2.7   ddg   -43.0
+
+==============================================================================================
+i1-uor   28 clean  ->  top 5
+  Chirality gate EXEMPT (inherited D-PHE106). Motif definition rests on a scan of the D model.
+==============================================================================================
+    design                                          size     ddg torsion   vs_nat  sequence
+  1 short__amide__DLEU-GLY__short_0008                24   -31.5    16.6     -2.0  SYNFFFRSlG
+  2 short__amide__DASN-GLY__short_0024                 1   -28.8    19.8     +0.7  SYNFFFRSnG
+  3 short__amide__DPHE-GLY__short_0038                 1   -27.6    17.8     +1.9  SYNFFFRSfG
+  4 short__amide__DALA-GLY__short_0022                19   -26.0    17.4     +4.2  SYNFFFRSaG
+  5 short__amide__DTRP-GLY__short_0015                 2   -24.6    27.0     +5.8  SYNFFFRSwG
+
+wrote /scratch/users/bvbell/xlink/cyclize/runs/5-analysis/2026-12-30_cohort-winners/winners.csv (40 rows)
+
+ONE WINNER PER COHORT
+  431-amide   short__amide__GLY-GLY__short_0009            ddg -41.665  vs_native +0.6
+  431-ssapp   medium__ssapp__CYD-CYD__medium_0045          ddg -43.269  vs_native +9.5
+  i1-apj      short__amide__DGLN-GLY__short_0026           ddg -43.040  vs_native +2.7
+  i1-uor      short__amide__DLEU-GLY__short_0008           ddg -31.495  vs_native -2.0

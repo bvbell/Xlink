@@ -1,0 +1,191 @@
+stage:  relax + score, DISULFIDE (ssapp) half, RING-RESTRAINED -- 315 structures x 2 restraint
+        arms = 630 structure-scorings in 36 chunks (--per-chunk 20).
+
+job:    array 57499139, submitted 2026-12-30. RING_CST=1, RING_SS_CHI3_K=16.0 (interface.py
+        default, not overridden). --time raised to 06:00:00; see COST below.
+
+why:    This re-relaxes, with the ring held through FastRelax, exactly the structures that
+        runs/4-results/2026-11-10_431-disulfide.FINAL relaxed without it. That run is sound as
+        far as it goes -- ForceDisulfides declares real CYD connectivity and dslf_fa13 carries
+        weight 1.25, so the S-S bond was never free -- but "not free" is not "restrained": over
+        the 40-structure smoke subset it left 7 of 40 chi3 outside the 60-120 deg gauche gate and
+        13 of 40 S-S distances outside 1.90-2.20 A, and over the full 315 it left 28 of 315 S-S
+        failures (287/315 in gate). The amide half had the same lesson taught to it at
+        runs/4-results/2026-12-18_i1-short-ring-restrained.FINAL.
+
+k:      k=16.0, and it is MEASURED, not assumed. Three rounds on the same 40 paired structures
+        (apj/medium/ssapp/loop7, the most damaged cell), differing in k alone:
+
+            round                       chi3 fail (60-120 deg)   S-S dist fail (1.90-2.20 A)
+            unrestrained (51808648)             7 / 40                  13 / 40
+            k=4.0   smoke 12-29                 5 / 40                   0 / 40
+            k=8     57460756                    2 / 40                   0 / 40
+            k=16    57460758                    0 / 40                   0 / 40
+
+        k=16 is the only round that meets the stated pass condition (chi3 at or near 0 AND no
+        clean->bad transitions). All three structures k=4.0 drove OUT of range are repaired by
+        it -- medium_0035 138.5 -> 114.8, medium_0015 135.3 -> 98.0, tight/medium_0019
+        145.8 -> 97.8 -- and the whole set collapses into 79-115 deg, i.e. onto the +/-90 minimum
+        rather than the far slope of the well. k=8 is exact stiffness parity with the omega
+        restraints and is NOT enough; 2x parity is. Derivation in STATUS.md, "Why RING_SS_CHI3_K
+        is 16.0".
+
+watch:  OMEGA, the one thing k=16 did not improve. Failures (>30 deg) over the same 40 went
+        unrestrained 4 -> k=4 3 -> k=8 7 -> k=16 5. Seven of the eight structures involved sit
+        within a couple of degrees of the 30 deg line in every round and cross it both ways, so
+        most of that movement is threshold jitter rather than signal. One is not:
+        tight/medium_0035 went 23.4 (unrestrained) -> 20.1 (k=4) -> 16.6 (k=8) -> 46.9 (k=16),
+        a real regression that appears only at 2x parity. n=1, and chi3 0/40 outweighs it, but
+        if the production run shows omega failures rising against 2026-11-10 then k=16 is
+        buying chi3 with omega and k=8 is the fallback.
+
+cost:   against the unrestrained baseline, on the controls (the 11 of 40 clean before AND after):
+        ddG median **+0.89 REU** (worst +11.6), motif_rmsd_relaxed +0.003 A. Comparable to the
+        +0.56 REU the amide ring restraint was accepted at. NOTE this figure moved during the
+        reading: quoted as +1.6 before the analyze_relax gate fix below, because the control set
+        is DEFINED by the gate and the blind gate called 19 of 40 clean against the true 14. The
+        +0.89 is the gate-correct one. Read it before comparing any dG across the two runs: it is
+        a protocol offset, not a design difference.
+
+in:     builds   runs/2-builds/2026-10-30_main-cohort           (array 50395153) -- GEOM_TEST
+        gate     runs/3-gates/2026-11-06_main-cohort/rescore.csv, filtered to route == ssapp
+                 and written here as rescore_ssapp.csv, then planned from that file. Filtering
+                 the INPUT rather than the chunk list keeps chunks.json natively correct and the
+                 array indices contiguous.
+        against  runs/4-results/2026-11-10_431-disulfide.FINAL   (same structures, no ring cst)
+
+paired: VERIFIED before submission -- the 630 planned (relax_arm, target, scaffold, build_arm,
+        variant__structure) keys are IDENTICAL to the 630 rows of the unrestrained run's
+        relaxed.csv, as a set. So compare_relax_protocols.py pairs 630/630 and drops nothing.
+        This is the check the project's before/after rule exists for; do not skip it on a re-run.
+
+cmd:    python3 scripts/relax_rescore.py --plan --per-chunk 20 \
+            --rescore <this dir>/rescore_ssapp.csv \
+            --geom-test runs/2-builds/2026-10-30_main-cohort --out <this dir>
+        sbatch --array=0-35 --time=06:00:00 \
+            --export=ALL,WORK=<this dir>,GEOM_TEST=<build>,RING_CST=1 \
+            scripts/relax_rescore.sbatch
+
+        --time is 6 h rather than the script's 4 h default: the k sweep's 10-structure chunks ran
+        54-85 min, i.e. up to 8.5 min/structure, so a 20-structure chunk is ~2.8 h worst case and
+        4 h left too little margin on a preemptible `owners` node. --per-chunk stays at 20 for the
+        reason the sbatch header gives -- a requeued chunk restarts from zero.
+
+read it: NOT plain `bash scripts/finish_relaxcst.sh` -- that script's defaults named the i+1 AMIDE
+        run, so following this line verbatim re-analysed a different cohort. Its run-specific
+        values are env overrides as of 2026-12-30, but steps 3-5 still assume a BASIN run
+        (clusters manifest, compare_picks) and this cohort has neither. What was actually run,
+        and what to re-run:
+        python3 scripts/relax_rescore.py --collect --out <this dir>
+        python3 scripts/compare_relax_protocols.py \
+            --before runs/4-results/2026-11-10_431-disulfide.FINAL --after <this dir>
+        python3 scripts/dg_vs_native.py --run <this dir> \
+            --natives runs/5-analysis/2026-12-29_native-reference/natives.csv
+        python3 scripts/peptide_torsion.py --run <this dir>          # 630 structures, ~22 min
+        python3 scripts/analyze_relax.py --run <this dir>
+        python3 scripts/selected_sequences.py --run <this dir>
+
+        AND NOTE: as of 2026-12-30 analyze_relax.geometry_fail() gates S-S distance and chi3
+        (added with a parity test against validate.py on branch fix/gate-parity). Before that fix
+        it checked NEITHER, though validate.check gates both, so that file read every disulfide
+        run blind to the geometry of the bond closing the ring and compare_relax_protocols.py
+        inherited it through its "failures by cause" line.
+
+        WHAT THAT DID AND DID NOT INVALIDATE. On the unrestrained ssapp half it moves the
+        geometry-clean count 419 -> 346 of 630 rows, and clean-in-both-arms 172 -> 137. It does
+        NOT move the published headline: full gate, both arms, is 51 (apj 46, uOR 5) WITH the
+        S-S gates and 61 (apj 54, uOR 7) without, and 51 is the number STATUS.md has always
+        carried -- so the published selection was computed down a path that did gate the ring
+        (validate.check), and it was analyze_relax that stood apart from it. The fix removes a
+        contradiction rather than retracting a result: re-running analyze_relax on that cohort
+        before today would have printed 61 and disagreed with the deliverable.
+
+decides: whether the disulfide route survives into this generation at all. The amide i+1 branch
+        already has 8 picks; ssapp has none, and its best unrestrained row was +1.0 REU vs native
+        with 0 of 84 clean structures beating native. If the ring restraint does not move that,
+        drop disulfide rather than carry it.
+
+decided: USER, 2026-12-30 -- disulfide is SHOWN IN THE DECK WITH NAMED WINNERS AND RECOMMENDED
+        FOR NOTHING, the way uOR is handled. The route is not rebuilt and not dropped from the
+        record. The drop-or-keep call itself remains open.
+
+status: >>> COMPLETE <<< 36/36 tasks COMPLETED, --collect reports 630 rows, 0 post_error.
+        Read 2026-12-30. compare_vs_unrestrained.txt, analysis.txt, selected.csv are in here.
+
+RESULT, and it is a SPLIT one -- the chemistry worked, the decision it was meant to settle
+        went the other way.
+
+        1. THE RING RESTRAINT DID ITS JOB, COMPLETELY. Paired 630/630 against the unrestrained
+           run, gates imported from analyze_relax:
+
+               geometry failures by cause   before -> after
+                 S-S distance                  56  ->   0
+                 chi3                         103  ->   0
+                 omega                         36  ->  14
+                 self-contact                 141  -> 150
+                 self-contact polar            74  ->  72
+
+           S-S and chi3 are ELIMINATED at production scale, not merely reduced, which is what
+           the k=16 smoke predicted (0/40 on both).
+
+        2. THE OMEGA RESERVATION IS RESOLVED IN FAVOUR OF k=16. The smoke's worry was that k=16
+           buys chi3 with omega (failures 4 -> 5 over 40, and tight/medium_0035 regressing
+           23.4 -> 46.9 deg). At 630 structures omega failures went 36 -> 14 and the median
+           improved 15.00 -> 11.69 deg. The regression did not generalise; it was n=1 jitter.
+           k=8 is NOT needed as a fallback. RING_SS_CHI3_K stays 16.
+
+        3. COST matches the smoke. On the 318 structures clean BEFORE and after: ddg median
+           +0.598 REU, motif_rmsd_relaxed +0.003 A, motif-receptor distance +0.000. The smoke
+           predicted +0.89; the production figure is smaller. Protocol offset, not a design
+           difference -- subtract it before comparing any dG across the two runs.
+
+        4. SELECTION improved: clean in BOTH arms 51 -> 62 of 315 (apj 54, uOR 8).
+           Gate transitions: geometry FAIL->pass 113, pass->FAIL 28.
+
+        5. AND THE DECISION GOES AGAINST THE ROUTE ANYWAY. Both runs re-read through the SAME
+           analyze_relax (the project's as-is-control rule; the before run reproduces STATUS.md's
+           published 51 exactly, so the fixed gate agrees with the deliverable):
+
+                              n    best vs native   median   beat native
+               unrestrained   51      +0.95          +13.11       0
+               ring-restr     62      +1.45          +14.60       0
+
+           Still ZERO of 62 beat their native motif, and the best case got no closer -- the
+           ~+1.5 median shift is just the +0.60 protocol offset from (3), so the restraint did
+           not make binding worse either. It made the rings CHEMICALLY VALID without making them
+           BIND. That is the question this run was submitted to answer.
+
+        PER THE `decides:` LINE ABOVE, THE CALL IS TO DROP DISULFIDE rather than carry it: ssapp
+        is the whole route (ssmut is dead, 2026-12-29), it now has a sound protocol and 62 clean
+        designs, and not one of them reaches its native. The amide i+1 branch has 9 picks at
+        +0.8 to +11.6 (the 9th promoted 2026-12-30). USER DECISION, not taken here -- what this run
+        establishes is that the disulfide chemistry is no longer the thing holding it back.
+
+        Caveats to carry: self-contact is unmoved (150/72) and that gate is MISCALIBRATED --
+        it rejects 15% of experimental protein (runs/5-analysis/2026-12-21_self-contact-
+        calibration/), so the 62 is a floor, not a ceiling. One selected row carries
+        dG_vs_native +152.3 (worst); dG is reported, never ranked on, but it is an outlier
+        worth a look before anyone quotes the distribution's tail.
+
+        Chirality: a NON-ISSUE here, checked rather than assumed. --no-chirality-gate reports
+        **0 of 630** rows carrying an unexpected D residue and returns the same 62, so the
+        default-gate number costs this cohort nothing. (The D-CYD residues these variants are
+        named for are DECLARED D, not unexpected ones; uOR's inherited D-PHE106 does not reach
+        the ssapp rows that survive.) Do not carry the usual uOR chirality caveat onto this run.
+
+winners: this cohort's top 5 are in runs/5-analysis/2026-12-30_cohort-winners/. Its own
+        selected.csv is ranked on (ddg, torsion), and for THIS cohort that ordering is
+        misleading: it spans 4 cells and the raw-ddG top 5 is mostly `medium` at +9.5 to +11.5
+        vs native, while the REFERENCED top 5 is `short` at +1.4 to +3.8. The `medium` native is
+        itself 9 REU deeper (-52.9 vs -43.8), so medium designs look stronger unreferenced while
+        sitting further from what they must beat. Read the referenced list.
+
+seqs:   sequences.csv was EMPTY on the first attempt and exited 0. selected_sequences.py
+        hardcoded route='amide' in its glob, so every row missed; and Rosetta spells the D half
+        of a disulfide DCS, not DCY, so 44 ring cysteines read as 'X'. Both fixed 2026-12-30 with
+        test_sequences_reads_every_route. If you regenerate it, check the row count is 62.
+
+tooling: analyze_relax.py's clusters manifest is now OPTIONAL (it was an unconditional open()).
+        The 431 cohort relaxed every passer, so it has no basins and never had that file -- the
+        size-1 fallback was already there for exactly this. Suite still 0 failures, gate-parity
+        tests included.

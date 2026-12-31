@@ -1,0 +1,15 @@
+cohort,subset,unit,n,geom_clean,receptor_clear,both
+431,all,designs,431,238,162,103
+431,all,basins,222,102,76,47
+431,amide,designs,116,63,65,41
+431,amide,basins,31,15,20,15
+431,amide/apj,designs,110,60,59,38
+431,amide/apj,basins,27,13,16,13
+431,amide/apj/short,designs,93,60,59,38
+431,amide/apj/short,basins,17,13,16,13
+i+1,all,designs,1276,938,529,413
+i+1,all,basins,196,129,106,71
+i+1,amide/apj,designs,1197,889,495,390
+i+1,amide/apj,basins,158,105,86,59
+i+1,amide/apj/short,designs,1197,889,495,390
+i+1,amide/apj/short,basins,158,105,86,59

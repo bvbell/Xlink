@@ -1,0 +1,17 @@
+{
+  "title": "mu-opioid receptor nanobody CDR3 macrocycles",
+  "complex": "../../../../uor_complex_relaxed.pdb",
+  "motif_chain": "A",
+  "receptor_chain": "B",
+  "scaffolds": {
+    "short": "../../../../uOR_scaffolds_relaxed/short.pdb"
+  },
+  "scan": "../../../../flexddg/uor_nb/analysis_output/alascan_summary.csv",
+  "routes": [
+    "ssmut"
+  ],
+  "protocol": {
+    "nstruct": 10,
+    "ssmut_disulfidize": true
+  }
+}

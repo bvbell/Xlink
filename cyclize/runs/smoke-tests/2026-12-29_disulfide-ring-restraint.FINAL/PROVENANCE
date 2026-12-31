@@ -1,0 +1,99 @@
+stage:  SMOKE TEST of the disulfide ring restraints (interface.ss_cst_lines, new 2026-12-29).
+        20 ssapp structures x 2 arms = 40 paired scorings. A PAIRED CONTROL, not a cohort:
+        every structure here was already relaxed in runs/4-results/2026-11-10_431-disulfide.FINAL,
+        so the two runs differ in the protocol and in nothing else. Compare per structure with
+        scripts/compare_relax_protocols.py, never as two distributions.
+
+why:    `--ring-cst` shipped 2026-12-18 but did nothing for the disulfide routes beyond the
+        internal omega terms -- nothing held the ring CLOSED. That is the amide route's original
+        defect one bond over, and it is measurable on the finished ssapp cohort.
+
+        Paired against the gate table, 630 ssapp rows, EVERY input passed all three ring gates:
+
+                        before            after unrestrained relax
+          S-S dist      med 2.04, 0 fail  med 2.04,  56 fail  (9%)
+          |chi3|        med 90.9, 0 fail  med 88.1, 103 fail  (16%)
+          omega_max_dev med 15.07, 0 fail med 15.00,  36 fail (6%)
+          ANY                      0      166 of 630          (26%)
+
+        Medians barely move: tail damage, 100% of it introduced by the relax. chi3 is the
+        biggest bucket and was completely unrestrained.
+
+what's new:
+        interface.ss_cst_lines(disulfide) emits
+          AtomPair SG a SG b HARMONIC 2.05 0.05          (gate bound at 3 sigma)
+          Dihedral CB a SG a SG b CB b AMBERPERIODIC 0.0 2 4.0
+
+        chi3 uses AMBERPERIODIC, NOT CIRCULARHARMONIC, and that is the whole trick. chi3 is
+        gauche at EITHER sign -- validate.SS_CHI3 gates |chi3| -- and the builds split
+        +1023 / -927 over 1950 structures, with 12 of 15 chunk groups containing both signs.
+        One cst file is shared by a whole chunk, so a CIRCULARHARMONIC at +90 would order half
+        of every group to invert its disulfide. AmberPeriodicFunc is k*(1 + cos(n*x - x0)), so
+        x0=0, n=2 has minima at BOTH +90 and -90 and leaves the build's handedness alone.
+        Two traps, both pinned by tests/test_cyclize.py::test_disulfide_ring_restraints:
+          - Rosetta reads `x0 n k`, not `k n x0`  (core/scoring/func/AmberPeriodicFunc.cc:69)
+          - CHARMM_PERIODIC exists as a class but FuncFactory NEVER REGISTERS THE NAME, so
+            emitting it would fail at constraint-read time inside the job.
+
+subset: apj/medium/ssapp/loop7, the most damaged cell (67 of 120 rows, 56%).
+        12 structures damaged after the unrestrained relax + 8 that were already clean.
+        The 8 clean ones are the control that matters: the restraint must not buy ring geometry
+        with ddG or with motif placement, which is how the amide version was judged
+        (+0.009 A motif RMSD, +0.56 REU).
+
+        `medium` is dropped from i1 design work, but this is a PROTOCOL test, not a design
+        selection, so the most-damaged cell is the right place to run it.
+
+in:     builds   runs/2-builds/2026-10-30_main-cohort             (array 50395153)
+        rows     runs/3-gates/2026-11-06_main-cohort/rescore.csv, filtered to the 20 picks
+        against  runs/4-results/2026-11-10_431-disulfide.FINAL    (the unrestrained result)
+
+cmd:    python3 scripts/relax_rescore.py --plan --per-chunk 10 \
+            --rescore <this dir>/representatives.csv \
+            --geom-test runs/2-builds/2026-10-30_main-cohort --out <this dir>
+        sbatch --array=0-3 --export=ALL,WORK=<this dir>,GEOM_TEST=<build>,RING_CST=1 \
+            scripts/relax_rescore.sbatch
+
+read it: python3 scripts/compare_relax_protocols.py \
+            --before runs/4-results/2026-11-10_431-disulfide.FINAL \
+            --after  <this dir>
+
+decides: whether to re-relax the full 630-row ssapp cohort with ring restraints. If the ring
+        failures drop toward 0 at no cost on the already-clean 8, that re-run is justified and
+        the current ssapp FINAL becomes the paired "before". If chi3 does not improve, the k
+        weight (RING_SS_CHI3_K) is the thing to turn up before re-running anything.
+
+jobs:   see JOBS.
+
+status: COMPLETE 2026-12-29 -- 4/4 tasks COMPLETED, 40/40 rows, 0 post_error.
+        Collected with scripts/relax_rescore.py --collect. Dir renamed .RUNNING -> .FINAL.
+
+result: SPLIT VERDICT. The S-S AtomPair works outright; the chi3 term does not, and at
+        RING_SS_CHI3_K=4.0 it makes chi3 WORSE in 3 of 40. DO NOT scale up at k=4.0.
+
+        Paired, per structure, against runs/4-results/2026-11-10_431-disulfide.FINAL:
+
+          gate                 unrestrained   ring-cst
+          S-S distance            13 / 40       0 / 40
+          |chi3|                   7 / 40       5 / 40
+          omega > 30               4 / 40       3 / 40
+          any ring gate           20 / 40       8 / 40
+
+        * Transitions: 9 bad->clean, 3 clean->bad, 23 clean->clean, 5 bad->bad.
+        * COST-FREE on the controls, which is the test the amide version was judged by:
+          motif_rmsd_relaxed median 0.135 -> 0.129 A, dG_separated median -13.1 -> -16.3
+          (better), total_score +6 REU.
+        * THE CHI3 DIAGNOSIS: all five residual failures land in a 132-146 deg band, i.e. on
+          the far slope of a well whose minima (+/-90) are CORRECT, and medium_0035 was driven
+          90.7 -> 138.5 deg, medium_0015 53.9 -> 135.3. So the functional form and the
+          AMBERPERIODIC argument order are right and the term is simply too SOFT to beat what
+          the relax wants. medium_0019 improving 170.6 -> 145.8 but still failing says the
+          same. The fix is k, not the function.
+
+next:   raise RING_SS_CHI3_K and re-run THESE SAME 40 (4 tasks, ~3 CPU-hours, ~30 min wall,
+        ~6% of the 630-scoring ssapp cohort). The two-sided failure mode of k -- too soft, no
+        repair; too stiff, buys chi3 with ddG or motif placement -- is only visible on paired
+        before/after structures, which the full cohort does not have for the rows it adds.
+        Alternative, if chi3 is accepted as a reported column rather than a gate: skip the
+        k change and run the full ssapp cohort now, reading chi3 failures as a measurement.
+        That decision is the user's and is NOT made as of 2026-12-29.

@@ -1,0 +1,11 @@
+relax_arm,target,scaffold,route,build_arm,structure,motif_rmsd,motif_rmsd_relaxed,motif_rmsd_relaxed_all,pep_shift,post_min_receptor_dist,post_min_motif_receptor_dist,post_min_added_receptor_dist,post_omega_max_dev,post_n_cis,post_closure_ON,post_ss_dist,post_ss_chi3,post_n_bad_chirality,post_intra_min,post_intra_min_polar,dG_separated,dSASA_int,ddg,total_score,post_error
+loose,uor_i1,short,amide,omega,short__amide__DPHE-GLY__short_0038,0.001,0.345,0.489,0.269,3.06,3.06,3.3,8.9,0,2.249,,,1,3.04,2.85,-21.953,1509.021,-21.953,-736.715,
+loose,uor_i1,short,amide,omega,short__amide__DPHE-GLY__short_0045,0.001,0.427,1.854,0.456,2.8,2.8,3.35,14.42,0,2.247,,,1,3.1,3.14,-26.124,1669.788,-25.945,-719.727,
+loose,uor_i1,short,amide,omega,short__amide__DSER-GLY__short_0005,0.001,0.294,0.563,0.255,2.75,2.75,3.32,8.53,0,2.249,,,1,2.9,2.75,-24.784,1625.457,-25.568,-737.544,
+loose,uor_i1,short,amide,omega,short__amide__DSER-GLY__short_0038,0.001,0.32,1.817,0.36,2.69,2.69,2.77,14.4,0,2.241,,,1,3.01,3.26,-24.299,1596.951,-24.580,-723.625,
+loose,uor_i1,short,amide,omega,short__amide__DTHR-GLY__short_0018,0.001,0.258,0.721,0.442,2.73,2.94,2.73,13.56,0,2.245,,,1,3.22,2.89,-17.454,1735.568,-17.785,-716.039,
+loose,uor_i1,short,amide,omega,short__amide__DTHR-GLY__short_0050,0.001,0.379,1.979,0.342,2.89,2.89,3.77,9.72,0,2.252,,,1,2.87,2.82,-24.142,1527.084,-24.176,-711.851,
+loose,uor_i1,short,amide,omega,short__amide__DTRP-GLY__short_0015,0.001,0.283,1.764,0.281,2.64,2.64,3.4,14.13,0,2.238,,,1,3.02,3.23,-30.260,1658.878,-30.636,-722.438,
+loose,uor_i1,short,amide,omega,short__amide__DTRP-GLY__short_0017,0.001,0.248,0.359,0.282,2.61,2.61,3.7,8.01,0,2.247,,,1,3.02,2.39,-30.662,1649.885,-30.687,-743.601,
+loose,uor_i1,short,amide,omega,short__amide__DTYR-GLY__short_0024,0.001,0.188,0.426,0.205,2.89,2.89,3.31,8.24,0,2.25,,,1,3.02,2.84,-31.192,1655.133,-31.192,-741.982,
+loose,uor_i1,short,amide,omega,short__amide__DTYR-GLY__short_0040,0.001,0.338,2.028,0.315,2.67,2.67,3.23,7.69,0,2.25,,,1,2.81,3.32,-33.310,1739.533,-33.324,-735.866,

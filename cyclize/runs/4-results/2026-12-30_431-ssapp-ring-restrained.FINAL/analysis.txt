@@ -1,0 +1,96 @@
+NO CLUSTER MANIFEST: all 630 rows weighted as size 1. Expected for the 431
+   cohort, which relaxed every passer; a "designs they stand for" count is
+   then just the row count and is NOT comparable to an i1 basin count.
+630 rows, 315 structures x 2 arms, 315 designs they stand for
+
+==============================================================================
+1. ARM COMPARISON -- is the motif-receptor clash a rigid-placement artifact?
+==============================================================================
+               basins   of all      designs   of all
+both               97    30.8%           97    30.8%
+loose only         18     5.7%           18     5.7%
+tight only         10     3.2%           10     3.2%
+neither           190    60.3%          190    60.3%
+
+  `both` is the only class that supports a claim: the clash was relieved
+  WITHOUT letting the pharmacophore slide. `loose only` cleared the receptor
+  by abandoning the motif and the original rigid gate was right about it.
+
+  by cell:
+                               both  loose  tight   none
+  apj/medium/loop7                2      3      2     53
+  apj/medium/omega               11      2      1     48
+  apj/short/loop7                30      7      1     22
+  apj/short/omega                33      2      4     26
+  uor/medium/loop7                5      2      1     26
+  uor/short/loop7                16      2      1     15
+
+  motif drift after relax (motif_rmsd_relaxed, pinned residues):
+    loose  med 0.274  p90 0.473  max 0.894 A
+    tight  med 0.031  p90 0.053  max 0.176 A
+
+==============================================================================
+2. RING DAMAGE -- the cost of relaxing, measured on the relaxed pose
+==============================================================================
+arm            n  geom ok   closure  omega>30  both bad
+loose        315    67.6%         0         4         0
+tight        315    69.2%         0        10         0
+  Input structures all PASSED these gates -- every failure here is relax damage.
+
+==============================================================================
+3. SELECTION -- clean in both arms, ranked on ddG and torsion energy
+==============================================================================
+62 of 315 basins survive geometry AND receptor gates in BOTH arms
+   (= 62 designs by cluster weight, of 315)
+
+  by cell: apj/medium/loop7 1,  apj/medium/omega 8,  apj/short/loop7 16,  apj/short/omega 29,  uor/medium/loop7 3,  uor/short/loop7 5
+
+  Pareto front on (ddg, torsion) -- nothing beats these on both: 8
+    medium__ssapp__CYD-CYD__medium_0045          size 1    ddg   -43.3  torsion  24.2
+    medium__ssapp__CYD-CYD__medium_0037          size 1    ddg   -42.6  torsion   3.7
+    short__ssapp__CYD-DCYD__short_0026           size 1    ddg   -40.0  torsion   2.9
+    short__ssapp__DCYD-CYD__short_0043           size 1    ddg   -38.0  torsion   2.7
+    short__ssapp__CYD-DCYD__short_0049           size 1    ddg   -36.5  torsion   1.6
+    short__ssapp__CYD-CYD__short_0022            size 1    ddg   -35.7  torsion   1.3
+    short__ssapp__DCYD-CYD__short_0019           size 1    ddg   -33.0  torsion   1.2
+    short__ssapp__DCYD-CYD__short_0040           size 1    ddg   -32.9  torsion   0.6
+
+design                                         size    ddg_t    ddg_l  torsion   omega   clash  driftdG_vs_nat
+--------------------------------------------------------------------------------------------------------------
+medium__ssapp__CYD-CYD__medium_0045               1    -43.3    -44.9     24.2    11.9    2.60  0.028      9.5
+medium__ssapp__CYD-CYD__medium_0037               1    -42.6    -45.5      3.7    13.1    2.53  0.024     10.1
+short__ssapp__CYD-DCYD__short_0019                1    -41.9    -36.0      8.7    24.3    2.59  0.018      2.1
+short__ssapp__CYD-CYD__short_0043                 1    -41.6    -41.6     12.5    10.7    2.55  0.017      1.4
+medium__ssapp__CYD-CYD__medium_0043               1    -40.7    -45.3     26.7    11.7    2.51  0.027     11.5
+short__ssapp__CYD-DCYD__short_0026                1    -40.0    -42.6      2.9    13.3    2.59  0.019      3.8
+short__ssapp__CYD-DCYD__short_0048                1    -39.9    -41.7     33.0    11.1    2.57  0.025      3.5
+medium__ssapp__DCYD-CYD__medium_0005              1    -39.8    -40.8      8.8    14.3    2.51  0.030     13.6
+short__ssapp__CYD-DCYD__short_0001                1    -39.1    -39.6      5.2     9.5    2.55  0.030      3.2
+short__ssapp__DCYD-CYD__short_0031                1    -38.2    -32.1      3.2     9.8    2.49  0.028      4.0
+medium__ssapp__CYD-DCYD__medium_0004              1    -38.2    -42.3     11.9    15.0    2.48  0.021     14.8
+short__ssapp__DCYD-CYD__short_0043                1    -38.0    -39.2      2.7    10.5    2.49  0.020      9.8
+short__ssapp__CYD-CYD__short_0013                 1    -37.9    -38.7     14.3    13.0    2.49  0.024      5.7
+short__ssapp__CYD-CYD__short_0047                 1    -37.5    -41.0      3.2    10.2    2.58  0.018      5.6
+short__ssapp__CYD-DCYD__short_0049                1    -36.5    -38.7      1.6    10.1    2.56  0.019      6.3
+short__ssapp__CYD-CYD__short_0022                 1    -35.7    -38.5      1.3    10.1    2.55  0.016      7.2
+short__ssapp__CYD-CYD__short_0029                 1    -35.7    -38.1      2.3     8.9    2.47  0.030      7.7
+medium__ssapp__CYD-DCYD__medium_0002              1    -35.5    -43.0      9.4    13.3    2.52  0.032     17.2
+short__ssapp__CYD-CYD__short_0030                 1    -35.3    -37.5     33.4    12.3    2.56  0.025      7.6
+short__ssapp__CYD-CYD__short_0042                 1    -35.1    -37.2     13.9    13.2    2.44  0.033      8.9
+short__ssapp__CYD-DCYD__short_0009                1    -34.2    -32.5      4.2    12.5    2.55  0.028     12.7
+short__ssapp__CYD-DCYD__short_0028                1    -33.6    -40.6     18.0     9.6    2.36  0.024      8.9
+short__ssapp__DCYD-CYD__short_0019                1    -33.0    -36.8      1.2     9.9    2.56  0.015      9.4
+short__ssapp__CYD-DCYD__short_0015                1    -33.0    -37.9      3.0     9.8    2.39  0.020      9.3
+short__ssapp__DCYD-CYD__short_0040                1    -32.9    -33.5      0.6    10.1    2.56  0.017      9.9
+
+  ddg_t / ddg_l  Rosetta ddg, tight and loose arm. Ranked on TIGHT.
+  torsion        peptide-only omega + rama_prepro, ref2015 (lower = less strained)
+  omega          worst peptide-bond deviation from planar, deg (gate 30)
+  clash          closest motif-receptor approach, A (gate 2.2)
+  drift          motif RMSD after relax over pinned residues, A (gate 1.0)
+  size           designs in the basin this row represents
+  dG_vs_nat      dG_separated minus the NATIVE motif scored in the same receptor
+                 under the same arm; negative = better than the excised fragment.
+                 Reported, never ranked on -- see the comment above the header.
+
+wrote runs/4-results/2026-12-30_431-ssapp-ring-restrained.FINAL/selected.csv (62 rows)

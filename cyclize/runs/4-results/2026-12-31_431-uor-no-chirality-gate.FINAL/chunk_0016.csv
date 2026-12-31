@@ -1,0 +1,5 @@
+relax_arm,target,scaffold,route,build_arm,structure,motif_rmsd,motif_rmsd_relaxed,motif_rmsd_relaxed_all,pep_shift,post_min_receptor_dist,post_min_motif_receptor_dist,post_min_added_receptor_dist,post_omega_max_dev,post_n_cis,post_closure_ON,post_ss_dist,post_ss_chi3,post_n_bad_chirality,post_intra_min,post_intra_min_polar,dG_separated,dSASA_int,ddg,total_score,post_error
+loose,uor,medium,ssapp,omega,medium__ssapp__CYD-CYD__medium_0035,0.001,0.244,2.072,0.229,2.61,2.87,2.61,11.04,0,,2.048,97.3,1,3.12,3.01,-30.249,1786.991,-30.247,-732.770,
+loose,uor,medium,ssapp,omega,medium__ssapp__CYD-CYD__medium_0037,0.001,0.278,2.36,0.299,2.56,2.56,2.59,11.28,0,,2.053,88.8,1,3.1,2.53,-35.073,1926.514,-34.474,-723.314,
+loose,uor,medium,ssapp,omega,medium__ssapp__CYD-CYD__medium_0038,0.001,0.263,2.285,0.358,2.65,2.96,2.65,10.75,0,,2.048,92.2,1,3.11,2.72,-25.581,1745.599,-27.017,-732.999,
+loose,uor,medium,ssapp,omega,medium__ssapp__CYD-DCYD__medium_0005,0.001,0.276,1.491,0.25,2.57,2.74,2.57,11.95,0,,2.049,92.9,1,3.13,2.9,-37.061,1894.458,-37.155,-742.577,

@@ -1,0 +1,11 @@
+relax_arm,target,scaffold,route,build_arm,structure,motif_rmsd,motif_rmsd_relaxed,motif_rmsd_relaxed_all,pep_shift,post_min_receptor_dist,post_min_motif_receptor_dist,post_min_added_receptor_dist,post_omega_max_dev,post_n_cis,post_closure_ON,post_ss_dist,post_ss_chi3,post_n_bad_chirality,post_intra_min,post_intra_min_polar,dG_separated,dSASA_int,ddg,total_score,post_error
+loose,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0004,0.004,0.388,3.472,0.529,2.55,2.55,2.73,11.68,0,,2.059,93.4,0,2.98,2.67,-29.243,1873.376,-30.672,-902.444,
+loose,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0005,0.004,0.161,3.89,0.546,2.52,2.52,2.7,13.34,0,,2.05,102.6,0,2.97,2.91,-26.208,1961.015,-26.721,-888.489,
+loose,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0008,0.004,0.201,2.626,0.475,2.58,2.58,2.79,12.95,0,,2.045,81.8,0,3.28,2.95,-35.881,1921.275,-40.276,-927.210,
+loose,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0011,0.004,0.287,5.768,0.818,2.52,2.52,3.02,11.6,0,,2.051,87.5,0,3.18,3.05,-21.521,2076.662,-24.222,-879.312,
+loose,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0012,0.004,0.501,6.238,1.356,2.31,2.33,2.31,27.59,0,,2.043,84.3,0,3.05,3.03,-16.160,2213.365,-16.396,-828.725,
+loose,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0013,0.004,0.318,5.433,1.285,2.59,2.59,2.69,17.37,0,,2.041,-109.3,0,2.97,2.47,-16.411,1950.364,-19.748,-839.338,
+loose,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0015,0.004,0.499,6.395,0.793,2.57,2.57,2.91,27.25,0,,2.044,135.3,0,2.8,2.51,3.560,2070.355,2.336,-805.533,
+loose,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0019,0.004,0.643,7.219,1.186,2.65,2.65,2.84,33.54,0,,2.032,109.3,0,2.93,2.8,5.630,1900.510,4.330,-840.014,
+loose,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0020,0.004,0.312,5.906,0.665,2.64,2.64,2.74,14.11,0,,2.048,79.7,0,3.12,3.02,-24.550,2179.161,-23.879,-850.172,
+loose,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0021,0.004,0.244,5.235,1.031,2.57,2.57,2.87,17.18,0,,2.041,106.2,0,3.03,3.0,-28.250,1972.181,-31.730,-883.828,

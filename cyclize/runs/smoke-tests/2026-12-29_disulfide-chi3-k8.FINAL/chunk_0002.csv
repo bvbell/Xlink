@@ -1,0 +1,11 @@
+relax_arm,target,scaffold,route,build_arm,structure,motif_rmsd,motif_rmsd_relaxed,motif_rmsd_relaxed_all,pep_shift,post_min_receptor_dist,post_min_motif_receptor_dist,post_min_added_receptor_dist,post_omega_max_dev,post_n_cis,post_closure_ON,post_ss_dist,post_ss_chi3,post_n_bad_chirality,post_intra_min,post_intra_min_polar,dG_separated,dSASA_int,ddg,total_score,post_error
+tight,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0004,0.004,0.046,3.697,0.152,2.42,2.45,2.42,14.13,0,,2.046,85.1,0,3.08,2.97,-15.701,1859.278,-18.967,-885.702,
+tight,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0005,0.004,0.032,3.998,0.218,2.36,2.36,2.88,11.21,0,,2.047,100.5,0,3.16,2.98,-15.598,2046.838,-16.090,-868.534,
+tight,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0008,0.004,0.029,2.642,0.182,2.53,2.53,2.75,9.95,0,,2.044,83.5,0,3.13,3.0,-28.224,1903.322,-28.615,-907.973,
+tight,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0011,0.004,0.038,6.288,0.219,2.56,2.56,2.84,10.89,0,,2.052,81.4,0,3.15,3.03,-8.308,2068.985,-10.730,-849.094,
+tight,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0012,0.004,0.069,6.686,0.782,2.16,2.16,2.2,37.59,0,,2.045,96.0,0,3.03,2.93,67.151,2185.188,65.976,-694.086,
+tight,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0013,0.004,0.051,6.435,0.37,2.36,2.36,2.75,19.71,0,,2.038,-107.2,0,2.82,2.76,51.698,1989.375,53.270,-722.139,
+tight,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0015,0.004,0.082,6.625,0.319,2.52,2.52,2.87,15.43,0,,2.044,109.0,0,2.7,3.06,32.322,2198.883,32.643,-713.292,
+tight,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0019,0.004,0.08,7.661,0.561,2.47,2.47,2.56,33.67,0,,2.044,134.1,0,2.98,3.14,26.844,1986.558,26.925,-782.525,
+tight,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0020,0.004,0.049,6.142,0.249,2.66,2.66,2.79,15.01,0,,2.049,82.6,0,3.03,3.01,-2.429,2162.351,-2.260,-819.128,
+tight,apj,medium,ssapp,loop7,medium__ssapp__CYD-CYD__medium_0021,0.004,0.035,5.118,1.03,2.53,2.53,2.84,14.13,0,,2.045,-100.8,0,2.94,3.02,-1.862,2010.106,-1.682,-844.026,

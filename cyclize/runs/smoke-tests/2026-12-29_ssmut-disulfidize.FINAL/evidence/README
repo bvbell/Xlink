@@ -1,0 +1,4 @@
+One representative output plus its scorefile. All 10 structures were identical to three
+decimals (ssmut samples nothing, bb="0"), so one is the whole result; the rest lived in
+/scratch/users/bvbell/cyclize_smoke/, which is purged. SG-SG 2.584 A, chi3 21.4 deg --
+both outside validate.py's gates, with the bond nonetheless declared as CYS:disulfide.

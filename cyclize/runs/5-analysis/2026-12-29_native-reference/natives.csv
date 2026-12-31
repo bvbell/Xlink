@@ -1,0 +1,9 @@
+relax_arm,target,scaffold,n_res,motif_rmsd,motif_rmsd_relaxed,pep_shift,consistent,dG_separated,dSASA_int,ddg,total_score
+loose,apj,medium,10,0.0,0.133,0.133,yes,-52.349,1870.434,-53.530,-953.501
+loose,apj,short,8,0.0,0.171,0.171,yes,-44.214,1535.003,-45.297,-946.273
+loose,uor,medium,10,0.0,0.17,0.17,yes,-35.736,1761.906,-35.557,-754.670
+loose,uor,short,8,0.0,0.175,0.175,yes,-32.117,1559.913,-32.064,-753.954
+tight,apj,medium,10,0.0,0.015,0.015,yes,-51.790,1931.414,-52.935,-951.592
+tight,apj,short,8,0.0,0.022,0.022,yes,-42.698,1552.088,-43.826,-941.812
+tight,uor,medium,10,0.0,0.015,0.015,yes,-32.505,1747.445,-32.505,-754.546
+tight,uor,short,8,0.0,0.014,0.014,yes,-29.528,1593.571,-29.528,-749.898

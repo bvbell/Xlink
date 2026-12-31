@@ -1,0 +1,223 @@
+target,scaffold,arm,route,variant,cluster,size,representative,max_rmsd_to_rep,motif_rmsd,members
+apj,medium,loop7,amide,medium__amide__ASN-GLY,0,2,medium_0035.pdb,0.623,0.003949018153082045,medium_0025.pdb medium_0035.pdb
+apj,medium,loop7,amide,medium__amide__ASN-GLY,1,1,medium_0005.pdb,0.0,0.0038112856272836167,medium_0005.pdb
+apj,medium,loop7,amide,medium__amide__ASN-GLY,2,1,medium_0044.pdb,0.0,0.003861224464573888,medium_0044.pdb
+apj,medium,loop7,amide,medium__amide__DPRO-GLY,0,2,medium_0037.pdb,0.279,0.003695301393476108,medium_0014.pdb medium_0037.pdb
+apj,medium,loop7,amide,medium__amide__GLY-GLY,0,3,medium_0049.pdb,1.014,0.003817419750889024,medium_0017.pdb medium_0034.pdb medium_0049.pdb
+apj,medium,loop7,amide,medium__amide__GLY-GLY,1,3,medium_0022.pdb,0.969,0.0037941890217313623,medium_0022.pdb medium_0028.pdb medium_0037.pdb
+apj,medium,loop7,amide,medium__amide__GLY-GLY,2,2,medium_0006.pdb,0.755,0.00399544269455962,medium_0006.pdb medium_0044.pdb
+apj,medium,loop7,amide,medium__amide__GLY-GLY,3,1,medium_0013.pdb,0.0,0.00399544269455962,medium_0013.pdb
+apj,medium,loop7,amide,medium__amide__GLY-GLY,4,1,medium_0018.pdb,0.0,0.0035993538925234007,medium_0018.pdb
+apj,medium,loop7,amide,medium__amide__GLY-GLY,5,1,medium_0038.pdb,0.0,0.0038891741738507324,medium_0038.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,0,2,medium_0043.pdb,0.853,0.0036809611163673103,medium_0036.pdb medium_0043.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,1,1,medium_0004.pdb,0.0,0.0038149805766789046,medium_0004.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,2,1,medium_0005.pdb,0.0,0.0036279181240092143,medium_0005.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,3,1,medium_0008.pdb,0.0,0.003812711934006136,medium_0008.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,4,1,medium_0011.pdb,0.0,0.0036853671382054026,medium_0011.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,5,1,medium_0012.pdb,0.0,0.003718285224598419,medium_0012.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,6,1,medium_0013.pdb,0.0,0.0039685322734137616,medium_0013.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,7,1,medium_0015.pdb,0.0,0.004084365694750041,medium_0015.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,8,1,medium_0019.pdb,0.0,0.003990568299848866,medium_0019.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,9,1,medium_0020.pdb,0.0,0.00389660957813912,medium_0020.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,10,1,medium_0021.pdb,0.0,0.0038755568963626803,medium_0021.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,11,1,medium_0023.pdb,0.0,0.0038433464420034127,medium_0023.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,12,1,medium_0026.pdb,0.0,0.0038855051304336006,medium_0026.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,13,1,medium_0029.pdb,0.0,0.0038140863669876572,medium_0029.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,14,1,medium_0033.pdb,0.0,0.003766791576032831,medium_0033.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,15,1,medium_0034.pdb,0.0,0.004034807989667067,medium_0034.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,16,1,medium_0035.pdb,0.0,0.003917205637756859,medium_0035.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,17,1,medium_0041.pdb,0.0,0.004023181064573458,medium_0041.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,18,1,medium_0042.pdb,0.0,0.0037701884944044664,medium_0042.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,19,1,medium_0044.pdb,0.0,0.003888629978409623,medium_0044.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,20,1,medium_0045.pdb,0.0,0.003700972010517497,medium_0045.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,21,1,medium_0046.pdb,0.0,0.0036954121327787063,medium_0046.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-CYD,22,1,medium_0049.pdb,0.0,0.0036848530057209256,medium_0049.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,0,1,medium_0006.pdb,0.0,0.003669548475605292,medium_0006.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,1,1,medium_0007.pdb,0.0,0.003806015354449861,medium_0007.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,2,1,medium_0008.pdb,0.0,0.003938458348439131,medium_0008.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,3,1,medium_0013.pdb,0.0,0.0037965172971304835,medium_0013.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,4,1,medium_0019.pdb,0.0,0.00401935618012362,medium_0019.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,5,1,medium_0020.pdb,0.0,0.003929278571669928,medium_0020.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,6,1,medium_0022.pdb,0.0,0.00396232147782605,medium_0022.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,7,1,medium_0026.pdb,0.0,0.0039348757337852825,medium_0026.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,8,1,medium_0027.pdb,0.0,0.0036151905836608583,medium_0027.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,9,1,medium_0032.pdb,0.0,0.0037804640279776587,medium_0032.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,10,1,medium_0033.pdb,0.0,0.003887545816248956,medium_0033.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,11,1,medium_0039.pdb,0.0,0.003801926475549609,medium_0039.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,12,1,medium_0042.pdb,0.0,0.0036879378994464774,medium_0042.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,13,1,medium_0044.pdb,0.0,0.003689891131217554,medium_0044.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,14,1,medium_0045.pdb,0.0,0.003703107876782717,medium_0045.pdb
+apj,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,15,1,medium_0046.pdb,0.0,0.003774761447376425,medium_0046.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,0,2,medium_0049.pdb,0.948,0.0038168007763312115,medium_0039.pdb medium_0049.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,1,1,medium_0001.pdb,0.0,0.003859442014724685,medium_0001.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,2,1,medium_0002.pdb,0.0,0.0038001659364374774,medium_0002.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,3,1,medium_0005.pdb,0.0,0.003764623915488011,medium_0005.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,4,1,medium_0008.pdb,0.0,0.004039075692398142,medium_0008.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,5,1,medium_0011.pdb,0.0,0.0037367719875438603,medium_0011.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,6,1,medium_0012.pdb,0.0,0.004056975588137979,medium_0012.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,7,1,medium_0014.pdb,0.0,0.0037516422921450507,medium_0014.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,8,1,medium_0016.pdb,0.0,0.003883244273014987,medium_0016.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,9,1,medium_0022.pdb,0.0,0.0036837414520207103,medium_0022.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,10,1,medium_0025.pdb,0.0,0.003513267169720995,medium_0025.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,11,1,medium_0026.pdb,0.0,0.0039056419345310667,medium_0026.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,12,1,medium_0029.pdb,0.0,0.003961171367435122,medium_0029.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,13,1,medium_0030.pdb,0.0,0.003883181682749498,medium_0030.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,14,1,medium_0032.pdb,0.0,0.003831656508564565,medium_0032.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,15,1,medium_0038.pdb,0.0,0.0037478473789664354,medium_0038.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,16,1,medium_0041.pdb,0.0,0.0039204654923554755,medium_0041.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,17,1,medium_0042.pdb,0.0,0.0038571995703960034,medium_0042.pdb
+apj,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,18,1,medium_0047.pdb,0.0,0.0037988115754390927,medium_0047.pdb
+apj,medium,omega,ssapp,medium__ssapp__CYD-CYD,0,12,medium_0049.pdb,1.192,0.003252225423515231,medium_0004.pdb medium_0005.pdb medium_0010.pdb medium_0014.pdb medium_0015.pdb medium_0017.pdb medium_0028.pdb medium_0035.pdb medium_0037.pdb medium_0041.pdb medium_0045.pdb medium_0049.pdb
+apj,medium,omega,ssapp,medium__ssapp__CYD-CYD,1,6,medium_0011.pdb,0.981,0.003072505042277656,medium_0011.pdb medium_0012.pdb medium_0023.pdb medium_0036.pdb medium_0040.pdb medium_0044.pdb
+apj,medium,omega,ssapp,medium__ssapp__CYD-CYD,2,1,medium_0006.pdb,0.0,0.0034891028477755364,medium_0006.pdb
+apj,medium,omega,ssapp,medium__ssapp__CYD-CYD,3,1,medium_0007.pdb,0.0,0.0032828162931270643,medium_0007.pdb
+apj,medium,omega,ssapp,medium__ssapp__CYD-CYD,4,1,medium_0030.pdb,0.0,0.003366064250868651,medium_0030.pdb
+apj,medium,omega,ssapp,medium__ssapp__CYD-CYD,5,1,medium_0034.pdb,0.0,0.003401349753908176,medium_0034.pdb
+apj,medium,omega,ssapp,medium__ssapp__CYD-CYD,6,1,medium_0043.pdb,0.0,0.003347316327462432,medium_0043.pdb
+apj,medium,omega,ssapp,medium__ssapp__CYD-CYD,7,1,medium_0048.pdb,0.0,0.003168134682219742,medium_0048.pdb
+apj,medium,omega,ssapp,medium__ssapp__CYD-DCYD,0,11,medium_0039.pdb,1.142,0.0031434342694695787,medium_0002.pdb medium_0007.pdb medium_0012.pdb medium_0018.pdb medium_0021.pdb medium_0023.pdb medium_0027.pdb medium_0039.pdb medium_0040.pdb medium_0043.pdb medium_0049.pdb
+apj,medium,omega,ssapp,medium__ssapp__CYD-DCYD,1,5,medium_0026.pdb,0.859,0.003094201825153825,medium_0004.pdb medium_0026.pdb medium_0044.pdb medium_0045.pdb medium_0048.pdb
+apj,medium,omega,ssapp,medium__ssapp__CYD-DCYD,2,2,medium_0001.pdb,0.471,0.003356530399470479,medium_0001.pdb medium_0019.pdb
+apj,medium,omega,ssapp,medium__ssapp__CYD-DCYD,3,1,medium_0024.pdb,0.0,0.003270966510641699,medium_0024.pdb
+apj,medium,omega,ssapp,medium__ssapp__CYD-DCYD,4,1,medium_0025.pdb,0.0,0.0034774976820544385,medium_0025.pdb
+apj,medium,omega,ssapp,medium__ssapp__DCYD-CYD,0,10,medium_0042.pdb,1.246,0.0031277320235371417,medium_0002.pdb medium_0005.pdb medium_0007.pdb medium_0012.pdb medium_0015.pdb medium_0016.pdb medium_0026.pdb medium_0030.pdb medium_0031.pdb medium_0042.pdb
+apj,medium,omega,ssapp,medium__ssapp__DCYD-CYD,1,4,medium_0017.pdb,1.062,0.0031814092738300316,medium_0009.pdb medium_0017.pdb medium_0037.pdb medium_0046.pdb
+apj,medium,omega,ssapp,medium__ssapp__DCYD-CYD,2,3,medium_0040.pdb,1.351,0.00327376912288152,medium_0010.pdb medium_0040.pdb medium_0048.pdb
+apj,medium,omega,ssapp,medium__ssapp__DCYD-CYD,3,1,medium_0014.pdb,0.0,0.003320810350748145,medium_0014.pdb
+apj,short,loop7,amide,short__amide__ASN-GLY,0,8,short_0043.pdb,1.344,0.0005785605835345442,short_0002.pdb short_0003.pdb short_0019.pdb short_0025.pdb short_0029.pdb short_0031.pdb short_0043.pdb short_0044.pdb
+apj,short,loop7,amide,short__amide__ASN-GLY,1,4,short_0042.pdb,1.46,0.0006685494168480308,short_0007.pdb short_0014.pdb short_0036.pdb short_0042.pdb
+apj,short,loop7,amide,short__amide__ASN-GLY,2,1,short_0011.pdb,0.0,0.0008442380913036682,short_0011.pdb
+apj,short,loop7,amide,short__amide__ASN-GLY,3,1,short_0020.pdb,0.0,0.0008084181379948146,short_0020.pdb
+apj,short,loop7,amide,short__amide__ASN-GLY,4,1,short_0024.pdb,0.0,0.000546260733980673,short_0024.pdb
+apj,short,loop7,amide,short__amide__ASN-GLY,5,1,short_0034.pdb,0.0,0.0009023513055025014,short_0034.pdb
+apj,short,loop7,amide,short__amide__GLY-GLY,0,13,short_0026.pdb,1.332,0.0003972379048088714,short_0001.pdb short_0010.pdb short_0013.pdb short_0017.pdb short_0023.pdb short_0024.pdb short_0026.pdb short_0028.pdb short_0029.pdb short_0034.pdb short_0041.pdb short_0044.pdb short_0048.pdb
+apj,short,loop7,amide,short__amide__GLY-GLY,1,7,short_0045.pdb,1.044,0.0006331022898444115,short_0003.pdb short_0012.pdb short_0021.pdb short_0022.pdb short_0030.pdb short_0045.pdb short_0046.pdb
+apj,short,loop7,amide,short__amide__GLY-GLY,2,3,short_0014.pdb,0.616,0.0007311221828701132,short_0014.pdb short_0025.pdb short_0035.pdb
+apj,short,loop7,amide,short__amide__GLY-GLY,3,3,short_0016.pdb,0.972,0.0004578131839277051,short_0008.pdb short_0016.pdb short_0049.pdb
+apj,short,loop7,amide,short__amide__GLY-GLY,4,1,short_0005.pdb,0.0,0.0007601540348256758,short_0005.pdb
+apj,short,loop7,amide,short__amide__GLY-GLY,5,1,short_0039.pdb,0.0,0.0009090118394734621,short_0039.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,0,3,short_0027.pdb,0.717,0.0006108929097474744,short_0010.pdb short_0027.pdb short_0038.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,1,2,short_0042.pdb,0.992,0.0007686024641205377,short_0015.pdb short_0042.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,2,2,short_0044.pdb,0.592,0.0006991704686288327,short_0020.pdb short_0044.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,3,1,short_0014.pdb,0.0,0.000482759459857703,short_0014.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,4,1,short_0017.pdb,0.0,0.000920860872878177,short_0017.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,5,1,short_0018.pdb,0.0,0.0009074031651268411,short_0018.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,6,1,short_0022.pdb,0.0,0.0006516168155784235,short_0022.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,7,1,short_0024.pdb,0.0,0.0008008232002393053,short_0024.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,8,1,short_0028.pdb,0.0,0.0005895568384566946,short_0028.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,9,1,short_0029.pdb,0.0,0.0009115732721981922,short_0029.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,10,1,short_0030.pdb,0.0,0.0008962098120244355,short_0030.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,11,1,short_0032.pdb,0.0,0.0008224847910232085,short_0032.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,12,1,short_0035.pdb,0.0,0.000547355297765607,short_0035.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,13,1,short_0040.pdb,0.0,0.0007568248522468377,short_0040.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-CYD,14,1,short_0049.pdb,0.0,0.0009300539700791341,short_0049.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,0,3,short_0010.pdb,1.163,0.000775783179713507,short_0010.pdb short_0020.pdb short_0035.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,1,3,short_0008.pdb,1.014,0.0006599538669401201,short_0008.pdb short_0024.pdb short_0039.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,2,2,short_0045.pdb,0.711,0.0007372479267568734,short_0006.pdb short_0045.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,3,2,short_0025.pdb,0.99,0.0007070887073602182,short_0013.pdb short_0025.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,4,1,short_0001.pdb,0.0,0.001012294384488204,short_0001.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,5,1,short_0003.pdb,0.0,0.0007359194965693375,short_0003.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,6,1,short_0004.pdb,0.0,0.0007632651022727753,short_0004.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,7,1,short_0005.pdb,0.0,0.0009049211788150012,short_0005.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,8,1,short_0007.pdb,0.0,0.0008619130878099647,short_0007.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,9,1,short_0012.pdb,0.0,0.0008293369116477514,short_0012.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,10,1,short_0015.pdb,0.0,0.0008040745664531772,short_0015.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,11,1,short_0022.pdb,0.0,0.0007349949107535106,short_0022.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,12,1,short_0027.pdb,0.0,0.0008247589452777004,short_0027.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,13,1,short_0037.pdb,0.0,0.0010031472067360515,short_0037.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,14,1,short_0042.pdb,0.0,0.000917941149308547,short_0042.pdb
+apj,short,loop7,ssapp,short__ssapp__CYD-DCYD,15,1,short_0043.pdb,0.0,0.00041773639825801217,short_0043.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,0,2,short_0011.pdb,0.876,0.0005900896017526839,short_0011.pdb short_0047.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,1,2,short_0016.pdb,0.903,0.0006228719055557001,short_0012.pdb short_0016.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,2,2,short_0048.pdb,0.977,0.0008675006320719285,short_0017.pdb short_0048.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,3,1,short_0001.pdb,0.0,0.0008300767942952212,short_0001.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,4,1,short_0002.pdb,0.0,0.0008508958876361853,short_0002.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,5,1,short_0006.pdb,0.0,0.0007895223077552094,short_0006.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,6,1,short_0019.pdb,0.0,0.000660923057336574,short_0019.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,7,1,short_0025.pdb,0.0,0.0004301815193287434,short_0025.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,8,1,short_0031.pdb,0.0,0.0004442607675691433,short_0031.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,9,1,short_0032.pdb,0.0,0.0005637376642867841,short_0032.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,10,1,short_0034.pdb,0.0,0.0008795279909028887,short_0034.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,11,1,short_0035.pdb,0.0,0.000773940708046712,short_0035.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,12,1,short_0039.pdb,0.0,0.0007553266171680675,short_0039.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,13,1,short_0043.pdb,0.0,0.0008485709085868711,short_0043.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,14,1,short_0049.pdb,0.0,0.0009251814878138958,short_0049.pdb
+apj,short,loop7,ssapp,short__ssapp__DCYD-CYD,15,1,short_0050.pdb,0.0,0.0006151712432839953,short_0050.pdb
+apj,short,omega,amide,short__amide__ASN-GLY,0,13,short_0024.pdb,1.221,0.0005714496235937583,short_0002.pdb short_0003.pdb short_0006.pdb short_0008.pdb short_0012.pdb short_0018.pdb short_0019.pdb short_0024.pdb short_0031.pdb short_0032.pdb short_0036.pdb short_0037.pdb short_0050.pdb
+apj,short,omega,amide,short__amide__ASN-GLY,1,4,short_0026.pdb,1.037,0.0005878314694877239,short_0014.pdb short_0026.pdb short_0040.pdb short_0046.pdb
+apj,short,omega,amide,short__amide__GLY-GLY,0,30,short_0002.pdb,1.158,0.0005342401659296023,short_0002.pdb short_0003.pdb short_0005.pdb short_0006.pdb short_0008.pdb short_0009.pdb short_0011.pdb short_0012.pdb short_0015.pdb short_0017.pdb short_0018.pdb short_0019.pdb short_0021.pdb short_0025.pdb short_0027.pdb short_0029.pdb short_0030.pdb short_0032.pdb short_0034.pdb short_0035.pdb short_0036.pdb short_0038.pdb short_0041.pdb short_0042.pdb short_0045.pdb short_0046.pdb short_0047.pdb short_0048.pdb short_0049.pdb short_0050.pdb
+apj,short,omega,amide,short__amide__GLY-GLY,1,1,short_0001.pdb,0.0,0.000665451011331845,short_0001.pdb
+apj,short,omega,amide,short__amide__GLY-GLY,2,1,short_0039.pdb,0.0,0.0006990849118627398,short_0039.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-CYD,0,8,short_0043.pdb,1.485,0.0005109442135106961,short_0020.pdb short_0022.pdb short_0024.pdb short_0029.pdb short_0036.pdb short_0038.pdb short_0041.pdb short_0043.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-CYD,1,4,short_0026.pdb,1.24,0.0006045219771790442,short_0002.pdb short_0008.pdb short_0026.pdb short_0028.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-CYD,2,2,short_0047.pdb,0.691,0.0007496021887869205,short_0009.pdb short_0047.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-CYD,3,2,short_0030.pdb,0.839,0.000589549678956077,short_0023.pdb short_0030.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-CYD,4,1,short_0013.pdb,0.0,0.0007595832915884793,short_0013.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-CYD,5,1,short_0025.pdb,0.0,0.0006940268242843866,short_0025.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-CYD,6,1,short_0027.pdb,0.0,0.0007316019700189026,short_0027.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-DCYD,0,7,short_0015.pdb,1.224,0.0004904323184350999,short_0012.pdb short_0015.pdb short_0020.pdb short_0028.pdb short_0040.pdb short_0047.pdb short_0049.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-DCYD,1,5,short_0005.pdb,1.366,0.0006802989870232843,short_0001.pdb short_0005.pdb short_0008.pdb short_0013.pdb short_0048.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-DCYD,2,4,short_0017.pdb,0.982,0.000510761666218397,short_0003.pdb short_0009.pdb short_0017.pdb short_0026.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-DCYD,3,3,short_0050.pdb,1.156,0.00047126352491811844,short_0010.pdb short_0025.pdb short_0050.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-DCYD,4,1,short_0011.pdb,0.0,0.0006732487400202068,short_0011.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-DCYD,5,1,short_0014.pdb,0.0,0.0005522030512058557,short_0014.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-DCYD,6,1,short_0019.pdb,0.0,0.0004605445805250565,short_0019.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-DCYD,7,1,short_0034.pdb,0.0,0.0007404597851591521,short_0034.pdb
+apj,short,omega,ssapp,short__ssapp__CYD-DCYD,8,1,short_0042.pdb,0.0,0.0007561169070664008,short_0042.pdb
+apj,short,omega,ssapp,short__ssapp__DCYD-CYD,0,9,short_0033.pdb,1.153,0.00046629920862547767,short_0001.pdb short_0003.pdb short_0013.pdb short_0016.pdb short_0018.pdb short_0029.pdb short_0033.pdb short_0037.pdb short_0039.pdb
+apj,short,omega,ssapp,short__ssapp__DCYD-CYD,1,8,short_0019.pdb,0.99,0.0005055907386074831,short_0014.pdb short_0019.pdb short_0034.pdb short_0038.pdb short_0040.pdb short_0043.pdb short_0045.pdb short_0047.pdb
+apj,short,omega,ssapp,short__ssapp__DCYD-CYD,2,2,short_0030.pdb,0.759,0.0006349078256232928,short_0010.pdb short_0030.pdb
+apj,short,omega,ssapp,short__ssapp__DCYD-CYD,3,2,short_0026.pdb,0.865,0.0008406398243450904,short_0026.pdb short_0031.pdb
+apj,short,omega,ssapp,short__ssapp__DCYD-CYD,4,1,short_0012.pdb,0.0,0.0008128584926406771,short_0012.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-CYD,0,4,medium_0045.pdb,1.392,0.001322817879716701,medium_0004.pdb medium_0008.pdb medium_0041.pdb medium_0045.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-CYD,1,4,medium_0026.pdb,1.085,0.0013879954665638769,medium_0021.pdb medium_0026.pdb medium_0029.pdb medium_0034.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-CYD,2,1,medium_0002.pdb,0.0,0.0015798999160385337,medium_0002.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-CYD,3,1,medium_0012.pdb,0.0,0.001431400413409368,medium_0012.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-CYD,4,1,medium_0039.pdb,0.0,0.0015542048336661528,medium_0039.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-CYD,5,1,medium_0043.pdb,0.0,0.0013918605528135983,medium_0043.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-CYD,6,1,medium_0046.pdb,0.0,0.0016249222237660562,medium_0046.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,0,3,medium_0007.pdb,1.148,0.0014758456201050558,medium_0007.pdb medium_0031.pdb medium_0046.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,1,2,medium_0011.pdb,0.786,0.0014930645060921154,medium_0011.pdb medium_0035.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,2,1,medium_0015.pdb,0.0,0.0012426652347785438,medium_0015.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,3,1,medium_0016.pdb,0.0,0.0011678018656780056,medium_0016.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,4,1,medium_0017.pdb,0.0,0.0015034015557560834,medium_0017.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,5,1,medium_0021.pdb,0.0,0.0013116011849939597,medium_0021.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,6,1,medium_0025.pdb,0.0,0.0016973917248850258,medium_0025.pdb
+uor,medium,loop7,ssapp,medium__ssapp__CYD-DCYD,7,1,medium_0034.pdb,0.0,0.0012908132207304305,medium_0034.pdb
+uor,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,0,3,medium_0033.pdb,1.055,0.001434639230306161,medium_0011.pdb medium_0023.pdb medium_0033.pdb
+uor,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,1,2,medium_0048.pdb,0.646,0.0013777111656694864,medium_0038.pdb medium_0048.pdb
+uor,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,2,1,medium_0013.pdb,0.0,0.001186674483985734,medium_0013.pdb
+uor,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,3,1,medium_0016.pdb,0.0,0.0013742035510222227,medium_0016.pdb
+uor,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,4,1,medium_0027.pdb,0.0,0.0013823039127932655,medium_0027.pdb
+uor,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,5,1,medium_0035.pdb,0.0,0.0015007279446758253,medium_0035.pdb
+uor,medium,loop7,ssapp,medium__ssapp__DCYD-CYD,6,1,medium_0047.pdb,0.0,0.001361047254970326,medium_0047.pdb
+uor,short,loop7,amide,short__amide__ASN-GLY,0,1,short_0041.pdb,0.0,0.0011956052751771677,short_0041.pdb
+uor,short,loop7,amide,short__amide__ASN-GLY,1,1,short_0042.pdb,0.0,0.0012195712751055675,short_0042.pdb
+uor,short,loop7,amide,short__amide__GLY-GLY,0,3,short_0030.pdb,0.997,0.0010502088875126092,short_0012.pdb short_0030.pdb short_0032.pdb
+uor,short,loop7,amide,short__amide__GLY-GLY,1,1,short_0021.pdb,0.0,0.0011045092527136127,short_0021.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-CYD,0,2,short_0003.pdb,0.919,0.0011220732828972528,short_0003.pdb short_0045.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-CYD,1,2,short_0042.pdb,0.865,0.0009568250115057738,short_0028.pdb short_0042.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-CYD,2,2,short_0034.pdb,0.815,0.001161318472565141,short_0030.pdb short_0034.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-CYD,3,1,short_0006.pdb,0.0,0.0013335376292249535,short_0006.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-CYD,4,1,short_0013.pdb,0.0,0.0010733804946774853,short_0013.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-CYD,5,1,short_0025.pdb,0.0,0.0010306753756054176,short_0025.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-CYD,6,1,short_0033.pdb,0.0,0.0011330223526383606,short_0033.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-CYD,7,1,short_0037.pdb,0.0,0.0013660263209942835,short_0037.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-DCYD,0,2,short_0029.pdb,0.91,0.0007643013147546022,short_0005.pdb short_0029.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-DCYD,1,2,short_0012.pdb,0.694,0.0010554779198480172,short_0012.pdb short_0044.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-DCYD,2,1,short_0006.pdb,0.0,0.0011424452501008825,short_0006.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-DCYD,3,1,short_0008.pdb,0.0,0.001348527084819676,short_0008.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-DCYD,4,1,short_0024.pdb,0.0,0.0010754235158244876,short_0024.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-DCYD,5,1,short_0028.pdb,0.0,0.0013044962606138277,short_0028.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-DCYD,6,1,short_0039.pdb,0.0,0.0008766125577829011,short_0039.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-DCYD,7,1,short_0047.pdb,0.0,0.0012605032316688964,short_0047.pdb
+uor,short,loop7,ssapp,short__ssapp__CYD-DCYD,8,1,short_0048.pdb,0.0,0.0010393404967746335,short_0048.pdb
+uor,short,loop7,ssapp,short__ssapp__DCYD-CYD,0,3,short_0047.pdb,1.294,0.0010783298652994975,short_0036.pdb short_0038.pdb short_0047.pdb
+uor,short,loop7,ssapp,short__ssapp__DCYD-CYD,1,2,short_0042.pdb,0.99,0.0010498798874749664,short_0042.pdb short_0050.pdb
+uor,short,loop7,ssapp,short__ssapp__DCYD-CYD,2,1,short_0003.pdb,0.0,0.0009914821077166677,short_0003.pdb
+uor,short,loop7,ssapp,short__ssapp__DCYD-CYD,3,1,short_0010.pdb,0.0,0.000984033396297215,short_0010.pdb
+uor,short,loop7,ssapp,short__ssapp__DCYD-CYD,4,1,short_0017.pdb,0.0,0.0011923197077496192,short_0017.pdb
+uor,short,loop7,ssapp,short__ssapp__DCYD-CYD,5,1,short_0027.pdb,0.0,0.0011394132093838442,short_0027.pdb
+uor,short,loop7,ssapp,short__ssapp__DCYD-CYD,6,1,short_0032.pdb,0.0,0.0011564192247478413,short_0032.pdb
+uor,short,loop7,ssapp,short__ssapp__DCYD-CYD,7,1,short_0034.pdb,0.0,0.00126200006427973,short_0034.pdb
+uor,short,loop7,ssapp,short__ssapp__DCYD-CYD,8,1,short_0045.pdb,0.0,0.0010587836862483238,short_0045.pdb

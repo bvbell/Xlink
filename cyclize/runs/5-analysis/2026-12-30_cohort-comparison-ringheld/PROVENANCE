@@ -1,0 +1,26 @@
+stage:  cross-cohort comparison, ALL FOUR COHORTS RING-HELD. Analysis only; nothing relaxed.
+
+super:  supersedes runs/5-analysis/2026-12-30_cohort-comparison/, which read the UNRESTRAINED
+        2026-11-13 amide half and so compared two relax protocols in its section 6 while its
+        header said it was comparing two cohorts. That dir is kept, not deleted: its numbers
+        are the last read of the unrestrained amide relax and the deck cited them.
+
+in:     ssapp  runs/4-results/2026-12-30_431-ssapp-ring-restrained.FINAL
+        amide  runs/4-results/2026-12-30_431-amide-ring-restrained.FINAL   <-- the only change
+        i1     runs/4-results/2026-12-18_i1-short-ring-restrained.FINAL
+        representatives_431.csv[.clusters.csv] copied from the superseded dir. The clustering
+        is a property of the BUILD, not of the relax, so it is the same manifest -- copied
+        rather than recomputed, and the file is byte-identical.
+
+cmd:    python3 scripts/compare_cohorts.py --out <this dir> --ssapp <..> --amide <..> --i1 <..>
+            > <this dir>/report.txt
+
+what moved: section 6 is now a cohort comparison rather than a protocol comparison, and the
+        431 amide ring damage it reports fell to 1 closure / 5 omega (loose) and 1 / 3 (tight).
+        Sections 1-5 and 7 move only by the 41 -> 51 change in the amide clean set.
+
+fixed:  section 6's footnote is DERIVED as of 2026-12-30 (compare_cohorts.ring_held reads
+        RING_CST=1 out of each run's PROVENANCE) instead of being a hardcoded sentence naming
+        which runs were restrained. That sentence had gone stale three times, most recently
+        hours after the amide re-run finished. Verified on both polarities before use: it
+        returns False for the 11-13 dir and True for the three ring-held ones.

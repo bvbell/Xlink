@@ -1,0 +1,114 @@
+loaded: 431 cohort 431 structures (862 relaxed rows), of which 222 are cluster representatives at 1.0 A
+        i+1 cohort 196 structures (392 relaxed rows), standing for 1276 designs
+
+==============================================================================
+1. WHOLE COHORTS, both units. Read the units, not the raw numbers.
+==============================================================================
+
+  unit = designs
+                                 n     geom     ok   recept     ok     both     ok
+  431 cohort (all)             431      238  55.2%      162  37.6%      103  23.9%
+  i+1 cohort (all)            1276      938  73.5%      529  41.5%      413  32.4%
+
+  unit = basins
+                                 n     geom     ok   recept     ok     both     ok
+  431 cohort (all)             222      102  45.9%       76  34.2%       47  21.2%
+  i+1 cohort (all)             196      129  65.8%      106  54.1%       71  36.2%
+
+  geom   = placement-independent gates clean in BOTH arms after relax
+  recept = motif and added-residue clearance in BOTH arms
+  both   = the selection criterion; analyze_relax.py's `selected.csv`
+
+==============================================================================
+2. amide / apj ONLY -- the one comparison without a route or target confound
+==============================================================================
+
+  unit = designs
+                                 n     geom     ok   recept     ok     both     ok
+  431 amide/apj                110       60  54.5%       59  53.6%       38  34.5%
+  i+1 amide/apj               1197      889  74.3%      495  41.4%      390  32.6%
+  431 amide/apj/short           93       60  64.5%       59  63.4%       38  40.9%
+  i+1 amide/apj/short         1197      889  74.3%      495  41.4%      390  32.6%
+
+  unit = basins
+                                 n     geom     ok   recept     ok     both     ok
+  431 amide/apj                 27       13  48.1%       16  59.3%       13  48.1%
+  i+1 amide/apj                158      105  66.5%       86  54.4%       59  37.3%
+  431 amide/apj/short           17       13  76.5%       16  94.1%       13  76.5%
+  i+1 amide/apj/short          158      105  66.5%       86  54.4%       59  37.3%
+
+==============================================================================
+3. THE CONFOUNDS, shown rather than averaged away (unit = designs)
+==============================================================================
+                                 n     geom     ok   recept     ok     both     ok
+  431 ssapp                    315      175  55.6%       97  30.8%       62  19.7%
+  431 amide                    116       63  54.3%       65  56.0%       41  35.3%
+  431 apj                      357      213  59.7%      135  37.8%       92  25.8%
+  431 uor                       74       25  33.8%       27  36.5%       11  14.9%
+  i+1 apj_i1                  1197      889  74.3%      495  41.4%      390  32.6%
+  i+1 uor_i1                    79       49  62.0%       34  43.0%       23  29.1%
+
+  uOR is uninterpretable in BOTH cohorts (D-PHE106), so its rows are
+  shown for completeness and should not carry a conclusion.
+
+==============================================================================
+4. BY CELL (unit = basins, amide only)
+==============================================================================
+cohort     cell                      basins    geom    both
+431        apj/medium/loop7              10       0       0
+431        apj/short/loop7               12       9       9
+431        apj/short/omega                5       4       4
+431        uor/short/loop7                4       2       2
+i+1        apj_i1/short/loop7           121      77      42
+i+1        apj_i1/short/omega            37      28      17
+i+1        uor_i1/short/loop7            38      24      12
+
+==============================================================================
+5. QUALITY OF WHAT SURVIVES -- ddG (tight arm) over the clean set
+==============================================================================
+                                   n      best    median     worst
+431 all                          103     -43.3     -30.5      95.1
+431 amide/apj                     38     -40.5     -31.3     -15.1
+i+1 all                           71     -43.0     -26.9       3.5
+i+1 amide/apj                     59     -43.0     -29.6     -11.5
+
+  Counted per row, not per design: a ddG distribution over basins is the
+  right one -- weighting it by basin size would just duplicate identical poses.
+  Rosetta ddG on one relaxed pose; not a binding prediction.
+
+==============================================================================
+6. RING DAMAGE, the cost both cohorts paid (amide only, per relaxed row)
+==============================================================================
+cohort     arm            n   geom ok   closure  omega>30
+431        loose        116     61.2%        17         7
+431        tight        116     67.2%        11         9
+i+1        loose        196     73.5%         0         0
+i+1        tight        196     73.5%         0         0
+  Every input passed these gates, so all of it is relax damage.
+  THE TWO ROWS ARE NOT THE SAME PROTOCOL -- read the run dirs you passed, not this
+  line. As of 2026-12-30 the i+1 amide run and the 431 ssapp run are RING-RESTRAINED
+  (RING_CST=1) and show ~0 closure/omega damage because the restraint removed it,
+  while the 431 AMIDE half is still the unrestrained 2026-11-13 relax. A cohort that
+  looks undamaged here may simply have been held; it is not evidence about the build.
+
+==============================================================================
+7. END-TO-END YIELD -- clean designs per structure BUILT
+==============================================================================
+  The rate the two branches should actually be judged on. Everything above
+  conditions on having been relaxed, and the two cohorts enter the relax at very
+  different rates: the i+1 branch was built to pass the build-stage gates more
+  often, so a per-relaxed-row rate hides its whole advantage. Designs, not basins,
+  because a built structure is a design.
+
+subset                   built  selected     clean per built
+431 all                   3750       431       103      2.7%
+431 amide                 1800       116        41      2.3%
+431 amide/apj              900       110        38      4.2%
+i+1 all                   8400      1276       413      4.9%
+i+1 amide/apj             4200      1197       390      9.3%
+
+  built    = rows in the production rescore (what the build produced)
+  selected = passed the placement-independent gates and was relaxed
+  clean    = geometry AND receptor clean in both arms after relax
+
+wrote runs/5-analysis/2026-12-30_cohort-comparison/summary.csv

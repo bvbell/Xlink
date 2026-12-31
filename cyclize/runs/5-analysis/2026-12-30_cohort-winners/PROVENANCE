@@ -1,0 +1,24 @@
+stage:  top 5 per cohort, one rule across all four. Analysis only.
+
+cmd:    python3 scripts/choose_winners.py --top 5 > report.txt
+
+rule:   membership in each cohort's selected.csv (never re-gated here -- re-stating a gate is
+        the 2026-11-06 defect), ranked on analyze_relax's own key (ddg_tight, torsion_tight).
+        BOTH orderings are written to winners.csv under `ranked_by`: 'ddg' and 'dG_vs_native'.
+        Prefer the referenced one for any cross-scaffold or cross-cohort claim.
+
+in:     431-amide  4-results/2026-12-30_431-amide-ring-restrained.FINAL   (51)  <-- REPOINTED
+        431-ssapp  4-results/2026-12-30_431-ssapp-ring-restrained.FINAL   (62)
+        i1-apj     4-results/2026-12-18_i1-short-ring-restrained.FINAL    (59, apj_i1 only)
+        i1-uor     4-results/2026-12-29_i1-uor-no-chirality-gate.FINAL    (28, uor_i1 only)
+        The two i1 rows are target-filtered views of DIFFERENT runs and are not supersets of
+        one another; never merge them. 40 rows = 4 cohorts x 2 orderings x 5.
+
+changed 2026-12-30: COHORTS[] 431-amide repointed from the unrestrained 2026-11-13 run to the
+        ring-held one, so all four cohorts are now ranked off one relax protocol. The amide
+        top 5 changed with it; its winner is short__amide__GLY-GLY__short_0009, ddg -41.7,
+        vs_native +0.6.
+
+read with: the amide cohort's 51 is the ring-held count. Its predecessor's 41 was recomputed
+        with today's analyze_relax before the comparison was quoted, and reproduced exactly --
+        see the run's PROVENANCE, `result:`.

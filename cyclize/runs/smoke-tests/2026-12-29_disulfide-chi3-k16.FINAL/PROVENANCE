@@ -1,0 +1,83 @@
+stage:  CHI3 WEIGHT SWEEP, k = 16. Second round of the disulfide ring-restraint smoke:
+        the SAME 20 ssapp structures x 2 arms = 40 paired scorings, relaxed again with
+        RING_SS_CHI3_K=16 instead of the 4.0 the first round shipped with.
+
+why:    runs/smoke-tests/2026-12-29_disulfide-ring-restraint.FINAL (k=4.0) repaired every S-S
+        distance failure (13 -> 0) at no cost, but chi3 only went 7/40 -> 5/40 and THREE
+        already-passing structures were driven OUT of range (medium_0035 90.7 -> 138.5 deg,
+        medium_0015 53.9 -> 135.3). All five residual failures sat in a 132-146 deg band, i.e.
+        on the far slope of a well whose minima (+/-90) are correct. So the AMBERPERIODIC form
+        and its argument order were right and the term was simply too SOFT.
+
+        WHY THESE TWO VALUES. The scale to match is ring_cst_lines' omega restraints,
+        CIRCULARHARMONIC at RING_OMEGA_SD = 15 deg. About their minima a harmonic with sd s
+        costs (d/s)^2 and this term costs ~2k*d^2, so k = 1/(2 s^2) = 7.3 REU is exact
+        stiffness PARITY with omega. k=4.0 was little over half of parity, which is why the
+        relax won. k=8 is parity; k=16 is ~2x. Both are run AT ONCE, in parallel, because the
+        failure mode of k is two-sided -- too soft repairs nothing, too stiff buys ring
+        geometry with ddG or motif placement -- and one round of 8 tasks beats two rounds of 4.
+
+subset: identical to the k=4.0 round: apj/medium/ssapp/loop7, the most damaged cell, 12
+        structures damaged after the unrestrained relax + 8 already clean. representatives.csv
+        is COPIED from that run, not regenerated, so the three rounds are the same structures
+        and differ in k alone.
+
+in:     builds   runs/2-builds/2026-10-30_main-cohort                  (array 50395153)
+        reps     copied from runs/smoke-tests/2026-12-29_disulfide-ring-restraint.FINAL
+        against  runs/4-results/2026-11-10_431-disulfide.FINAL          (unrestrained)
+        and      runs/smoke-tests/2026-12-29_disulfide-ring-restraint.FINAL  (k=4.0)
+
+cmd:    python3 scripts/relax_rescore.py --plan --per-chunk 10 \
+            --rescore <this dir>/representatives.csv \
+            --geom-test runs/2-builds/2026-10-30_main-cohort --out <this dir>
+        sbatch --array=0-3 --export=ALL,WORK=<this dir>,\
+            GEOM_TEST=<build>,RING_CST=1,RING_SS_CHI3_K=16 scripts/relax_rescore.sbatch
+
+        RING_SS_CHI3_K is read from the environment by scripts/interface.py and echoed by
+        relax_rescore.sbatch. NOTHING IN THE OUTPUT CSV RECORDS IT -- the value in force for a
+        run is recoverable only from this file and the job log. That env override was added
+        2026-12-29 so a k sweep is a submission parameter rather than a source edit.
+
+read it: python3 scripts/compare_relax_protocols.py \
+            --before runs/4-results/2026-11-10_431-disulfide.FINAL --after <this dir>
+
+decides: which k the full 630-row ssapp cohort is re-relaxed at, if it is. Pass condition:
+        chi3 failures at or near 0, no clean->bad transitions, and the already-clean controls
+        unchanged on ddG and motif_rmsd_relaxed -- the test the amide ring restraint was
+        judged by (+0.009 A motif RMSD, +0.56 REU). If k=16 repairs chi3 but the controls pay,
+        k=8 is the answer; if neither repairs it, the restraint is not the limiting factor and
+        the cell's chi3 is a build problem, not a relax problem.
+
+jobs:   see JOBS.
+
+--- VERDICT, read 2026-12-30 (both arrays COMPLETED 2026-12-29 ~22:40; 4/4 chunks each) ---
+
+Collected with relax_rescore.py --collect (40 rows each) and paired on the full 5-field key
+against the unrestrained 431 half and the k=4.0 round. 40/40 paired, nothing dropped.
+
+    round                 chi3 fail (60-120)   S-S fail (1.90-2.20)   omega fail (>30)
+    unrestrained                7 / 40                13 / 40              4 / 40
+    k=4.0                       5 / 40                 0 / 40              3 / 40
+    k=8                         2 / 40                 0 / 40              7 / 40
+    k=16                        0 / 40                 0 / 40              5 / 40
+
+**k=16 WINS and is the value the production cohort was launched at** (array 57499139,
+runs/4-results/2026-12-30_431-ssapp-ring-restrained.RUNNING). It is the only round meeting the
+stated pass condition: chi3 at 0 AND no clean->bad transition on chi3. All three structures that
+k=4.0 drove OUT of range are repaired -- medium_0035 138.5 -> 114.8, medium_0015 135.3 -> 98.0,
+tight/medium_0019 145.8 -> 97.8 -- and all 40 collapse into 79-115 deg, onto the +/-90 minimum
+rather than the far slope. k=8 is exact stiffness parity with the omega restraints and is NOT
+enough: 2x parity is. The chi3 diagnosis in the k=4.0 round was therefore right in full -- the
+functional form and the AmberPeriodic argument order were correct and the term was only too soft.
+
+COST, controls only (the 11 of 40 clean before AND after), against unrestrained: ddG median
+**+0.89 REU** (worst +11.6), motif_rmsd_relaxed +0.003 A -- comparable to the +0.56 REU the amide
+ring restraint was accepted at. This figure was quoted as +1.6 earlier on 2026-12-30, before
+analyze_relax.geometry_fail learned to gate S-S and chi3: the control set is DEFINED by the gate,
+and the blind gate called 19 of 40 clean against the true 14. k=8 leaves 2 chi3 failures, which
+is why it lost; the ddG difference between the two was never the deciding term.
+
+THE ONE RESERVATION: omega is not improved by either k, and tight/medium_0035 regresses
+23.4 -> 46.9 deg at k=16 alone. The other seven structures near the line cross it both ways by
+a degree or two and are threshold jitter. If the production run's omega failures rise against
+2026-11-10, k=16 is buying chi3 with omega and k=8 is the fallback.

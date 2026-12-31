@@ -1,0 +1,54 @@
+stage:  cross-cohort comparison, RE-RUN against the current FINAL runs. Supersedes
+        runs/5-analysis/2026-12-18_cohort-comparison/, which read two runs that have since
+        been superseded by ring-restrained ones. Analysis only; nothing re-relaxed.
+
+in:     431 ssapp  runs/4-results/2026-12-30_431-ssapp-ring-restrained.FINAL/relaxed.csv  (630)
+        431 amide  runs/4-results/2026-11-13_431-amide.FINAL/relaxed.csv                  (232)
+        i+1        runs/4-results/2026-12-18_i1-short-ring-restrained.FINAL/relaxed.csv   (392)
+        431 gate   runs/3-gates/2026-11-06_main-cohort/rescore.csv                       (3750)
+        i+1 gate   runs/3-gates/2026-12-16_i1-sweep/rescore.csv                          (8400)
+
+        representatives_431.csv[.clusters.csv] are COPIED from the 2026-12-18 dir unchanged.
+        That reduction is computed from the pre-relax gate, not from any relax, so changing
+        which relax is read does not change it.
+
+cmd:    /home/groups/possu/miniconda/bin/python3 scripts/compare_cohorts.py \
+            --out  runs/5-analysis/2026-12-30_cohort-comparison \
+            --ssapp runs/4-results/2026-12-30_431-ssapp-ring-restrained.FINAL \
+            --amide runs/4-results/2026-11-13_431-amide.FINAL \
+            --i1    runs/4-results/2026-12-18_i1-short-ring-restrained.FINAL \
+            > runs/5-analysis/2026-12-30_cohort-comparison/report.txt
+
+what moved against 2026-12-18: the i+1 side is now the `short` RING-RESTRAINED run rather than
+        the unrestrained one, so the i+1 cohort here is 196 structures / 392 rows rather than
+        336 / 672, and its `medium` scaffold is absent rather than present-and-dead. The 431
+        ssapp side is ring-restrained. Counts are therefore NOT comparable line-by-line with
+        the older report; read this one whole or read that one whole.
+
+headline (unit = designs, end-to-end yield, section 7 -- the rate to judge the branches on):
+            431 amide/apj   900 built -> 110 relaxed ->  38 clean   4.2%
+            i+1 amide/apj  4200 built -> 1197 relaxed -> 390 clean   9.3%
+        The i+1 branch is ~2.2x the end-to-end yield of the base cohort on the one comparison
+        with no route or target confound. Basin-level it is 37.3% against the 431's 48.1%, but
+        that 48.1% is n=27 and must be quoted with the n or not at all.
+
+A STALE FOOTNOTE WAS FIXED IN THE SCRIPT, not just here. Section 6 printed "Both cohorts
+        relaxed with CA-only restraints; omega and the closure were never restrained" as a
+        hardcoded line. That is now false for two of the three inputs: the i+1 amide run and
+        the 431 ssapp run are RING_CST=1 and show ~0 closure/omega damage BECAUSE they were
+        held, while the 431 amide half is still the unrestrained 2026-11-13 relax (17/11
+        closure, 7/9 omega). Read as it stood, the table said the i+1 build produces undamaged
+        rings; what it actually shows is a restraint doing its job. The line now names the
+        protocol split instead.
+
+caveat: unchanged from 2026-12-18 -- the only unconfounded comparison is amide/apj; uOR carries
+        D-PHE106 in both cohorts; the 431 amide/apj basin counts are n=27 (17 at short).
+caveat: NEW -- the 431 amide half is the last cohort not ring-held, so section 6 is now a
+        protocol comparison and not a cohort comparison.
+
+status: COMPLETE 2026-12-30. Supersedes 2026-12-18_cohort-comparison.
+
+status: SUPERSEDED the same day by runs/5-analysis/2026-12-30_cohort-comparison-ringheld/.
+        This dir read the UNRESTRAINED 2026-11-13 amide half, which was re-relaxed hours later
+        (array 57516297), so its section 6 is a protocol comparison wearing a cohort
+        comparison's header. Kept as the last read of that relax; do not quote it as current.

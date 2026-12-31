@@ -1,0 +1,10 @@
+apj short loose
+apj short tight
+uor short loose
+uor short tight
+
+wrote /scratch/users/bvbell/xlink/cyclize/runs/5-analysis/2026-12-29_native-reference/natives.csv (4 rows)
+  loose  apj      short   dG  -44.214  motif_rmsd 0.171  consistent yes
+  tight  apj      short   dG  -42.698  motif_rmsd 0.022  consistent yes
+  loose  uor      short   dG  -32.117  motif_rmsd 0.175  consistent yes
+  tight  uor      short   dG  -29.528  motif_rmsd 0.014  consistent yes
