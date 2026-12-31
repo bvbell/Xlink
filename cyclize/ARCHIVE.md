@@ -109,7 +109,7 @@ be re-checked against a set that is known-bad in five different ways.
 
 ## What replaced it
 
-See `../STATUS.md` → "The 2026-10-30 rebuild". In short: relax both input complexes, re-excise the
+See `../STATUS-archive.md` → "The geometry fixes that produced the first valid macrocycles". In short: relax both input complexes, re-excise the
 motifs from the relaxed poses with identical residue numbering, realign designs to those same
 relaxed models, and pin omega trans in GenKIC (`protocol.omega_trans`, `build.py`). A small
 geometry test gates any production run.
@@ -127,4 +127,4 @@ pipeline, so re-establishing its motivation (~440 CPU-hours over 23 positions) i
 something unscheduled. The consequence is permanent rather than pending: the uOR motif definition
 rests on inverted stereocentres, Y102's hotspot status is unverified, and uOR hotspot numbers are
 **not comparable** to apj's 10 / 26.2 REU. Revisit only if uOR becomes a lead target — see
-`../STATUS.md`, "Decision: do not re-run the `uor_nb` alanine scan".
+`../STATUS-archive.md`, "flex ddG alanine scans".

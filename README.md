@@ -13,32 +13,47 @@ interface, then rebuild those residues on something smaller than the parent anti
   constraint is the hairpin H-bond register (`i + j = 209` in both), which is what forces an
   even-length motif and a 0- or 2-residue closure. See `cyclize/README.md`.
 
-`STATUS.md` is the hand-maintained overview of what is running, what is done, and what is still open.
-**Read it first** — as of 2026-10-30 the `cyclize` rebuild chain is in flight (relax -> re-excise
--> geometry test, jobs 50326999 / 50319161 / 50321818), and four findings invalidate earlier
-numbers:
+`STATUS.md` is the hand-maintained overview of what is running, what is done, and what is still
+open. **Read it first.** It holds the live chain, the standing decisions and the last month;
+everything dated before 2026-12-01 was moved verbatim into `STATUS-archive.md` on 2026-12-31,
+with a pointer left behind in `STATUS.md` for each section. The short version as of **2026-12-30**:
 
-- **uOR residues 102-107 are D-amino acids** — six consecutive residues at the CDR3 tip of
-  `uor_complex.pdb`, i.e. exactly the transplanted motif. No uOR number in this repo is currently
-  trustworthy and the uOR work needs rebuilding from a repaired model.
-- **The macrocycle amide bonds are not planar** — 89% of all 314 built complexes carry at least one
-  peptide bond >30° from planar, and 618 cis bonds sit where no proline follows (vs 25 legitimate
-  cis-Pro). With omega free the chains fold through themselves, which is the source of the
-  self-intersection and the ~3300 REU of strain. This affects **both** GPCR targets, so uOR carries
-  two independent defects and apj one. `validate.py` checked the design against the receptor but
-  never against itself or its own geometry — **fixed 2026-10-30 in `c369694`**, which added five
-  geometry gates that reject 314 of 314 archived complexes with zero false passes.
-- The committed `cyclize/*/interface/interface.csv` scores were measuring clash rather than binding,
-  and `dG_separated` is blind to intra-peptide energy by construction. `interface.py` was rewritten
-  on 2026-10-30 to fix this — restrained relax before scoring, a `--native` reference so the number
-  has a meaning, extended rotamers, and a post-relax motif-fidelity column — but **nothing has been
-  rescored yet**, because that waits on valid builds.
-- The CLDN6 chimera turned out to have a one-residue interface.
-
-**Both `cyclize` targets are therefore in a rebuild state, and the `flexddg` CLDN scans are the only
-results currently standing unqualified.** The pre-2026-10-30 design set is archived at
-`$OAK/bvbell_archive/xlink_cyclize_invalid_geometry_20261030.tar.gz` and documented in
-`cyclize/ARCHIVE.md`; the rebuild is described in `STATUS.md`.
+- **The `cyclize` rebuild is done and has delivered.** Four cohorts have been built, gated,
+  relaxed in two restraint arms and scored against a native reference: 431-amide (51 clean),
+  431-disulfide (62), i+1 APJ (59) and i+1 uOR (28). **All four are now relaxed with the ring
+  held**, so they share one protocol and are comparable. **12 structures — 11 distinct peptides,
+  from all four cohorts — are picked for synthesis**, with their PDBs collected at
+  `cyclize/runs/6-deliverables/2026-12-31_synthesis-set/`. The deck is
+  `cyclize/runs/6-deliverables/2026-12-31_cohort-deck/cyclize_cohorts.pptx`.
+- **The honest headline is that almost nothing beats its native fragment.** Of the 200 designs
+  clean in both arms, exactly one scores below the excised CDR3 fragment it copies, and it is a
+  uOR design. The chemistry problem is solved; the binding problem is not.
+- **The i+1 sweep never built its own control**, found 2026-12-31. It varies the inserted residue
+  over 20 identities and glycine is not one of them, so the unsubstituted parent peptide exists
+  only in the other cohort and the claim *"the insertion buys something"* has never had a
+  comparator. It is now a pick. Separately: the 200 clean designs are only **51 distinct
+  peptides** — one sequence accounts for 31 of them — so a count of structures is not a count of
+  things to order.
+- **Everything built before 2026-10-30 is chemically invalid and archived** (0 of 311 scored
+  complexes valid) at `$OAK/bvbell_archive/xlink_cyclize_invalid_geometry_20261030.tar.gz`,
+  documented in `cyclize/ARCHIVE.md`. **No pre-10-30 cyclize number should be quoted.** Three
+  independent defects caused it, none visible to any metric then in use: a misplaced closure
+  carbonyl, non-planar and cis omega bought at the closure's neighbours, and -- for uOR only --
+  a D-amino-acid motif. `validate.py` now gates all of it and rejects 314 of 314 archived
+  complexes with zero false passes.
+- **uOR residues 102-107 are D-amino acids**, exactly the transplanted motif. Re-verified
+  2026-12-29. uOR interface scores are comparable with APJ's once referenced against their own
+  native; **its motif definition is not**, because the alanine scan that chose the motif ran on
+  the D model and is not being re-run. uOR sits behind APJ in priority but is **kept** (user,
+  2026-12-31), with one design in the synthesis set: the caveat is on which epitope was chosen,
+  not on whether that peptide binds, and the second is answerable without settling the first.
+- **Both closure routes are carried**, by user decision 2026-12-31. The disulfide route is
+  ring-held and chemically sound and 0 of 62 beat native — but that is a scoring claim about
+  two chemistries no experiment has compared, so one disulfide is in the set beside the amides.
+- **The CLDN6 chimera has a one-residue interface** and is a recommended no-go for scaffolding.
+- Open, and both recorded in `STATUS.md`: the self-contact gate rejects 15% of experimental
+  protein, and the added-residue clearance gate (a flat 3.0 A with no polar carve-out) alone
+  holds out 56 otherwise-clean scorings, including every design that beat its native.
 
 Structures at the top level are the inputs those use:
 
@@ -67,5 +82,13 @@ the only copy of all of that.** Anything that must outlive this phase belongs on
 **2027-01-20**, and it is not regenerable without re-running RFdiffusion.
 
 Also excluded: `flex_ddG_tutorial/` (a clone of Kortemme-Lab/flex_ddG_tutorial; the files used here are
-vendored under `flexddg/flexddg/`) and `flexddg/pipeline/` (superseded scripts; the CLDN array job
-49679178 that still read them completed long ago, so this directory can now be deleted).
+vendored under `flexddg/flexddg/`) and `flexddg/pipeline/`.
+
+**Revised 2026-12-30 — do NOT delete `flexddg/pipeline/`,** which this file used to say was safe
+once CLDN array 49679178 finished. It did finish (2026-10-26), but that is an argument for keeping
+the directory, not for removing it: **those scripts are what produced that scan**, they are
+gitignored so git holds no copy, and `flexddg/flexddg/` is a restructured package that shares not
+one filename with them (`analysis.py`/`runner.py`/`slurm.py` against `summarize.py`/`run_one.sh`/
+`array.sbatch`). Deleting them would leave a published result with no reproducible provenance, to
+reclaim **64 KB** on a filesystem at 1% of quota. Keep them until the CLDN results are themselves
+retired.

@@ -49,7 +49,7 @@ record how each input structure was built and what is wrong with it. Read those 
 
   That is a partial answer to the open question above, in the direction of "real": the chimera does
   not merely clash, it loses four of CLDN18.2's five hotspots while keeping one. Full numbers and
-  the matched table are in `../STATUS.md`.
+  the matched table are in `../STATUS-archive.md`, "flex ddG alanine scans".
 
   **The mechanism, worked out 2026-10-30.** This is a clean same-antibody comparison: the Fab
   coordinates are *identical* between the two complexes (1588 H + 1661 L atoms; the relax moved the
@@ -107,7 +107,7 @@ record how each input structure was built and what is wrong with it. Read those 
   > work for something unscheduled. So the "8 hotspots > 1 REU, 13.6 REU total" line is not
   > *provisional* — it is **permanently unverified**, and it must never be compared to
   > `apj_nb/`'s 10 / 26.2 REU, which came from a clean model. Revisit only if uOR becomes a lead
-  > target. See `../STATUS.md`, "Decision: do not re-run the `uor_nb` alanine scan", and
+  > target. See `../STATUS-archive.md`, "flex ddG alanine scans", and
   > `../cyclize/README.md`, "Actual root cause".
 - **`apj_nb/`** is an AlphaFold3 model of the d006 nanobody on APJ. Chain B is the PDB **5VBL** construct,
   so it carries that construct's five mutations (V117A, T177N, **W261K** at the W6.48 toggle switch,

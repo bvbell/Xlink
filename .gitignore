@@ -18,7 +18,8 @@ motif_scaffold/logs/
 # Upstream clone of Kortemme-Lab/flex_ddG_tutorial; its files used here are in flexddg/flexddg/
 flex_ddG_tutorial/
 
-# Superseded by flexddg/flexddg/; still read by CLDN array job 49679178, delete once it finishes
+# Superseded by flexddg/flexddg/, but KEEP ON DISK: these scripts produced CLDN array 49679178's
+# results and git holds no copy of them (see README.md, revised 2026-12-30). Ignored, not deleted.
 flexddg/pipeline/
 
 # Machine-local
@@ -30,6 +31,9 @@ __pycache__/
 # directory per run, see cyclize/runs/README.md. These patterns replaced the old cyclize/<target>/
 # and cyclize/scripts/<tree>/ ones on 2026-11-13 when the tree was reorganised; the old patterns
 # silently stopped matching after the move, which would have committed 1.6 GB of structures.
+# They are written `runs/**/<dir>/` rather than `runs/*/<dir>/` for that same reason: a single `*`
+# matches ONE path segment, so moving the dead runs down into runs/_archive/ on 2026-12-29
+# un-ignored every one of their bulk dirs. `**/` matches zero or more, so nesting cannot break it.
 #
 # TRACKED: the distilled tables (*.csv), the Rosetta XMLs and scorefiles, and the prose
 # (README.md, NOTES.md, PROVENANCE, VOID.md, cyclize.json, variants.txt, setup.log).
@@ -38,14 +42,14 @@ __pycache__/
 cyclize/runs/**/*.pdb
 cyclize/runs/**/*.silent
 cyclize/runs/**/*.reb
-cyclize/runs/*/output/
-cyclize/runs/*/output_prebug/
-cyclize/runs/*/inputs/
-cyclize/runs/*/logs/
-cyclize/runs/*/tasks/
-cyclize/runs/*/reference/
-cyclize/runs/*/*/complexes/
-cyclize/runs/*/*/relaxed/
+cyclize/runs/**/output/
+cyclize/runs/**/output_prebug/
+cyclize/runs/**/inputs/
+cyclize/runs/**/logs/
+cyclize/runs/**/tasks/
+cyclize/runs/**/reference/
+cyclize/runs/**/complexes/
+cyclize/runs/**/relaxed/
 cyclize/logs/
 cyclize/scripts/rescore.log
 cyclize/runs/**/*.list
@@ -55,7 +59,18 @@ cyclize/runs/**/*.list
 # were ignored wholesale before the 2026-11-13 reorg -- restoring that. The distilled result.csv,
 # the prose and the relax runs' score.xml (which is what recorded the constraint-weight bug) stay
 # tracked. Kept ON DISK deliberately: 50344068_prefix is the pre-fix baseline.
-cyclize/runs/*geomtest*/*/*/build.xml
-cyclize/runs/*geomtest*/*/*/score.sc
-cyclize/runs/*geomtest*/*/*/*.log
-cyclize/runs/*repro_apjmed*/*/
+# Build trees only. These used to be written `**/*geomtest*/...`, keyed on the old directory
+# NAMES; the 2026-12-29 rename to runs/2-builds/<date>_<name>/ dropped the word "geomtest" and
+# un-ignored ~150 scorefiles in one move. Keyed on the ROLE directory now, which is what the
+# rename made stable. Scorefiles elsewhere (the relax results) stay TRACKED -- they are the data.
+cyclize/runs/2-builds/**/build.xml
+cyclize/runs/2-builds/**/score.sc
+cyclize/runs/2-builds/**/*.log
+cyclize/runs/archive/*first-build-attempt*/**/build.xml
+cyclize/runs/archive/*first-build-attempt*/**/score.sc
+cyclize/runs/archive/*first-build-attempt*/**/*.log
+cyclize/runs/archive/*apj-medium-repro*/*/
+
+# One-off diagnostics moved out of the repo root 2026-12-30. Each subdir carries a README
+# saying what it asked. Not pipeline code; safe to delete, tracked only so the trap is findable.
+scratch/**/*.pdb
