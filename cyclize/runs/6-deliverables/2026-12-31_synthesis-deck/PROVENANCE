@@ -1,0 +1,163 @@
+stage:  the synthesis deck, organised by the FOUR TARGET x CHEMISTRY SETS. No Rosetta;
+        reads the four cohorts' selected.csv, regroups, and draws.
+
+cmd:    /home/groups/possu/miniconda/bin/python3 scripts/make_deck_sets.py
+
+in:     apj-amide       431-amide apj half (48) + i1-apj (59)   = 107 rows,  22 peptides
+        apj-disulfide   431-ssapp apj half                      =  54 rows,   6 peptides
+        uor-amide       431-amide uOR half (19) + i1-uor (28)   =  47 rows,  16 peptides
+        uor-disulfide   431-ssapp uOR half (15)                 =  15 rows,   5 peptides
+
+        Those are the SAME 223 rows the cohort deck shows, regrouped. The cohort paths come
+        from scripts/choose_winners.COHORTS and the pick list from scripts/collect_picks.PICKS,
+        both imported rather than restated. The i+1 build count is read from
+        3-gates/2026-12-16_i1-sweep/rescore.csv.
+
+out:    cyclize_synthesis_deck.pptx   14 slides
+        fig_axes.png                  three score axes x four sets
+        fig_seq.png                   the recommended macrocycles, grouped by set
+        scores_by_set.csv             all 223 rows with set, all three scores, and pick tier
+
+status: FINAL 2026-12-31, current. The provisional marking on the two uOR sets is LIFTED:
+        array 57582182 landed (130/130, 500 scorings) and this deck is rebuilt on it.
+
+        WHAT CHANGED when the uOR omega arm arrived. The chirality gate had kept 176 uOR
+        structures out of the 431 relax, including BOTH uOR omega cells entirely; standing
+        decision 9 made exempt the default and the missing structures were relaxed under the
+        identical ring-held protocol (4-results/2026-12-31_431-uor-no-chirality-gate.FINAL).
+
+            set              rows        peptides    best vs native
+            uor-amide        31 -> 47    16 -> 16    +0.71 -> -1.97 (unchanged; i+1 row)
+            uor-disulfide     8 -> 15     5 ->  5    +16.48 -> +1.31
+            apj-amide           107          22      +0.55   (untouched)
+            apj-disulfide        54           6      +1.45   (untouched)
+
+        uor-disulfide is no longer the outlier it looked like: +1.31 against apj-disulfide's
+        +1.45. The slide that read "NO PICK, and not because the chemistry failed" now reads
+        "NO PICK YET -- an open decision", because the set has both arms and simply has no
+        entry in collect_picks.PICKS. Candidate: cSYNFFFRSC (short__ssapp__CYD-DCYD__short_0035,
+        omega, +1.31).
+
+        READ THE ARM GAP, NOT A BEFORE/AFTER. +16.48 -> +1.31 is NOT attributable to the omega
+        arm alone. FastRelax is unseeded, so the new run is a fresh stochastic draw: on the 136
+        rows both runs share, dG_separated moved median +0.245 with p05/p95 of -6.82/+10.37 and
+        0 of 136 identical to 3 dp. The clean comparison is within the new run, one draw:
+        uor-disulfide loop7 +10.03 vs omega +1.31, uor-amide loop7 +8.97 vs omega -0.66.
+        OPEN: a +/-10 REU draw-to-draw spread is wide against the gaps being read here. Seed
+        FastRelax or score replicates before these uOR numbers go in front of people.
+
+WHY THIS EXISTS AND WHAT IT REPLACES:
+
+        cyclize_cohorts.pptx was organised by BUILD CAMPAIGN -- 431-amide, 431-ssapp, i1-apj,
+        i1-uor. That is how the work happened, not how the question is asked. "Which APJ
+        disulfide do I make" required knowing that APJ disulfides live inside a cohort named
+        for a 431-structure build that also contains uOR rows.
+
+        Its output directory, 6-deliverables/2026-12-31_cohort-deck/, was DELETED 2026-12-31 on
+        user instruction (8 files: the .pptx, five figures, scores_both_targets.csv and its own
+        PROVENANCE). It was never committed, so there is no copy in git and the only route back
+        is to re-run the builder. Its builder scripts/make_deck_both.py is KEPT and regenerates
+        all eight in seconds except that PROVENANCE, which is gone for good -- and that script
+        is now the only record of the retraction history, the D-PHE106 forensics and the
+        gate-calibration argument, all of which this deck deliberately omits. Do not delete it
+        without reading it first.
+
+        THREE THINGS THIS DECK HAS THAT THE COHORT DECK DID NOT:
+
+        1. CONTACT. dSASA_int_tight was in every cohort's selected.csv and on no slide. The
+           cohort deck showed ddG and strain only. There is no per-residue contact count for
+           the current designs -- the only contact-count tables in the repo are in
+           archive/*.VOID, built from designs retracted 2026-10-30 -- so dSASA_int IS the
+           contact measure that exists, and it is labelled as buried interface area.
+
+        1b. WHY uor-disulfide HAS NO PICK -- found 2026-12-31 by building this deck, and it is
+           NOT "the chemistry failed on uOR". That set is loop7-ONLY. Its omega arm never
+           reached the relax at all:
+
+               relax_rescore.selected() over the 431 build gate, ssapp rows
+               chirality gate ON      315 structures   apj loop7 120, apj omega 127,
+                                                       uor loop7  68, uor omega   0
+               chirality gate EXEMPT  443 structures   apj loop7 120, apj omega 127,
+                                                       uor loop7  84, uor omega 112
+
+           The gate is the unexpected-D-residue one, firing on inherited D-PHE106 -- which no
+           design choice affects, and which the user EXEMPTED for the i+1 uOR cohort on
+           2026-12-29 (that exemption took uOR i+1 from 12 clean basins to 28). It was never
+           back-applied to the 431 ssapp run, so 128 uOR disulfide structures, including the
+           ENTIRE omega arm, were never relaxed.
+
+           Why that matters: omega is the arm that produces the best design in every set that
+           HAS both arms --
+
+               apj-disulfide   omega +1.4   loop7 +8.9
+               apj-amide       omega +0.6   loop7 +2.7
+               uor-amide       omega -2.0   loop7 +9.5
+
+           -- so uor-disulfide's +16.5 is a loop7-only number sitting beside three sets'
+           omega numbers. It is in range for the arm it is. The comparison that would decide
+           whether uOR disulfides work has not been run. Slide 11 says this; the figures do
+           not, so do not read the fourth row of fig_axes.png as a verdict.
+
+           TO CLOSE IT: re-plan the ssapp relax with --exempt-chirality and relax the 128
+           missing structures (196 x 2 arms = 392 scorings, the scale of array 57499139).
+           Post-relax the gate is not biting -- 0 of the 136 relaxed uOR ssapp rows carry
+           post_n_bad_chirality > 0 -- so the damage is entirely at relax selection.
+
+        2. A PICK PER SET, INCLUDING THE SET WITH NO PICK. Grouping the recommendation by set
+           rather than by cohort is what surfaced the gap: uor-disulfide has ZERO picks out of
+           8 clean rows. Slide 11 says so with the number (+16.5 vs native, 15 REU worse than
+           any other set's best) rather than leaving the set off the list, because a set
+           omitted from a recommendation reads as an oversight and a set listed with "none"
+           reads as a decision. THAT DECISION IS NOT YET THE USER'S -- it is the arithmetic
+           consequence of collect_picks.PICKS having no uor-disulfide entry. If a uOR
+           disulfide should be made, add it to collect_picks.PICKS and rebuild; do not edit
+           the slide.
+
+        3. AN i+1 SLIDE. The term was used throughout the old deck and defined nowhere.
+
+NO CAVEAT SLIDES, by user decision 2026-12-31. The retraction history, the D-PHE106 forensics,
+the self-contact gate calibration and the ranking-column argument are NOT in this deck. They
+are not deleted: they are in scripts/make_deck_both.py and in the run dirs' analysis.txt. What
+that means for a reader of THIS deck:
+
+        - uOR's motif was defined by an alanine scan run on a model carrying D-PHE106. The uOR
+          pick is on the slides without that caveat attached. It bears on which epitope was
+          chosen, not on whether the peptide binds.
+        - The self-contact gate is miscalibrated and is the only gate still rejecting anything.
+        - ddG is the Ddg filter at repeats=1, single-shot. Not a binding free energy.
+        - A row from an i+1 cohort is one representative of a 1.0 A cluster; a row from a 431
+          cohort is a single structure. The word "basin" is GONE from every slide (user,
+          2026-12-31): it appeared as a per-row column of mostly 1s and as jargon no slide
+          defined. The distinction survives in plain language -- slide 1's footnote (87 rows
+          standing for 574 structures), slide 4, and slide 6 in full -- and cluster_size is
+          still in scores_by_set.csv for anyone reweighting.
+        - The per-set tables carry no `arm` column either (same instruction). Every clean row
+          is omega or loop7 and BOTH set omega_trans=True, so the column could not inform a
+          reader; the fact that mattered is now one sentence on slide 2, "omega was constrained
+          during GenKIC sampling". An assert in make_deck_sets guards it: a `base` row reaching
+          these tables would make that sentence false, and fails the build instead.
+        - The control VLGFIFPEGG at +0.55 is best-of-31 and the best insertion at +0.75 is
+          best-of-3. They are NOT a comparison. The cohort deck argued this at length; here
+          they simply sit in the same table, so do not read the ordering as a result.
+
+read with:
+        EVERY COUNT AND SCORE ON A SLIDE IS DERIVED, not typed -- the rule is inherited from
+        the cohort deck and it earned itself there: three literals went stale within two days.
+        Two contradictions were caught by it on the first build of THIS deck:
+          * the swept-identity list was taken from the amide SETS, which include 431 rows whose
+            i1_residue reads GLY, so one bullet listed GLY as swept and the next said it was
+            not. Now taken from the i+1 COHORTS only.
+          * "every design is a 10-residue macrocycle" is false: the `medium` scaffold survives
+            in the disulfide sets as 12-mers. The ring size is now read off the sequences.
+        A third was caught by a reader, 2026-12-31, and derivation did NOT protect against it:
+          * slide 1's summary table carried THREE count columns for one quantity -- rows,
+            "%d struct + %d basin", and a cluster-weighted designs total -- while the subtitle
+            called the row count "designs" too. So "designs" meant 223 in one line and 710 in
+            the column beneath it, and "struct"/"basin" went undefined until slide 6, which
+            then pointed back at the column. Every number was correctly derived and the slide
+            was still unreadable. Now one `scored` column (= rows) plus the footnote above;
+            slide 6 keeps the full explanation and names cluster_size as the way to reweight.
+            LESSON: derivation keeps numbers true, not legible. A summary slide gets ONE unit.
+
+        Rebuild after any change to the cohorts, the winners, or collect_picks.PICKS. Seconds,
+        and there is no reason to ever edit a slide by hand.

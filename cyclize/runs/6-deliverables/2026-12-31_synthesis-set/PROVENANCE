@@ -1,0 +1,111 @@
+stage:  the synthesis set -- which designs leave the cluster, and the PDBs for them.
+        No Rosetta. Reads four selected.csv files and copies 20 files.
+
+cmd:    python3 scripts/collect_picks.py --copy > report.txt
+
+in:     431-amide  4-results/2026-12-30_431-amide-ring-restrained.FINAL   (51 clean)
+        431-ssapp  4-results/2026-12-30_431-ssapp-ring-restrained.FINAL   (62)
+        i1-apj     4-results/2026-12-18_i1-short-ring-restrained.FINAL    (59, apj_i1 only)
+        i1-uor     4-results/2026-12-29_i1-uor-no-chirality-gate.FINAL    (28, uor_i1 only)
+        The cohort -> run mapping is choose_winners.COHORTS, imported, not restated.
+
+out:    pdb/                       24 PDBs = 12 structures x 2 relax arms
+        manifest.csv               one row per PDB: score, md5, source path, LINK count
+        sequences_all_cohorts.csv  all 51 distinct peptides in the clean set, ranked on
+                                   dG_vs_native_tight -- the superset the set was chosen from
+        report.txt                 the script's own output
+
+rule:   GATE. Membership in the cohort's selected.csv (geometry AND receptor clean in BOTH
+        arms). Imported by reading those files; never re-gated here -- re-stating a gate is
+        the 2026-11-06 defect that retired two results. A pick that is not in selected.csv
+        is a hard error, not a warning.
+        SELECTION. Judgement, hand-entered in collect_picks.PICKS, and the only hand-entered
+        thing in the chain.
+
+status: FINAL 2026-12-31. No status suffix on the directory name -- see runs/README.md; this
+        path is cited from make_deck_both.py and from the deck itself.
+
+ran:    2026-12-31, twice. First pass 10 structures (apj amide lead + control). Re-run the
+        same day after the user's "keep disulfide, keep uOR" decision: 12 structures, 24 PDBs,
+        every md5 re-verified against the copy.
+
+what changed, and it is the reason this directory exists:
+
+  1. THE RECOMMENDATION WAS ONE COHORT OF FOUR. Until today "the picks" were nine apj_i1
+     designs in a literal inside make_deck_both.py. The other three cohorts were built,
+     gated, relaxed, scored and shown, and nothing was ever picked from any of them. The
+     registry now lives in scripts/collect_picks.py and the deck imports it, so the set that
+     is shown and the set that is handed over cannot drift.
+
+  2. NO PDB HAD EVER BEEN COLLECTED. A pick was a row in a slide. Turning one back into a
+     structure meant knowing which of 22 chunk directories held it, and that a structure name
+     is not unique across targets or arms.
+
+  3. A CROSS-COHORT CONTROL WAS ADDED. The i+1 sweep varies the i+1 residue over 20
+     identities and GLY is not among them -- `grep GLY-GLY` finds 0 rows in the i+1 run. The
+     unsubstituted parent VLGFIFPEGG exists only in the 431-amide cohort. It is tier 1 here
+     as a CONTROL: without it, "the i+1 insertion buys something" has no comparator.
+
+result: 12 structures -> 11 distinct peptides (VLGFIFPEqG appears twice, as omega and loop7
+        -- one tube, two predicted conformations). Tier 1: 6, tier 2: 4, tier 3: 1, tier 4: 1.
+        All four cohorts represented; NOT_PICKED is empty.
+
+        Best referenced score in the set is the CONTROL at +0.55 vs native, ahead of the best
+        insertion at +0.75. DO NOT QUOTE THAT AS A RESULT. They are best-of-31 and best-of-3:
+        the 431 cohort relaxed every passer while the i+1 cohort relaxed one representative
+        per 1.0 A cluster, so the two are different sampling units at different depths. The
+        medians run the other way (+11.77 against +2.71) and are no more comparable than the
+        bests. Nothing here establishes that GLY is better; it establishes that the comparison
+        has never been made.
+
+decided 2026-12-31, USER: KEEP DISULFIDE, KEEP uOR. Both had been in NOT_PICKED; both are
+        now picks, and NOT_PICKED is empty.
+        - 431-ssapp short__ssapp__CYD-CYD__short_0043, CVLGFIFPEC, +1.45, tier 2. Caveat
+          UNCHANGED: 0 of 62 beat native, and the route costs an oxidation step. It is in
+          because "the amide scores better" is a Rosetta claim about two chemistries that no
+          experiment has compared, and the route's real costs appear in no score here.
+        - i1-uor short__amide__DLEU-GLY__short_0008, SYNFFFRSlG, -1.97, tier 4. Caveat
+          UNCHANGED: the alanine scan that defined the uOR motif ran on a model carrying
+          D-PHE106. That bears on WHICH EPITOPE was chosen, not on whether this peptide
+          binds -- and it is the only sub-native design in the project, so it is the one
+          measurement that could settle the uOR branch either way.
+        Deliberate non-choice: the ssapp cohort's top three sequences differ only in cysteine
+        chirality (CVLGFIFPEC +1.45, cVLGFIFPEC +2.08, CVLGFIFPEc +4.04). One was added, not
+        two. Adding the second would test whether the D-Cys does anything.
+
+open:   nothing is held back from the set. Both remaining open questions (CLASH_ADDED, the
+        self-contact calibration) are gate decisions and sit in STATUS.md, not here.
+
+fixed 2026-12-31, after staging the strays for deletion: a DRY RUN (collect_picks.py with no
+        --copy) used to rewrite manifest.csv and sequences_all_cohorts.csv. md5, link_records
+        and ssbond_records are read from the COPY, so a dry run wrote them BLANK -- meaning
+        the act of checking whether the set had drifted silently destroyed the integrity
+        record of the set it was checking. Caught by re-verifying md5s and finding all 24
+        "mismatched" against an empty column; the PDBs were never touched. A dry run now
+        writes nothing at all and says so.
+
+read with:
+        WHICH FILE IS THE STRUCTURE. A chunk holds complexes/ and relaxed/ under the same
+        file name, and they are NOT peptide-and-complex -- both are receptor chain B plus
+        peptide chain P, identical atom counts. complexes/ is the relax INPUT (the chunk's
+        score.list points at it) and relaxed/ is the OUTPUT that selected.csv scored. Only
+        relaxed/ carries the LINK record for the head-to-tail bond, so reading the input
+        gives an OPEN chain that scores a different omega and gains free termini -- the exact
+        failure scripts/peptide_torsion.py exists to catch. This directory ships relaxed/ and
+        records the input's path in manifest.csv instead of copying it.
+
+        THE CLOSURE CHECK IS PER ROUTE, because the two routes record the bond differently:
+        an amide must carry a LINK, a disulfide must carry an SSBOND BETWEEN TWO CHAIN-P
+        RESIDUES. Chain P is the load-bearing part -- the receptor contributes two SSBOND
+        lines of its own, so a bare SSBOND count is never zero and would pass a check the
+        design never has to satisfy. Both counts are manifest columns; a missing one aborts
+        the copy. Verified on the set: 11 amide rows LINK=1/SSBOND_P=0, the ssapp row
+        LINK=0/SSBOND_P=1 at 2.05 A.
+
+        WHY BOTH ARMS. loose (all CA 0.5 A) and tight (motif CA 0.1 A) are two relaxes of the
+        same build, not two designs. Every score quoted is the TIGHT arm, the conservative
+        one; the loose file is there so the pair can be compared rather than assumed.
+
+        $SCRATCH PURGES AT 90 DAYS AND IS NOT BACKED UP. This is 12 MB and it is the only
+        collected copy of the deliverable. It is regenerable from the four run dirs -- which
+        are on the same filesystem.
