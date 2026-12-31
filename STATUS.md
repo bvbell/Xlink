@@ -1007,12 +1007,18 @@ with gate parity).
 > `/scratch/users/bvbell/thioether_new_dataset/relooping`, not to xlink.*
 
 Everything is in `$SCRATCH`, purged at 90 days of no modification, so the git remote
-(`git@github.com:bvbell/Xlink.git`) is the durable copy. **Branch `fix/gate-parity` is ahead of
-`origin/main` and nothing is pushed** (**21** commits as of 2026-12-30, plus a large
-uncommitted working tree — recount with `git rev-list --count origin/main..HEAD` rather than
-trusting this number; `git log` says what each one did).
-Until `git push` runs, the work that retracted five wrong conclusions exists in exactly one
-place.
+(`git@github.com:bvbell/Xlink.git`) is the durable copy. **Everything is committed and pushed
+as of 2026-12-31**: `fix/gate-parity` fast-forwarded into `main` (26 commits, `main` at
+`00cf889`), the branch was deleted local and remote, and the working tree is clean. Confirm
+with `git status` and `git rev-list --left-right --count main...origin/main` rather than
+trusting this paragraph.
+
+**What the remote does NOT hold: structures.** `.gitignore` keeps `*.pdb`, `relaxed/` and
+`complexes/` out of git by design — 1.35 GB in the four ring-held runs alone. That includes the
+26 handover PDBs in `runs/6-deliverables/2026-12-31_synthesis-set/pdb/`; git has their md5s in
+`manifest.csv` and the `collect_picks.py --copy` line that rebuilds them from tracked sources.
+If those files must outlive the 90-day purge as files, copy them to `$OAK`. The distilled
+tables, the prose and the scorefiles are safe in the remote.
 
 Committed: the `cyclize` package and both target configs, the scaffolds, both complex PDBs, the
 `apj_nb`/`uor_nb` alascan summaries and plots, `prep/`, `scripts/`, `flexddg/cldn6_9v32fab/`,
