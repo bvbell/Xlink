@@ -4,6 +4,8 @@ Pins the parts that encode the science rather than the plumbing: the hairpin reg
 decide which routes a scaffold is eligible for, the phi-sign turn-seed rules, and the index arithmetic
 in the generated XML. A Rosetta run is NOT exercised here -- use `cyclize smoke` for that.
 '''
+import inspect
+import math
 import os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -319,6 +321,34 @@ def test_cys_names():
     print('  ok   every variant id is path-safe')
 
 
+def test_sequences_reads_every_route():
+    """selected_sequences.py hardcoded route='amide' in its glob and so wrote an EMPTY
+    sequences.csv for the ssapp run -- every row missed and fell into `missing`, which is
+    only a warning. And Rosetta spells the D half of a disulfide DCS, not the DCY its
+    truncation rule predicts, so 44 ring cysteines read as 'X'. Both silent, both 2026-12-30."""
+    print('selected_sequences reads every route')
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        'selseq', os.path.join(ROOT, 'scripts', 'selected_sequences.py'))
+    ss = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ss)
+
+    # The disulfide pair must both resolve, and to the SAME letter in opposite case.
+    check('CYS (L disulfide half) -> C', ss.one_letter('CYS'), ('C', False))
+    check('DCS (D disulfide half) -> c', ss.one_letter('DCS'), ('c', True))
+    check('no disulfide residue reads as X',
+          [ss.one_letter(x)[0] for x in ('CYS', 'DCS')].count('X'), 0)
+    # The glob must not pin a route. Reading the source is the point: a literal here is
+    # invisible at runtime because a total miss looks like "no structures", not an error.
+    src = inspect.getsource(ss.main)
+    pat = [l for l in src.splitlines() if "'tight__%s__%s__%s__%s__c*'" in l]
+    check('the structure glob exists', len(pat), 1)
+    nxt = src.splitlines()[src.splitlines().index(pat[0]) + 1]
+    check("route is a wildcard, not a hardcoded route name", "'*'" in nxt, True)
+    for route in ('amide', 'ssapp', 'ssmut'):
+        check('no %r literal in the glob line' % route, repr(route) in nxt, False)
+
+
 def test_runs_helper():
     print('misc helpers')
     check('runs splits non-contiguous loops', build.runs([13, 14, 1, 2, 3]), [(1, 3), (13, 14)])
@@ -381,6 +411,58 @@ def test_geometry_test_gate_parity():
     # Every column the gate reads must be emitted, or a later reader silently sees nothing.
     for col in ('intra_min_polar', 'n_bad_chirality', 'omega_max_dev_added'):
         check('%s reaches the CSV' % col, src.count(col) >= 2, True)
+
+
+def test_analyze_relax_gate_parity():
+    '''The relax reader must gate the disulfide ring, and must not restate a threshold.
+
+    Second instance of the 2026-11-06 defect, found 2026-12-30: geometry_fail() carried seven
+    thresholds copied out of validate.py and checked neither post_ss_dist nor post_ss_chi3,
+    though validate.check gates both. So every disulfide run read through this file -- the whole
+    630-row 431 ssapp half, and the k sweep that was launched specifically to repair chi3 -- was
+    scored blind to the geometry of the bond closing the ring, and compare_relax_protocols.py
+    inherited the blindness through its `failures by cause` line.
+    '''
+    print('analyze_relax gate parity')
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import analyze_relax as ar
+    from cyclize import validate
+
+    # Values come from validate, by reference. Not equal-by-luck: same object.
+    for name in ('OMEGA_TOL', 'CLOSURE_ON', 'SS_DIST', 'SS_CHI3', 'INTRA_MIN', 'INTRA_MIN_POLAR'):
+        check('analyze_relax.%s is validate.%s' % (name, name),
+              getattr(ar, name), getattr(validate, name))
+    src = open(ar.__file__).read()
+    for lit in ('1.90', '2.20', '60.0', '120.0', '2.05', '2.45', '= 30.0'):
+        check('no inlined threshold %r' % lit, lit in src.split('def geometry_fail')[0], False)
+
+    # The three that are the reader's own must still match validate.check's defaults, which is
+    # where run_geometry_test takes them from. Drift here is as silent as drift in a copy.
+    sig = inspect.signature(validate.check).parameters
+    check('MOTIF_RMSD matches validate.check', ar.MOTIF_RMSD, sig['motif_rmsd'].default)
+    check('CLASH_ADDED matches validate.check', ar.CLASH_ADDED, sig['clash'].default)
+    check('CLASH_MOTIF matches validate.check', ar.CLASH_MOTIF, sig['motif_clash'].default)
+
+    # The gate itself, on rows shaped like relaxed.csv.
+    clean = {'post_n_cis': '0', 'post_n_bad_chirality': '0', 'post_omega_max_dev': '12.0',
+             'post_intra_min': '3.4', 'post_intra_min_polar': '2.9', 'motif_rmsd_relaxed': '0.1',
+             'post_closure_ON': '', 'post_ss_dist': '2.05', 'post_ss_chi3': '-93.4'}
+    check('a clean disulfide row passes', ar.geometry_fail(clean), [])
+    check('a negative chi3 is gated on |chi3|',
+          ar.geometry_fail(dict(clean, post_ss_chi3='-93.4')), [])
+    check('S-S too short is caught',
+          [b.split()[0] for b in ar.geometry_fail(dict(clean, post_ss_dist='1.56'))], ['S-S'])
+    check('S-S too long is caught',
+          [b.split()[0] for b in ar.geometry_fail(dict(clean, post_ss_dist='2.58'))], ['S-S'])
+    check('chi3 off the gauche minimum is caught',
+          [b.split()[0] for b in ar.geometry_fail(dict(clean, post_ss_chi3='138.5'))], ['chi3'])
+    check('chi3 at the k=16 worst case passes',
+          ar.geometry_fail(dict(clean, post_ss_chi3='114.8')), [])
+    # An amide row leaves the S-S columns empty and must not be gated on them, exactly as a
+    # disulfide row leaves post_closure_ON empty and is not gated on that.
+    amide = dict(clean, post_closure_ON='2.25', post_ss_dist='', post_ss_chi3='')
+    check('an amide row is not gated on absent S-S columns', ar.geometry_fail(amide), [])
+    check('a disulfide row is not gated on absent closure', ar.geometry_fail(clean), [])
 
 
 def test_sampled_residues_are_not_drift():
@@ -601,15 +683,168 @@ def test_analysis_passes_route():
           added_positions(8, 0, [1, 8]), [])
 
 
+def test_ring_restraints():
+    '''The relax must hold the ring, not just declare it.
+
+    The 2026-12-16 relax left 66 of 336 amide representatives below the 2.05 A closure gate, down
+    to 0.14 A, from inputs that all passed it. Measured on the collapsed set: C-N holds at 1.33 A
+    and omega at 180 deg, while the O=C-N angle collapses to a median 78 deg (low 4.7) -- psi of
+    the last residue swings the carbonyl oxygen onto the nitrogen it is bonded through, and
+    countpair excludes that 1-3 pair so fa_rep never sees it. These restraints are the fix, and
+    this test pins the two things most likely to be got wrong: the closure terms must NOT be
+    emitted for a disulfide ring (no last-to-first peptide bond exists there -- the 2026-11-06
+    phantom-dihedral bug), and the restraints must be loaded before FastRelax and cleared before
+    InterfaceAnalyzer.
+    '''
+    print('ring restraints through the relax')
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        'iface', os.path.join(ROOT, 'scripts', 'interface.py'))
+    iface = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(iface)
+
+    amide = iface.ring_cst_lines(10, cyclic=True)
+    ss = iface.ring_cst_lines(10, cyclic=False)
+    check('amide: one omega per bond, ring closed',
+          sum(1 for l in amide if l.startswith('Dihedral CA')), 10)
+    check('disulfide: no last-to-first peptide bond',
+          sum(1 for l in ss if l.startswith('Dihedral CA')), 9)
+    check('amide: the closure bond is restrained',
+          'Dihedral CA 10 C 10 N 1 CA 1' in ' | '.join(amide), True)
+    check('disulfide: no phantom closure dihedral',
+          any('N 1 CA 1' in l for l in ss), False)
+    check('amide: the carbonyl angle PeptideCyclizeMover leaves free is restrained',
+          sum(1 for l in amide if l.startswith('Angle O 10 C 10 N 1')), 1)
+    check('amide: the carbonyl is held in the peptide plane',
+          sum(1 for l in amide if l.startswith('Dihedral O 10 C 10 N 1 CA 1')), 1)
+    check('disulfide: no carbonyl restraints at all',
+          [l for l in ss if l.startswith(('Angle O', 'Dihedral O'))], [])
+    # Targets are the input distribution's, in radians: omega trans, O=C-N 122 deg, improper 0.
+    check('omega is restrained to trans', '%.5f' % math.pi in amide[0], True)
+    approx('O=C-N target is 122 deg',
+           math.degrees(float(amide[-2].split()[-2])), 122.0, tol=0.01)
+    approx('improper target is planar',
+           math.degrees(float(amide[-1].split()[-2])), 0.0, tol=0.01)
+
+    # Off by default: an unflagged run must reproduce the protocol every run on disk used.
+    plain = iface.xml(True, 'B', relax=True)
+    check('no constraint set unless asked for', 'ConstraintSetMover' in plain, False)
+    held = iface.xml(True, 'B', relax=True, cst_file='/tmp/ring.cst')
+    check('the constraint file is loaded', 'cst_file="/tmp/ring.cst"' in held, True)
+    check('loaded before FastRelax runs',
+          held.index('<Add mover="ringcst"/>') < held.index('<Add mover="relax"/>'), True)
+    check('cleared before InterfaceAnalyzer scores',
+          held.index('<Add mover="clearcst"/>') < held.index('<Add mover="ia"/>'), True)
+    # The restraints must not leak into a reported energy.
+    check('InterfaceAnalyzer still scores with plain ref2015',
+          'InterfaceAnalyzerMover name="ia" scorefxn="sfxn"' in held, True)
+
+
+def test_disulfide_ring_restraints():
+    """The S-S terms added 2026-12-29, and the two traps in them."""
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import interface as iface
+
+    amide = iface.ring_cst_lines(10, True)
+    ss = iface.ring_cst_lines(10, False, disulfide='1:10')
+
+    # A disulfide ring has no last-to-first peptide bond; restraining one restates the
+    # 2026-11-06 phantom-dihedral bug that condemned both disulfide routes.
+    check('disulfide ring gets no closure angle', any('Angle O' in l for l in ss), False)
+    check('disulfide ring gets no N-to-1 omega',
+          any('N 1 CA 1' in l for l in ss), False)
+    check('amide ring still gets its closure angle', any('Angle O' in l for l in amide), True)
+    check('amide is unchanged when no disulfide is passed',
+          amide == iface.ring_cst_lines(10, True, disulfide=None), True)
+
+    check('S-S distance restrained', any(l.startswith('AtomPair SG 1 SG 10') for l in ss), True)
+    chi3 = [l for l in ss if l.startswith('Dihedral CB')]
+    check('chi3 restrained exactly once', len(chi3), 1)
+
+    # Trap 1: chi3 is gauche at EITHER sign and one cst file is shared by a whole chunk, so the
+    # function must have minima at +90 AND -90. AmberPeriodicFunc is k*(1 + cos(n*x - x0)).
+    check('chi3 uses AMBERPERIODIC, not CIRCULARHARMONIC', 'AMBERPERIODIC' in chi3[0], True)
+    # Trap 2: Rosetta reads `x0 n k`, not `k n x0` (core/scoring/func/AmberPeriodicFunc.cc).
+    x0, n, k = (float(v) for v in chi3[0].split('AMBERPERIODIC')[1].split())
+    check('x0 is 0', x0, 0.0)
+    check('periodicity is 2', n, 2.0)
+    f = lambda x: k * (1 + math.cos(n * math.radians(x) - x0))
+    check('minimum at +90', round(f(90.0), 9), 0.0)
+    check('minimum at -90', round(f(-90.0), 9), 0.0)
+    check('penalised at 0 (cis, eclipsed)', f(0.0) > f(90.0), True)
+    check('penalised at 180 (trans)', f(180.0) > f(90.0), True)
+    check('gate bounds 60/120 cost the same', round(f(60.0) - f(120.0), 9), 0.0)
+
+    # CHARMM_PERIODIC exists as a class but FuncFactory never registers the name, so emitting it
+    # would fail at constraint-read time inside the job.
+    check('CHARMM_PERIODIC is not emitted', any('CHARMM' in l for l in ss), False)
+
+    # k is a SUBMISSION parameter as of 2026-12-29 (the k=4.0 the term shipped with was barely
+    # half of stiffness parity with the omega restraints and lost to the relax). If the env
+    # override silently stopped working, a sweep would run at the default while its PROVENANCE
+    # claimed otherwise -- and nothing in the output CSV records the value, so it would never
+    # be caught downstream. Hence this test.
+    check('default k is at least omega parity (1/(2*sd^2) = 7.3 REU)',
+          k >= 1.0 / (2 * math.radians(iface.RING_OMEGA_SD) ** 2), True)
+    import importlib
+    old_env = os.environ.get('RING_SS_CHI3_K')
+    try:
+        os.environ['RING_SS_CHI3_K'] = '8'
+        swept = importlib.reload(iface)
+        kline = [l for l in swept.ring_cst_lines(10, False, disulfide='1:10')
+                 if l.startswith('Dihedral CB')][0]
+        check('RING_SS_CHI3_K is read from the environment',
+              float(kline.split('AMBERPERIODIC')[1].split()[2]), 8.0)
+    finally:
+        if old_env is None:
+            os.environ.pop('RING_SS_CHI3_K', None)
+        else:
+            os.environ['RING_SS_CHI3_K'] = old_env
+        importlib.reload(iface)
+
+
+def test_dg_vs_native_aliasing():
+    """The i1 cohorts must reference the BASE target's native, and an unknown target must not
+    silently borrow one.
+
+    dG_vs_native is a subtraction, so a wrong reference does not crash or look odd -- it shifts a
+    whole cell by a constant and the error is invisible downstream. apj_i1/uor_i1 legitimately
+    share apj/uor's relaxed complex and scaffolds (run_geometry_test builds them with
+    `dict(RELAXED[base], redesign_i1=True)`), which is the ONLY reason one native covers two
+    cohorts; if those inputs ever diverge this aliasing becomes wrong, so pin it.
+    """
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import dg_vs_native as dvn
+    import run_geometry_test as rgt
+
+    check('apj_i1 references apj', dvn.BASE['apj_i1'], 'apj')
+    check('uor_i1 references uor', dvn.BASE['uor_i1'], 'uor')
+    check('a base target references itself', dvn.BASE.get('apj', 'apj'), 'apj')
+    # The aliasing is only sound while the inputs really are shared. Assert that, rather than
+    # trusting the comment.
+    for base in ('apj', 'uor'):
+        i1 = base + '_i1'
+        check('%s shares %s complex' % (i1, base),
+              rgt.RELAXED[i1]['complex'], rgt.RELAXED[base]['complex'])
+        check('%s shares %s scaffolds' % (i1, base),
+              rgt.RELAXED[i1]['scaffolds'], rgt.RELAXED[base]['scaffolds'])
+    # An unknown target falls through to itself, so the natives lookup misses and the row is
+    # dropped with a loud message -- never aliased to whichever receptor happens to be first.
+    check('unknown target is not aliased', dvn.BASE.get('cldn6', 'cldn6'), 'cldn6')
+
+
 if __name__ == '__main__':
     for fn in [test_register, test_staple_eligibility, test_turn_rules, test_offregister_refused,
                test_plan_indices, test_geometry_gates, test_ssmut_needs_no_sampling,
                test_motif_identified_by_position, test_geometry_test_input,
-               test_geometry_test_gate_parity, test_analysis_passes_route,
+               test_geometry_test_gate_parity, test_analyze_relax_gate_parity,
+               test_analysis_passes_route,
                test_interface_declares_the_ring, test_sampled_residues_are_not_drift,
-               test_ssmut_validates_its_disulfide,
+               test_ssmut_validates_its_disulfide, test_ring_restraints,
+               test_disulfide_ring_restraints, test_dg_vs_native_aliasing,
                test_in_place_motif_rmsd_excludes_released,
-               test_cys_names, test_runs_helper]:
+               test_cys_names, test_sequences_reads_every_route, test_runs_helper]:
         fn()
     print('\n%d failure(s)' % len(FAILS))
     for f in FAILS:

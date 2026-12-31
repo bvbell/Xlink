@@ -49,7 +49,7 @@
 # "disulfide routes are still broken" conclusion. They are not.
 #
 # SECOND RUN, 2026-10-30. The first (array 50344068, nstruct 5) is preserved at
-# runs/20261030_geomtest_50344068_prefix/ -- do not delete it, it is the pre-fix baseline. It returned
+# runs/2-builds/2026-10-30_pre-fix-baseline/ -- do not delete it, it is the pre-fix baseline. It returned
 # 0 valid of 285, but the arms separated as predicted (apj/short amide, base -> omega: omega_max_dev
 # median 48.9 -> 17.9 deg, closure O...N 1.66 -> 2.19 A). Two things hid that, both now fixed:
 #
@@ -74,7 +74,7 @@ ml biology rosetta/3.14
 
 CYC=/scratch/users/bvbell/xlink/cyclize
 # Override with --export=WORK=... ; run outputs live in runs/, never in scripts/ (code only).
-WORK=${WORK:-$CYC/runs/20261030_geomtest_50395153}
+WORK=${WORK:-$CYC/runs/2-builds/2026-10-30_main-cohort}
 mkdir -p "$WORK" "$CYC/logs"
 cd "$CYC"
 

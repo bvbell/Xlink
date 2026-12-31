@@ -22,7 +22,10 @@ AA3 = {'ALA': 'A', 'ARG': 'R', 'ASN': 'N', 'ASP': 'D', 'CYS': 'C', 'GLN': 'Q',
        'TYR': 'Y', 'VAL': 'V'}
 # Rosetta's 3-letter codes for D residues are the L code with a D prefix, but
 # truncated to 3 characters: DLEU -> DLE, DGLN -> DGN. Map what actually appears.
-D3 = {'DAL': 'a', 'DAR': 'r', 'DAN': 'n', 'DAS': 'd', 'DCY': 'c', 'DGN': 'q',
+# 'DCS' BREAKS THAT RULE and must be listed separately: the D-cysteine of a disulfide comes out
+# as DCS, not the DCY the truncation rule predicts (its L partner is plain CYS, already in AA3).
+# Without it every ssapp ring cysteine read as 'X' -- 44 of them on the 431 disulfide half.
+D3 = {'DAL': 'a', 'DAR': 'r', 'DAN': 'n', 'DAS': 'd', 'DCY': 'c', 'DCS': 'c', 'DGN': 'q',
       'DGU': 'e', 'DHI': 'h', 'DIL': 'i', 'DLE': 'l', 'DLY': 'k', 'DME': 'm',
       'DPH': 'f', 'DPR': 'p', 'DSE': 's', 'DTH': 't', 'DTR': 'w', 'DTY': 'y',
       'DVA': 'v'}
@@ -64,8 +67,13 @@ def main():
         # selected.csv. Globing on the structure name alone silently picked whichever
         # label dir sorted first and mislabelled 7 of 64 sequences. The label carries
         # the target, so build the pattern from the full key.
+        # ROUTE IS A WILDCARD, not the literal 'amide' it used to be. That literal silently
+        # produced an EMPTY sequences.csv on the ssapp run (dirs are tight__apj__medium__ssapp__
+        # loop7__c0018), because every glob missed and every row went to `missing`. selected.csv
+        # carries no route column, so there is nothing to interpolate; the ambiguity check just
+        # below is what makes '*' safe -- it raises if two routes ever match one structure.
         pat = os.path.join(a.run, 'tight__%s__%s__%s__%s__c*'
-                           % (r['target'], r['scaffold'], 'amide', r['build_arm']),
+                           % (r['target'], r['scaffold'], '*', r['build_arm']),
                            'relaxed', r['structure'] + '.pdb')
         hits = glob.glob(pat)
         if not hits:

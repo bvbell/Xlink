@@ -13,7 +13,7 @@ HOW IT IS MADE COMPARABLE. Both ways, because neither alone is honest:
   designs   every 431 row counts 1; every i1 row counts its cluster size. This is
             the unit the 431 cohort was already reported in.
   basins    the 431 selection is reduced by scripts/representatives_rescore.py at
-            the SAME 1.0 A cutoff (431 -> 222, see runs/20261218_cohort_compare/),
+            the SAME 1.0 A cutoff (431 -> 222, see runs/5-analysis/2026-12-18_cohort-comparison/),
             and only its representatives are counted; every i1 row counts 1.
 
 The basin reduction of the 431 is a post-hoc relabelling of an existing relax, not
@@ -82,6 +82,20 @@ def pair_arms(rows):
     if dropped:
         print('  WARNING: %d structures missing an arm, dropped' % dropped)
     return out
+
+
+def ring_held(run):
+    '''Was this run relaxed with the ring restrained? Read from the run, not from memory.
+
+    The sbatch script echoes `ring restraints 1` into every task log and the PROVENANCE
+    records RING_CST=1; either is evidence written by the run itself. A run dir with
+    neither is reported as unrestrained, which is the safe direction: the claim that
+    matters -- "both rows are now comparable" -- is the one that must be earned.
+    '''
+    prov = os.path.join(run, 'PROVENANCE')
+    if os.path.exists(prov) and 'RING_CST=1' in open(prov).read():
+        return True
+    return False
 
 
 class Cohort(object):
@@ -163,16 +177,16 @@ def ddg_stats(coh, keep=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--out', default=os.path.join(RUNS, '20261218_cohort_compare'),
+    ap.add_argument('--out', default=os.path.join(RUNS, '_analysis', '5-analysis/2026-12-18_cohort-comparison'),
                     help='directory holding representatives_431.csv.clusters.csv; '
                          'summary.csv is written here')
-    ap.add_argument('--ssapp', default=os.path.join(RUNS, '20261110_relaxscore_ssapp_51808648.FINAL'))
-    ap.add_argument('--amide', default=os.path.join(RUNS, '20261113_relaxscore_amide_rerun.FINAL'))
-    ap.add_argument('--i1', default=os.path.join(RUNS, '20261216_relaxscore_i1'))
+    ap.add_argument('--ssapp', default=os.path.join(RUNS, '4-results/2026-11-10_431-disulfide.FINAL'))
+    ap.add_argument('--amide', default=os.path.join(RUNS, '4-results/2026-11-13_431-amide.FINAL'))
+    ap.add_argument('--i1', default=os.path.join(RUNS, '4-results/2026-12-16_i1-unrestrained.SUPERSEDED'))
     ap.add_argument('--rescore-431',
-                    default=os.path.join(RUNS, '20261106_rescore_pinned/rescore.csv'))
+                    default=os.path.join(RUNS, '3-gates/2026-11-06_main-cohort/rescore.csv'))
     ap.add_argument('--rescore-i1',
-                    default=os.path.join(RUNS, '20261216_rescore_i1_55973355/rescore.csv'))
+                    default=os.path.join(RUNS, '3-gates/2026-12-16_i1-sweep/rescore.csv'))
     a = ap.parse_args()
 
     # ---------------------------------------------------------------- load
@@ -287,8 +301,25 @@ def main():
             omg = sum(1 for r in sub if any(x.startswith('omega') for x in geometry_fail(r)))
             print('%-10s %-8s %7d %9s %9d %9d'
                   % (coh.name, arm, len(sub), pct(ok, len(sub)), clo, omg))
-    print('  Every input passed these gates, so all of it is relax damage. Both cohorts')
-    print('  relaxed with CA-only restraints; omega and the closure were never restrained.')
+    print('  Every input passed these gates, so all of it is relax damage.')
+    # DERIVED, NEVER RESTATED. This footnote was three times a hardcoded sentence naming which
+    # runs were ring-restrained, and three times it went stale the moment another cohort was
+    # re-relaxed -- most recently on 2026-12-30, when it still called the 431 amide half
+    # unrestrained hours after it had been re-run. Read it out of the run dirs instead.
+    held = [(lbl, ring_held(d)) for lbl, d in
+            (('431', a.amide), ('i+1', a.i1))]
+    if all(h for _, h in held):
+        print('  BOTH ROWS ARE RING-RESTRAINED (RING_CST=1), so this is now a cohort comparison')
+        print('  and not a protocol one. Damage near zero means the restraint held the ring, not')
+        print('  that the build produced a better ring; this says nothing about the build.')
+    else:
+        print('  THESE ROWS ARE NOT THE SAME PROTOCOL, so this is a protocol comparison wearing')
+        print('  a cohort comparison\'s header. Ring restraint (RING_CST=1) by amide run dir:')
+        for lbl, h in held:
+            print('    %-5s %-18s %s' % (lbl, 'RING-RESTRAINED' if h else 'UNRESTRAINED',
+                                         os.path.basename(a.amide if lbl == '431' else a.i1)))
+        print('  A cohort that looks undamaged may simply have been held. Do not read the')
+        print('  difference between these rows as a difference between the two branches.')
 
     # ------------------------------------------------- 7. end-to-end yield
     section('7. END-TO-END YIELD -- clean designs per structure BUILT')

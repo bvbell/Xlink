@@ -93,13 +93,18 @@ def main():
     ap.add_argument('--rescore', required=True, help='rescore.csv from rescore_geom_test.py')
     ap.add_argument('--geom-test', required=True, help='the build tree those rows were scored from')
     ap.add_argument('--out', required=True, help='destination CSV, rescore.csv schema')
+    ap.add_argument('--no-chirality-gate', action='store_true',
+                    help='no-op since 2026-12-31: exempt is now the default')
+    ap.add_argument('--chirality-gate', action='store_true',
+                    help='pass through to relax_rescore.selected(): REJECT designs carrying '
+                         'an unexpected D residue. Off by default since 2026-12-31.')
     ap.add_argument('--cutoff', type=float, default=1.0,
                     help='backbone RMSD (A) within which two structures are one conformation; '
                          'representatives.py has used 1.0 throughout')
     a = ap.parse_args()
 
     fields = next(csv.reader(open(a.rescore)))
-    rows = selected(a.rescore)
+    rows = selected(a.rescore, exempt_chirality=not a.chirality_gate)
     reps, manifest = reduce_rows(rows, a.geom_test, a.cutoff)
 
     with open(a.out, 'w', newline='') as fh:

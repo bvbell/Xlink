@@ -55,26 +55,66 @@ from run_geometry_test import ARMS, RELAXED, load_scan  # noqa: E402
 
 RECEPTOR_CHAIN = 'B'
 RECEPTOR_GATES = ('motif residue', 'added residue')
+# EXEMPT BY DEFAULT since 2026-12-31; re-enabled only behind --chirality-gate. See selected().
+CHIRALITY_GATE = 'unexpected D residue'
 ARM_SD = {'loose': None, 'tight': 0.1}      # None -> uniform RELAX_SD, interface.py's default
 # Run outputs live in cyclize/runs/<YYYYMMDD>_<stage>_<jobid>/, never in scripts/, which is code.
 # A `.VOID` / `.SUPERSEDED` / `.CRASHED` suffix on a run dir is its status; each carries a
 # PROVENANCE file naming the command, its inputs and its job id.
 RUNS = os.path.join(CYC, 'runs')
-# Default --out. It points at the LIVE run, never at a finished one: the amide re-run this
-# used to name is now 20261113_relaxscore_amide_rerun.FINAL, and a default that resolves to a
-# .FINAL tree would let an --out-less invocation overwrite a deliverable in place.
-OUT = os.path.join(RUNS, '20261216_relaxscore_i1')
+# There is NO default --out any more; it is required. The default used to chase "the live run",
+# which meant editing it every cohort, and every time a run finished the default silently became
+# a pointer at a deliverable that an --out-less invocation would overwrite in place. The
+# 2026-12-29 reorg made that concrete: the default resolved to
+# 4-results/2026-12-16_i1-unrestrained.SUPERSEDED, a finished tree. A required flag cannot rot.
 # The input tree. This was hardcoded with no flag, which made it the one invisible coupling in the
 # chain: the relax silently reads whatever build output sits here.
-GEOM_TEST = os.path.join(RUNS, '20261030_geomtest_50395153')
+GEOM_TEST = os.path.join(RUNS, '2-builds/2026-10-30_main-cohort')
 
 
-def selected(rescore_csv):
-    '''-> rows passing every placement-independent gate.'''
+def selected(rescore_csv, exempt_chirality=True):
+    '''-> rows passing every placement-independent gate.
+
+    `exempt_chirality` ignores the unexpected-D-residue gate, and is the DEFAULT since
+    2026-12-31. Pass False only to reproduce a pre-2026-12-31 selection.
+
+    THE DEFAULT FLIPPED, AND WHY IT HAD TO. The 2026-12-29 decision below was implemented as an
+    opt-in flag with the gate still on by default. It therefore reached exactly one run --
+    4-results/2026-12-29_i1-uor-no-chirality-gate.FINAL -- and did NOT reach the 431 cohort,
+    which was re-relaxed ring-held the next day without it. Measured 2026-12-31 by running this
+    function both ways over 3-gates/2026-11-06_main-cohort/rescore.csv:
+
+        route   cell         gate ON   exempt
+        amide   uor/loop7          6       12
+        amide   uor/omega          0       42     <- zeroed outright
+        ssapp   uor/loop7         68       84
+        ssapp   uor/omega          0      112     <- zeroed outright
+        (apj is identical both ways, in both routes -- this is a uOR-only gate in practice)
+
+    176 uOR structures were never relaxed, and both uOR omega cells vanished. Omega is the arm
+    that yields the best design in every set that has both arms, so "uOR disulfides score
+    badly" was an artifact of this flag's default. A standing decision that must be remembered
+    as a flag is one that will be forgotten.
+
+    WHY THE GATE GOES (user, 2026-12-29). The gate itself is correct -- apj
+    flags 0 of 4200 despite 3400 of them carrying a D residue at i+1, so
+    `expect_d` is not miscounting designed residues -- but on uOR it fires on
+    exactly one residue, D-PHE106, which is inherited from the relaxed input
+    scaffold and which no design choice can affect. Worse, it fires UNEVENLY
+    across build arms: uor_i1/short/omega 995 of 1050 against short/loop7 466
+    of 1050, purely because loop7 releases more of the motif to GenKIC and so
+    rebuilds PHE106 as L more often. Gating on it therefore measures the target
+    and silently biases the arm comparison. It costs uOR 107 selected against
+    715, and zeroes short/omega outright (0 -> 521); apj is unchanged either way.
+
+    This is a change of GATE, not of fact. PHE106 is still inverted and that
+    measurement stays recorded; it is no longer allowed to reject designs.
+    '''
+    exempt = RECEPTOR_GATES + ((CHIRALITY_GATE,) if exempt_chirality else ())
     out = []
     for r in csv.DictReader(open(rescore_csv)):
         bad = [p for p in (r['reasons'] or '').split('; ')
-               if p and not any(k in p for k in RECEPTOR_GATES)]
+               if p and not any(k in p for k in exempt)]
         if not bad:
             out.append(r)
     return out
@@ -117,9 +157,9 @@ def pinned_of(plan):
             plan['motif_range'][0] - 1)
 
 
-def plan_chunks(rescore_csv, per_chunk):
+def plan_chunks(rescore_csv, per_chunk, exempt_chirality=True):
     '''Group the selection so each chunk shares one XML, then split. -> [chunk dict]'''
-    rows = selected(rescore_csv)
+    rows = selected(rescore_csv, exempt_chirality=exempt_chirality)
     groups = collections.defaultdict(list)
     for r in rows:
         groups[(r['target'], r['scaffold'], r['route'], r['arm'])].append(
@@ -134,7 +174,7 @@ def plan_chunks(rescore_csv, per_chunk):
     return chunks
 
 
-def run_chunk(c, out_dir, idx, geom_test=GEOM_TEST):
+def run_chunk(c, out_dir, idx, geom_test=GEOM_TEST, ring_cst=False):
     target, scaffold, route = c['target'], c['scaffold'], c['route']
     motif, rec_lines, plans = context(target, scaffold, c['build_arm'])
     tag_routes = 'amide' if route == 'amide' else 'ss'
@@ -188,10 +228,13 @@ def run_chunk(c, out_dir, idx, geom_test=GEOM_TEST):
         return []
 
     rdir = os.path.join(work, 'relaxed')
+    # `last` is the design's residue count, and the complex is written peptide-first, so it is
+    # also the peptide's pose-numbering range -- exactly what ring_cst_lines needs.
     scores, rdir = interface.score_group(
         work, 'score', built, cyclic=(route == 'amide'), receptor_chain=RECEPTOR_CHAIN,
         relax=True, ex=True, motif_resnums=motif_resnums,
-        motif_sd=ARM_SD[c['relax_arm']], disulfide=disulfide, rdir=rdir)
+        motif_sd=ARM_SD[c['relax_arm']], disulfide=disulfide, rdir=rdir,
+        n_pep=last if ring_cst else None)
 
     rows = []
     for dest in built:
@@ -276,14 +319,29 @@ FIELDS = ['relax_arm', 'target', 'scaffold', 'route', 'build_arm', 'structure',
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--rescore',
-                    default=os.path.join(RUNS, '20261106_rescore_pinned', 'rescore.csv'))
+                    default=os.path.join(RUNS, '3-gates/2026-11-06_main-cohort', 'rescore.csv'))
     ap.add_argument('--geom-test', default=GEOM_TEST,
                     help='build-output tree the structures are read from')
-    ap.add_argument('--out', default=OUT)
+    ap.add_argument('--out', required=True,
+                    help='run dir to write into, runs/4-results/<date>_<name>/. Required: a '
+                         'defaulted --out eventually points at a finished run and overwrites it.')
     ap.add_argument('--per-chunk', type=int, default=20)
     ap.add_argument('--plan', action='store_true')
     ap.add_argument('--chunk', type=int)
     ap.add_argument('--collect', action='store_true')
+    # Kept as an accepted no-op: four PROVENANCE files and the README carry this flag, and they
+    # are records of what was run. They keep working and keep meaning what they say.
+    ap.add_argument('--no-chirality-gate', action='store_true',
+                    help='no-op since 2026-12-31: exempt is now the default')
+    ap.add_argument('--chirality-gate', action='store_true',
+                    help='REJECT designs carrying an unexpected D residue. OFF by default '
+                         'since 2026-12-31. See selected(): on uOR it fires on D-PHE106, a '
+                         'property of the input scaffold that no design choice affects, and '
+                         'it fires unevenly across build arms.')
+    ap.add_argument('--ring-cst', action='store_true',
+                    help='restrain omega on every peptide bond, and the closure carbonyl, THROUGH '
+                         'the relax (interface.ring_cst_lines). Off by default so an unflagged '
+                         'invocation reproduces the protocol every run on disk used.')
     a = ap.parse_args()
     # Must be absolute: score_group runs Rosetta with cwd=work and passes the -l list by this path,
     # so a relative one resolves against the work dir and Rosetta exits with "Unable to open list
@@ -293,7 +351,8 @@ def main():
     cpath = os.path.join(a.out, 'chunks.json')
 
     if a.plan:
-        chunks = plan_chunks(a.rescore, a.per_chunk)
+        chunks = plan_chunks(a.rescore, a.per_chunk,
+                             exempt_chirality=not a.chirality_gate)
         json.dump(chunks, open(cpath, 'w'), indent=1)
         n = sum(len(c['items']) for c in chunks)
         print('%d chunks, %d structure-scorings (%d structures x %d arms)'
@@ -320,10 +379,10 @@ def main():
     if a.chunk >= len(chunks):
         sys.exit('chunk %d out of range (%d chunks)' % (a.chunk, len(chunks)))
     c = chunks[a.chunk]
-    print('chunk %d: %s/%s/%s/%s %s, %d structures'
+    print('chunk %d: %s/%s/%s/%s %s, %d structures%s'
           % (a.chunk, c['relax_arm'], c['target'], c['scaffold'], c['route'], c['build_arm'],
-             len(c['items'])), flush=True)
-    rows = run_chunk(c, a.out, a.chunk, geom_test=a.geom_test)
+             len(c['items']), ', ring restraints ON' if a.ring_cst else ''), flush=True)
+    rows = run_chunk(c, a.out, a.chunk, geom_test=a.geom_test, ring_cst=a.ring_cst)
     dest = os.path.join(a.out, 'chunk_%04d.csv' % a.chunk)
     with open(dest, 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction='ignore')

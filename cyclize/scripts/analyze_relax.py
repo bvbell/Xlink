@@ -28,7 +28,8 @@ distinct conformations work".
 GATES are validate.py's own post-relax thresholds, applied to the `post_*`
 columns, so a design is held to the same standard after relax as before. They
 split in two, and the split matters:
-  geometry  cis, chirality, closure, omega, self-contact, motif drift. These are
+  geometry  cis, chirality, closure (amide) or S-S distance and chi3 (disulfide),
+            omega, self-contact, motif drift. These are
             placement-INDEPENDENT and were already true of the input; a failure
             here is damage the relax did.
   receptor  motif and added-residue clearance. This is the thing under test, so
@@ -40,17 +41,44 @@ import collections
 import csv
 import os
 import statistics as st
+import sys
 
-# validate.py's thresholds, imported as values so this file states what it enforces.
-OMEGA_TOL = 30.0
-CLOSURE_ON = (2.05, 2.45)
-INTRA_MIN = 3.0
-INTRA_MIN_POLAR = 2.6
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from cyclize import validate  # noqa: E402
+
+# IMPORTED, not restated. These were seven literals copied out of validate.py, which is the exact
+# shape of the 2026-11-06 defect: run_geometry_test.py restated the gate, drifted in five places,
+# and retired two "results". A copied threshold is a threshold that will drift. Anything this file
+# enforces must come from validate, and test_analyze_relax_gate_parity holds that.
+OMEGA_TOL = validate.OMEGA_TOL
+CLOSURE_ON = validate.CLOSURE_ON
+SS_DIST = validate.SS_DIST
+SS_CHI3 = validate.SS_CHI3
+INTRA_MIN = validate.INTRA_MIN
+INTRA_MIN_POLAR = validate.INTRA_MIN_POLAR
+# Not validate constants: these two belong to the relax reader alone. MOTIF_RMSD gates drift the
+# relax introduced (validate never sees a relaxed pose), and the clash pair is run_geometry_test's
+# `clash` / `motif_clash`, which are run arguments rather than chemistry.
 MOTIF_RMSD = 1.0
 CLASH_ADDED = 3.0
 CLASH_MOTIF = 2.2
 
 KEY = ('target', 'scaffold', 'build_arm', 'structure')
+
+# Chirality is a MEASUREMENT, NOT A GATE -- user decision 2026-12-29. For uOR the gate fires on
+# inherited D-PHE106, which no design choice affects, and fires unevenly across build arms, so
+# gating on it measures the target and biases the arm comparison. The column is still reported;
+# only the rejection is dropped.
+#
+# DEFAULT FLIPPED 2026-12-31, and this is the point of the change. The 2026-12-29 decision was
+# implemented as an OPT-IN flag with the gate left on by default, so it reached exactly one run
+# -- 4-results/2026-12-29_i1-uor-no-chirality-gate.FINAL -- and silently did not reach the 431
+# cohort, which was re-relaxed ring-held the NEXT DAY with the gate still on. Cost: the whole
+# uOR half of the 431 build, both routes, 176 structures never relaxed, with BOTH uOR omega
+# cells zeroed outright (amide 0 of 42, ssapp 0 of 112). A standing decision that has to be
+# remembered as a flag is a standing decision that will be forgotten. The gate is now opt-IN
+# via --chirality-gate; nothing turns it on by itself.
+CHIRALITY_GATE = False
 
 
 def f(r, k):
@@ -65,11 +93,24 @@ def geometry_fail(r):
     bad = []
     if f(r, 'post_n_cis'):
         bad.append('cis')
-    if f(r, 'post_n_bad_chirality'):
+    if CHIRALITY_GATE and f(r, 'post_n_bad_chirality'):
         bad.append('chirality')
     on = f(r, 'post_closure_ON')
     if on is not None and not (CLOSURE_ON[0] <= on <= CLOSURE_ON[1]):
         bad.append('closure %.2f' % on)
+    # The disulfide counterpart of the closure gate, and it was MISSING until 2026-12-30: this
+    # function checked neither S-S distance nor chi3, though validate.check gates both, so every
+    # disulfide run read through here -- the whole 630-row 431 ssapp half -- was scored blind to
+    # the geometry of the bond that closes the ring. It is not hypothetical: unrestrained, 28 of
+    # 315 of that cohort sit outside SS_DIST and 9 of the 40-structure smoke subset outside
+    # SS_CHI3. An amide row leaves both columns empty and is unaffected, exactly as a disulfide
+    # row leaves post_closure_ON empty.
+    sd = f(r, 'post_ss_dist')
+    if sd is not None and not (SS_DIST[0] <= sd <= SS_DIST[1]):
+        bad.append('S-S %.2f' % sd)
+    c3 = f(r, 'post_ss_chi3')
+    if c3 is not None and not (SS_CHI3[0] <= abs(c3) <= SS_CHI3[1]):
+        bad.append('chi3 %.0f' % abs(c3))
     om = f(r, 'post_omega_max_dev')
     if om is not None and om > OMEGA_TOL:
         bad.append('omega %.0f' % om)
@@ -100,10 +141,16 @@ def receptor_fail(r):
 def load(run):
     rows = list(csv.DictReader(open(os.path.join(run, 'relaxed.csv'))))
 
-    # size of the basin each representative stands for
+    # Size of the basin each representative stands for. OPTIONAL, and absent on purpose for the
+    # 431 cohort: that cohort relaxed EVERY passer rather than one representative per cluster, so
+    # there are no basins and each row stands for itself. The per-row fallback below already
+    # weights an unmatched row as size 1, which is exactly right there; only this open() was
+    # unconditional. Same sidecar pattern as torsion.csv and dg_vs_native.csv.
+    # DO NOT read a size-1 weighting as "basins of size 1" -- see STATUS.md, the two cohorts are
+    # not count-comparable, and an unweighted 431 row is a structure, not a basin.
     size, spread = {}, {}
     cpath = os.path.join(run, 'representatives.csv.clusters.csv')
-    for c in csv.DictReader(open(cpath)):
+    for c in (csv.DictReader(open(cpath)) if os.path.exists(cpath) else []):
         k = (c['target'], c['scaffold'], c['arm'],
              '%s__%s' % (c['variant'], c['representative'][:-4]))
         size[k] = int(c['size'])
@@ -115,6 +162,15 @@ def load(run):
     if os.path.exists(tpath) and os.path.getsize(tpath):
         for t in csv.DictReader(open(tpath)):
             tors[(t['relax_arm'], t['structure'])] = t
+
+    # dG referenced to the native motif, if dg_vs_native.py has been run. Same sidecar pattern as
+    # torsion.csv: standing decision 3 says this is the column to read, and it did not exist for
+    # either cohort until 2026-12-29, so it is optional rather than required.
+    refs = {}
+    npath = os.path.join(run, 'dg_vs_native.csv')
+    if os.path.exists(npath) and os.path.getsize(npath):
+        for n in csv.DictReader(open(npath)):
+            refs[(n['relax_arm'], n['target'], n['build_arm'], n['structure'])] = n
 
     miss = 0
     for r in rows:
@@ -128,8 +184,16 @@ def load(run):
         r['_torsion'] = float(t['torsion']) if t else None
         r['_omega_e'] = float(t['omega']) if t else None
         r['_rama'] = float(t['rama_prepro']) if t else None
+        n = refs.get((r['relax_arm'], r['target'], r['build_arm'], r['structure']))
+        r['_dg_vs_native'] = float(n['dG_vs_native']) if n else None
+        r['_dg_per_area'] = float(n['dG_per_100A2']) if n and n['dG_per_100A2'] else None
     if miss:
-        print('WARNING: %d rows had no cluster entry, weighted as size 1' % miss)
+        if not os.path.exists(cpath):
+            print('NO CLUSTER MANIFEST: all %d rows weighted as size 1. Expected for the 431\n'
+                  '   cohort, which relaxed every passer; a "designs they stand for" count is\n'
+                  '   then just the row count and is NOT comparable to an i1 basin count.' % miss)
+        else:
+            print('WARNING: %d rows had no cluster entry, weighted as size 1' % miss)
     return rows
 
 
@@ -154,10 +218,31 @@ def main():
     ap.add_argument('--run', required=True)
     ap.add_argument('--top', type=int, default=25, help='how many designs to list')
     ap.add_argument('--out', help='CSV of the selected designs (default <run>/selected.csv)')
+    # --no-chirality-gate is KEPT as an accepted no-op so that the four PROVENANCE files and the
+    # README commands that carry it keep running and keep meaning what they say.
+    ap.add_argument('--no-chirality-gate', action='store_true',
+                    help='no-op since 2026-12-31: exempt is now the default')
+    ap.add_argument('--chirality-gate', action='store_true',
+                    help='REJECT designs carrying an unexpected D residue. Off by default '
+                         '(user decision 2026-12-29: inherited D-PHE106, no design choice '
+                         'affects it). Turn on only for an all-L target you want policed.')
     a = ap.parse_args()
     out = a.out or os.path.join(a.run, 'selected.csv')
 
+    if a.chirality_gate:
+        globals()['CHIRALITY_GATE'] = True
+
     rows = load(a.run)
+    nd = sum(1 for r in rows if f(r, 'post_n_bad_chirality'))
+    if nd and not a.chirality_gate:
+        print('CHIRALITY GATE EXEMPT (default): %d of %d rows carry an unexpected D residue '
+              'and are NOT rejected for it.\n   This is a measurement, not a repair -- the '
+              'local geometry at that residue is still suspect.' % (nd, len(rows)))
+    elif a.chirality_gate:
+        print('CHIRALITY GATE ON (--chirality-gate): %d of %d rows will be REJECTED for an '
+              'unexpected D residue.' % (nd, len(rows)))
+
+
     pairs = pair_arms(rows)
     print('%d rows, %d structures x 2 arms, %d designs they stand for\n'
           % (len(rows), len(pairs), sum(v['loose']['_size'] for v in pairs.values())))
@@ -263,16 +348,37 @@ def main():
         for d, t, k, lo in front:
             print('    %-44s size %-4d ddg %7.1f  torsion %5.1f' % (k[3][:44], lo['_size'], d, t))
 
-    hdr = ('%-44s %6s %8s %8s %8s %7s %7s %6s'
-           % ('design', 'size', 'ddg_t', 'ddg_l', 'torsion', 'omega', 'clash', 'drift'))
+    # dG_vs_native is printed when the sidecar exists, because standing decision 3 says it is the
+    # column to read and a raw dG has no reference state. It is REPORTED, not ranked on.
+    #
+    # CORRECTED 2026-12-30 -- the reason this comment used to give was wrong, and the wrong reason
+    # made the column look inert when it is not. The old claim: "the reference is a
+    # per-(target, scaffold, arm) constant, so subtracting it cannot reorder rows within a cell,
+    # so it cannot change the selection." The first half is true and verified (dG_separated minus
+    # dG_vs_native is exactly -42.698 across all 59 apj_i1 rows). The CONCLUSION does not follow,
+    # because this table does not rank on dG_separated -- it ranks on `ddg`, which is a DIFFERENT
+    # estimator: the Ddg filter at repeats=1, which interface.py itself calls "single-shot and
+    # noisy", while dG_vs_native is built on InterfaceAnalyzer's dG_separated. The two disagree
+    # (ddg -43.04 where dG_sep is -39.99 on the same row), so ranking by dG_vs_native DOES reorder
+    # the selection, inside a single cell as well as across cells. On the 431 ssapp half it swaps
+    # the whole top 5, from `medium` designs to `short` ones.
+    # So: still reported rather than ranked on, but that is now a CHOICE (keep one ranking, the
+    # one every earlier selection used) and not a no-op. scripts/choose_winners.py prints both
+    # orderings wherever they differ, which is the honest way to show it.
+    have_n = any(t['_dg_vs_native'] is not None for _, _, t in sel)
+    hdr = ('%-44s %6s %8s %8s %8s %7s %7s %6s%s'
+           % ('design', 'size', 'ddg_t', 'ddg_l', 'torsion', 'omega', 'clash', 'drift',
+              '%9s' % 'dG_vs_nat' if have_n else ''))
     print('\n' + hdr)
     print('-' * len(hdr))
     for k, lo, ti in sel[:a.top]:
-        print('%-44s %6d %8.1f %8.1f %8s %7.1f %7.2f %6.3f'
+        print('%-44s %6d %8.1f %8.1f %8s %7.1f %7.2f %6.3f%s'
               % (k[3][:44], lo['_size'], f(ti, 'ddg'), f(lo, 'ddg'),
                  '%.1f' % ti['_torsion'] if ti['_torsion'] is not None else '-',
                  f(ti, 'post_omega_max_dev'), f(ti, 'post_min_motif_receptor_dist'),
-                 f(ti, 'motif_rmsd_relaxed')))
+                 f(ti, 'motif_rmsd_relaxed'),
+                 ('%9.1f' % ti['_dg_vs_native'] if ti['_dg_vs_native'] is not None else '%9s' % '-')
+                 if have_n else ''))
 
     print('\n  ddg_t / ddg_l  Rosetta ddg, tight and loose arm. Ranked on TIGHT.')
     print('  torsion        peptide-only omega + rama_prepro, ref2015 (lower = less strained)')
@@ -280,13 +386,22 @@ def main():
     print('  clash          closest motif-receptor approach, A (gate 2.2)')
     print('  drift          motif RMSD after relax over pinned residues, A (gate 1.0)')
     print('  size           designs in the basin this row represents')
+    if have_n:
+        nat = {(t['target'], t['scaffold']): t for _, _, t in sel}
+        print('  dG_vs_nat      dG_separated minus the NATIVE motif scored in the same receptor')
+        print('                 under the same arm; negative = better than the excised fragment.')
+        print('                 Reported, never ranked on -- see the comment above the header.')
+    else:
+        print('\n   NOTE: no dg_vs_native.csv -- every dG here is an UNREFERENCED absolute, which')
+        print('   standing decision 3 says not to read. Run scripts/dg_vs_native.py --run %s' % a.run)
 
     fields = ['target', 'scaffold', 'build_arm', 'structure', 'cluster_size', 'cluster_spread',
               'ddg_tight', 'ddg_loose', 'dG_separated_tight', 'dSASA_int_tight',
               'torsion_tight', 'omega_e_tight', 'rama_prepro_tight',
               'post_omega_max_dev_tight', 'post_closure_ON_tight',
               'post_min_motif_receptor_dist_tight', 'post_min_added_receptor_dist_tight',
-              'motif_rmsd_relaxed_tight', 'motif_rmsd_relaxed_loose', 'total_score_tight']
+              'motif_rmsd_relaxed_tight', 'motif_rmsd_relaxed_loose', 'total_score_tight',
+              'dG_vs_native_tight', 'dG_per_100A2_tight']
     with open(out, 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()
@@ -304,7 +419,9 @@ def main():
                 'post_min_added_receptor_dist_tight': ti['post_min_added_receptor_dist'],
                 'motif_rmsd_relaxed_tight': ti['motif_rmsd_relaxed'],
                 'motif_rmsd_relaxed_loose': lo['motif_rmsd_relaxed'],
-                'total_score_tight': ti['total_score']})
+                'total_score_tight': ti['total_score'],
+                'dG_vs_native_tight': ti['_dg_vs_native'],
+                'dG_per_100A2_tight': ti['_dg_per_area']})
     print('\nwrote %s (%d rows)' % (out, len(sel)))
 
 

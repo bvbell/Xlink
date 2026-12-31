@@ -17,7 +17,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt                                  # noqa: E402
 from matplotlib.patches import Rectangle                         # noqa: E402
 
-RUN = 'runs/20261216_relaxscore_i1'
+RUN = 'runs/4-results/2026-12-16_i1-unrestrained.SUPERSEDED'
 OUTDIR = RUN
 
 # (structure, tier, one-line reason). Tier 1 = test first.

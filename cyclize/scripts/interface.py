@@ -208,9 +208,109 @@ def peptide_shift(before_path, after_path):
 
 RELAX_SD = 0.5              # CA coordinate restraint on everything the relax is free to adjust
 
+# ---------------------------------------------------------------- ring restraints
+# WHAT THESE ARE FOR. A CA leash does not hold a ring. The relax of 2026-12-16 left 66 of 336
+# amide representatives (tight arm) with a closure O...N below the 2.05 A gate, down to 0.14 A,
+# and 42 with a peptide bond more than 30 deg from planar -- all of them from inputs that passed
+# both gates. Measured on the collapsed set, the defect is ONE degree of freedom: C-N holds at
+# 1.33 A and omega at 180 deg (PeptideCyclizeMover constrains both), while the O=C-N angle
+# collapses from an ideal 122 deg to a median 78 and as low as 4.7, i.e. psi of the last residue
+# rotates the carbonyl oxygen until it points straight at the N it is bonded through. Nothing
+# stops it: psi moves O and nothing else at a chain end, and O...N is a 1-3 pair through the
+# declared bond, so countpair excludes it and fa_rep never sees the overlap. This is defect (1)
+# of 2026-10-30 reappearing after the relax rather than during the build.
+#
+# So the restraint set is: omega on every ring peptide bond, and at the closure the O=C-N angle
+# plus the O-C-N-CA improper that keeps the oxygen in the peptide plane. The sds are set from the
+# INPUT distribution, not from the gate -- over 40 pre-relax builds the O=C-N angle runs 104-122
+# deg (median 121.5) and the improper has a median |13.9| deg -- so a structure the build called
+# good pays at most ~3 REU, while the 78-deg collapse pays ~20.
+RING_OMEGA_SD = 15.0        # deg, CIRCULARHARMONIC about trans
+RING_ONC_DEG = 122.0        # deg, ideal O=C-N at the closure
+RING_ONC_SD = 10.0
+RING_IMPROPER_SD = 15.0     # deg, O-C-N-CA planarity at the closure
+RING_SS_DIST = 2.05         # A, ideal SG-SG; validate.SS_DIST gates (1.90, 2.20)
+RING_SS_SD = 0.05           # so a gate bound sits at 3 sigma
+# REU weight on the chi3 periodic term; see ss_cst_lines for the functional form and for how
+# this number was chosen. Overridable from the environment so a k sweep is a submission
+# parameter rather than an edit -- the value in force is echoed by relax_rescore.sbatch and
+# must be recorded in the run's PROVENANCE, because nothing in the output CSV reports it.
+RING_SS_CHI3_K = float(os.environ.get('RING_SS_CHI3_K', 16.0))
+
+
+def ss_cst_lines(disulfide):
+    '''-> constraint lines holding a disulfide's SG-SG distance and chi3 through a relax.
+
+    `disulfide` is "a:b" in pose numbering, the same string ForceDisulfides takes.
+
+    WHY chi3 uses AMBERPERIODIC and not CIRCULARHARMONIC. chi3 (CB-SG-SG-CB) is gauche at
+    EITHER sign -- `validate.SS_CHI3` gates |chi3| into (60, 120) precisely because -90 and +90
+    are both correct -- and the builds split almost evenly, +1023 / -927 over 1950 structures,
+    with 12 of the 15 chunk groups containing both signs. One cst file is shared by a whole
+    chunk, so a CIRCULARHARMONIC at +90 would order half of every group to invert its
+    disulfide. AMBERPERIODIC is k*(1 + cos(n*x - x0)), so x0=0, n=2 puts minima at BOTH +90 and
+    -90 and leaves the handedness the build chose alone. At the 60/120 gate bounds it costs
+    0.5*k. Note the argument order Rosetta reads is `x0 n k`, not `k n x0`
+    (core/scoring/func/AmberPeriodicFunc.cc). CHARMM_PERIODIC is NOT an option: the class
+    exists but FuncFactory never registers the name.
+
+    HOW k WAS CHOSEN. Shipped at 4.0 on 2026-12-18 and measured on 2026-12-29
+    (runs/smoke-tests/2026-12-29_disulfide-ring-restraint.FINAL): the SG-SG AtomPair repaired
+    every distance failure at no cost, but chi3 failures only went 7/40 -> 5/40 and THREE
+    already-passing structures were driven out of range (medium_0035 90.7 -> 138.5 deg). All
+    five residual failures sat in a 132-146 deg band, i.e. on the far slope of a well whose
+    minima are correct -- so the form was right and the term was simply too soft.
+
+    The scale to match is the omega restraints in ring_cst_lines, which are CIRCULARHARMONIC at
+    RING_OMEGA_SD = 15 deg. Expanding both about their minima, a harmonic with sd s costs
+    (d/s)^2 while this term costs ~2k*d^2, so k = 1/(2*s^2) = 7.3 REU is exact stiffness
+    PARITY with omega -- and k=4.0 was little over half of it, which is why the relax won. k is
+    now 16.0, about 2x omega stiffness: at the 60/120 gate bounds it costs 0.5*k = 8 REU and at
+    135 deg (the band the failures occupied) it costs the full 16. Raising it further trades
+    against the thing the smoke's clean-structure control exists to catch -- buying ring
+    geometry with ddG or motif placement -- so re-measure that control before going higher.
+    '''
+    a, b = (int(x) for x in disulfide.split(':'))
+    return ['AtomPair SG %d SG %d HARMONIC %.5f %.5f' % (a, b, RING_SS_DIST, RING_SS_SD),
+            'Dihedral CB %d SG %d SG %d CB %d AMBERPERIODIC 0.0 2 %.5f'
+            % (a, a, b, b, RING_SS_CHI3_K)]
+
+
+def ring_cst_lines(n_pep, cyclic, disulfide=None):
+    '''-> Rosetta constraint-file lines holding the macrocycle's ring geometry through a relax.
+
+    `n_pep` is the peptide's residue count, and the numbers emitted are POSE numbering: the
+    complex is written peptide-first, so the peptide is residues 1..n_pep. Every structure in one
+    relax chunk shares a scaffold and a route and therefore shares this file.
+
+    A disulfide ring has NO last-to-first peptide bond, so `cyclic` false emits the internal omega
+    restraints only. Emitting a closure restraint there would restate the 2026-11-06 bug that
+    measured a phantom dihedral and condemned both disulfide routes.
+
+    `disulfide` adds the S-S terms. Without them the disulfide routes got omega restraints and
+    nothing holding the ring CLOSED, which is the amide route's original defect one bond over:
+    measured on the 630-row ssapp cohort, every input passed all three ring gates and 166 (26%)
+    failed one afterwards -- chi3 103, S-S 56, omega 36 -- while the medians barely moved
+    (S-S 2.04 -> 2.04, |chi3| 90.9 -> 88.1). Tail damage, 100% of it introduced by the relax.
+    '''
+    rad = math.radians
+    bonds = [(i, i + 1) for i in range(1, n_pep)]
+    if cyclic:
+        bonds.append((n_pep, 1))
+    out = ['Dihedral CA %d C %d N %d CA %d CIRCULARHARMONIC %.5f %.5f'
+           % (i, i, j, j, math.pi, rad(RING_OMEGA_SD)) for i, j in bonds]
+    if cyclic:
+        out.append('Angle O %d C %d N %d CIRCULARHARMONIC %.5f %.5f'
+                   % (n_pep, n_pep, 1, rad(RING_ONC_DEG), rad(RING_ONC_SD)))
+        out.append('Dihedral O %d C %d N %d CA %d CIRCULARHARMONIC 0.00000 %.5f'
+                   % (n_pep, n_pep, 1, 1, rad(RING_IMPROPER_SD)))
+    if disulfide:
+        out += ss_cst_lines(disulfide)
+    return out
+
 
 def xml(cyclize_it, receptor_chain, relax=True, motif_resnums=None, motif_sd=None,
-        disulfide=None):
+        disulfide=None, cst_file=None):
     '''The scoring protocol for one route class.
 
     Mover order matters. PeptideCyclizeMover must run FIRST so the pose knows it is a ring before
@@ -231,6 +331,12 @@ def xml(cyclize_it, receptor_chain, relax=True, motif_resnums=None, motif_sd=Non
     `motif_resnums` is POSE numbering, and the pose is written peptide-first, so for an 8-residue
     motif it is "1-8" on the amide route and "2-9" on ssapp, which prepends a Cys. One XML is
     emitted per route group, which is why that stays consistent within a call.
+
+    `cst_file` is a constraint file from ring_cst_lines() and adds the RING-RESTRAINED arm: omega
+    on every peptide bond and, for an amide closure, the carbonyl geometry PeptideCyclizeMover
+    leaves free. It is read by `sfxn_cst` only -- the set is cleared before InterfaceAnalyzer, and
+    InterfaceAnalyzer and Ddg score with plain `sfxn` regardless, so no reported energy contains a
+    restraint term.
 
     `disulfide` is "a:b" in the same pose numbering and emits ForceDisulfides, which is to the
     disulfide routes what PeptideCyclizeMover is to the amide one. Pass it for ssapp/ssmut; passing
@@ -283,16 +389,26 @@ def xml(cyclize_it, receptor_chain, relax=True, motif_resnums=None, motif_sd=Non
             gens = ('      <CoordinateConstraintGenerator name="coordgen" sd="%g"'
                     ' ca_only="true"/>\n' % RELAX_SD)
             remove = 'coordgen'
+        # The ring set is loaded by ConstraintSetMover, not by a generator -- Rosetta 3.14 has no
+        # dihedral or angle constraint generator -- so RemoveConstraints cannot take it off and
+        # ClearConstraintsMover drops everything instead. Both run before InterfaceAnalyzer.
+        ringmover = ringstep = ringclear = ''
+        if cst_file:
+            ringmover = ('    <ConstraintSetMover name="ringcst" add_constraints="true"'
+                         ' cst_file="%s"/>\n' % cst_file)
+            ringstep = '    <Add mover="ringcst"/>\n'
+            ringclear = '    <Add mover="clearcst"/>\n'
         relax_movers = (
             '    <VirtualRoot name="vroot" removable="true"/>\n'
             '    <AddConstraints name="addcst">\n' + gens +
-            '    </AddConstraints>\n'
+            '    </AddConstraints>\n' + ringmover +
             '    <FastRelax name="relax" scorefxn="sfxn_cst" repeats="1"/>\n'
-            '    <RemoveConstraints name="rmcst" constraint_generators="%s"/>\n' % remove)
+            '    <RemoveConstraints name="rmcst" constraint_generators="%s"/>\n' % remove +
+            ('    <ClearConstraintsMover name="clearcst"/>\n' if cst_file else ''))
         relax_steps = ('    <Add mover="vroot"/>\n'
-                       '    <Add mover="addcst"/>\n'
+                       '    <Add mover="addcst"/>\n' + ringstep +
                        '    <Add mover="relax"/>\n'
-                       '    <Add mover="rmcst"/>\n')
+                       '    <Add mover="rmcst"/>\n' + ringclear)
     return ('<ROSETTASCRIPTS>\n'
             '  <SCOREFXNS>\n'
             '    <ScoreFunction name="sfxn" weights="ref2015"/>\n'
@@ -356,16 +472,25 @@ def read_scorefile(path):
 
 
 def score_group(work, label, pdbs, cyclic, receptor_chain, relax, ex,
-                motif_resnums=None, motif_sd=None, disulfide=None, rdir=None):
+                motif_resnums=None, motif_sd=None, disulfide=None, rdir=None, n_pep=None):
     '''Run one route class through Rosetta. -> (scores by tag, relaxed-output dir or None).
 
     `motif_resnums`/`motif_sd`/`disulfide` are forwarded to xml(); see there. `rdir` overrides where
     relaxed poses are written, which a caller running two restraint arms needs so the arms do not
     overwrite each other's output.
+
+    `n_pep` turns the ring restraints on: pass the peptide's residue count and the group is relaxed
+    with ring_cst_lines() loaded. It is a single number because every structure in a group shares a
+    scaffold and a route; pass None to reproduce the unrestrained protocol exactly.
     '''
+    cst_file = None
+    if relax and n_pep:
+        cst_file = os.path.join(work, '%s.cst' % label)
+        open(cst_file, 'w').write(
+            ''.join(l + '\n' for l in ring_cst_lines(n_pep, cyclic, disulfide=disulfide)))
     open(os.path.join(work, '%s.xml' % label), 'w').write(
         xml(cyclic, receptor_chain, relax, motif_resnums=motif_resnums, motif_sd=motif_sd,
-            disulfide=disulfide))
+            disulfide=disulfide, cst_file=cst_file))
     listfile = os.path.join(work, '%s.list' % label)
     open(listfile, 'w').write(''.join(p + '\n' for p in pdbs))
     # Rosetta APPENDS to a scorefile and writes its header once, so a leftover file from a

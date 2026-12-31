@@ -58,7 +58,7 @@ ml biology rosetta/3.14
 
 CYC=/scratch/users/bvbell/xlink/cyclize
 # Run outputs live in $CYC/runs/, never in scripts/. A new run goes to a NEW directory.
-WORK=${WORK:-$CYC/runs/20261113_geomtest_i1}
+WORK=${WORK:-$CYC/runs/2-builds/2026-11-13_i1-sweep}
 mkdir -p "$WORK" "$CYC/logs"
 cd "$CYC"
 

@@ -36,7 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CYC = os.path.dirname(HERE)
 ROOT = os.path.dirname(CYC)
 RUNS = os.path.join(CYC, 'runs')
-RELAX = os.path.join(RUNS, '20261030_relaxinputs_50326999')
+RELAX = os.path.join(RUNS, '1-inputs/2026-10-30_relaxed-complexes-and-scaffolds')
 
 TARGETS = {
     'apj': {'input': os.path.join(ROOT, 'apj_complex.pdb'),

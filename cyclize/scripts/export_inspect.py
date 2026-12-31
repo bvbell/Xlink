@@ -40,13 +40,17 @@ def retag(line, chain, xyz):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--geom-test',
-                    default=os.path.join(CYC, 'runs', '20261030_geomtest_50395153'))
+                    default=os.path.join(CYC, 'runs', '2-builds/2026-10-30_main-cohort'))
     ap.add_argument('--target', default='apj')
     ap.add_argument('--arm', default='omega')
     ap.add_argument('--scaffold', default='short')
     ap.add_argument('--pick', action='append', required=True,
                     help='"<variant>/<structure.pdb>", repeatable')
-    ap.add_argument('--out', default=os.path.join(CYC, 'runs', '20261106_inspect'))
+    # Required, not defaulted -- same reason inspect_set.py's --out was made required: a shared
+    # default gets reused across runs and the exporter copies in WITHOUT pruning, so the second
+    # run's manifest describes the first run's files. The old default named 20261106_inspect,
+    # which is archived as of 2026-12-29, so a default would now resolve into runs/archive/.
+    ap.add_argument('--out', required=True, help='destination run dir, runs/<date>_<stage>_<tag>/')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 

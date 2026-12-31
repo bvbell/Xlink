@@ -26,7 +26,7 @@ set -uo pipefail
 ml purge
 
 CYC=/scratch/users/bvbell/xlink/cyclize
-GEOM_TEST=${GEOM_TEST:-$CYC/runs/20261113_geomtest_i1}
+GEOM_TEST=${GEOM_TEST:-$CYC/runs/2-builds/2026-11-13_i1-sweep}
 WORK=${WORK:-$CYC/runs/$(date +%Y%m%d)_rescore_i1_$SLURM_JOB_ID}
 mkdir -p "$WORK" "$CYC/logs"
 cd "$CYC"

@@ -94,18 +94,30 @@ CYC=/scratch/users/bvbell/xlink/cyclize
 # file naming the command, its inputs and its job id. Override with --export=WORK=... ; re-running a
 # chunk index against an existing WORK overwrites that chunk's CSV and relaxed/*.pdb in place, so
 # point a re-run at a NEW dir. One directory, one status: 51808648's ssapp half is FINAL in
-# runs/20261110_relaxscore_ssapp_51808648.FINAL/, its amide half is void and lives separately in
-# runs/20261110_relaxscore_amide_51808648.VOID/.
+# runs/4-results/2026-11-10_431-disulfide.FINAL/, its amide half is void and lives separately in
+# runs/archive/2026-11-10_431-amide-unrestrained.VOID/.
 # Default WORK. Points at the LIVE run; the amide re-run it used to name is .FINAL now, and a
-# default resolving to a .FINAL tree would let a bare `sbatch` overwrite a deliverable.
-WORK=${WORK:-$CYC/runs/20261216_relaxscore_i1}
+# There is NO default any more. It used to chase "the live run", so every finished cohort
+# turned the default into a pointer at a deliverable a bare `sbatch` would overwrite in place.
+if [ -z "${WORK:-}" ]; then
+    echo "WORK is required: sbatch --export=ALL,WORK=<run dir>,GEOM_TEST=<build tree>[,RING_CST=1]" >&2
+    exit 2
+fi
 # The build tree the structures are READ from. relax_rescore.py has had a --geom-test flag since
 # the hardcoded default was called out as the chain's one invisible coupling, but this script never
-# passed it, so every array ran against 20261030_geomtest_50395153 whatever WORK said. That is
+# passed it, so every array ran against 2-builds/2026-10-30_main-cohort whatever WORK said. That is
 # silent for a same-tree re-run and fatal for a different cohort: the i1 cells live under
 # apj_i1__<scaffold>__<arm>__amide, which does not exist in the 20261030 tree, so run_chunk would
 # have built src_dir paths that match nothing. WORK and GEOM_TEST must be set together.
-GEOM_TEST=${GEOM_TEST:-$CYC/runs/20261113_geomtest_i1}
+GEOM_TEST=${GEOM_TEST:-$CYC/runs/2-builds/2026-11-13_i1-sweep}
+# RING_CST=1 restrains omega on every peptide bond and the closure carbonyl THROUGH the relax.
+# Off unless asked for, so a bare re-submission reproduces the protocol the runs on disk used.
+RING_CST=${RING_CST:-}
+# The interpreter, explicitly: bare `python3` resolved to whatever the SUBMITTING shell had
+# on PATH, which is /usr/bin/python3 (no numpy) from anything but a conda-activated login
+# shell. Array 56334186 died in 12 s on `import numpy` for exactly that reason. Same python
+# as bin/cyclize and scripts/distill.sbatch; override with PYTHON=... if ever needed.
+PY=${PYTHON:-/home/groups/possu/miniconda/bin/python3}
 mkdir -p "$WORK" "$CYC/logs"
 cd "$CYC"
 
@@ -117,6 +129,11 @@ fi
 echo "=== chunk $SLURM_ARRAY_TASK_ID on $(hostname) $(date) ==="
 echo "    work $WORK"
 echo "    tree $GEOM_TEST"
-python3 "$CYC/scripts/relax_rescore.py" --chunk "$SLURM_ARRAY_TASK_ID" --out "$WORK" \
-        --geom-test "$GEOM_TEST"
+echo "    ring restraints ${RING_CST:-off}"
+# Echoed because nothing in the output CSV records it: a disulfide run's chi3 restraint weight is
+# only recoverable from this log and from the run's PROVENANCE. interface.py defaults it.
+[ -n "${RING_CST:-}" ] && echo "    chi3 k        ${RING_SS_CHI3_K:-16.0 (interface.py default)}"
+echo "    python $PY"
+"$PY" "$CYC/scripts/relax_rescore.py" --chunk "$SLURM_ARRAY_TASK_ID" --out "$WORK" \
+        --geom-test "$GEOM_TEST" ${RING_CST:+--ring-cst}
 echo "=== exit $? $(date) ==="

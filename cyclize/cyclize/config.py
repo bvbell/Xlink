@@ -35,11 +35,23 @@ DEFAULTS = {
                  # hold one, and on ssmut it forces the native terminal pair together across a gap
                  # that cannot: S-S 1.56 A against an ideal 2.05, chi3 outside the gauche window
                  # in 50 of 50, 0 valid. Disulfidize instead SEARCHES and validates against native
-                 # disulfide 6D geometry (match_rt_limit), so an impossible pair is rejected rather
-                 # than forced. Expect that to turn 50 false positives into 50 honest rejections,
-                 # NOT into working designs: ssmut samples nothing and relaxes with bb="0", so the
-                 # backbone has no freedom to form the bond. Giving the termini that freedom is a
-                 # separate change. Left on because a forced 1.56 A bond is worse than no bond.
+                 # disulfide 6D geometry (match_rt_limit), so an impossible pair should be rejected
+                 # rather than forced.
+                 # MEASURED 2026-12-29 and it does NOT do that here
+                 # (runs/smoke-tests/2026-12-29_ssmut-disulfidize.FINAL, uOR short, the only
+                 # staple_ok scaffold in the project). Disulfidize ACCEPTS 1-8 at the default
+                 # match_rt_limit=2.0 -- the log reads "DISULF 1x8" and both residues come out
+                 # typed CYS:disulfide -- and yet SG-SG is 2.584 A against a 1.90-2.20 gate, with
+                 # chi3 21.4 deg against 60-120. So the predicted "honest rejections" did not
+                 # happen: the bond is still DECLARED where the backbone cannot support one, at
+                 # 2.58 A instead of ForceDisulfides' 1.56 A. Same class of defect, different
+                 # sign, and validate.py catches it either way (0 of 10 valid).
+                 # All 10 structures are IDENTICAL to three decimals, which is the real lesson:
+                 # ssmut samples nothing and relaxes with bb="0", so nstruct > 1 is pure waste
+                 # and no amount of it will form the bond. Giving the termini backbone freedom
+                 # is the separate change this route actually needs.
+                 # Left on because a declared 2.58 A bond is no worse than a forced 1.56 A one
+                 # and Disulfidize is the mover a future backbone-free version would want.
                  'ssmut_disulfidize': True,
                  # target_loop was read by inputs.py but missing here, so _merge rejected any
                  # cyclize.json that set it -- the option was unreachable. See variants.TARGET_LOOP.
